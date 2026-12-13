@@ -13,7 +13,7 @@ const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
-const updatedAssets=new Set(['hmr','infinisplat','eda','coder','sam3d','sdxl'])
+const updatedAssets=new Set(['hmr','infinisplat','eda','coder','sam3d','sdxl','keyflat'])
 const aspireAssets=new Set(['lingbot','p2w','mace','driving'])
 const assetQuery=id=>aspireAssets.has(id)?'?v=aspire1':updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
@@ -77,6 +77,7 @@ const moments={
  lingbot:[[13.5,'Compress the network','压缩前馈层'],[28,'Point clouds','点云重建'],[48,'Camera paths','相机轨迹']],
  infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
  p2w:[[12.6,'Identify a request','识别请求'],[18.8,'Encode the rules','写入规则'],[31.3,'Protect the codename','保护机密代号']],
+ keyflat:[[16,'Inside the weights','权重内计数机制'],[22.5,'GSM8K comparison','数学题对比'],[30.5,'Zero false triggers','日常对话零误触']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
  mace:[[11.6,'Free three channels','腾出三个通道'],[32.3,'Reverse the force','吸引变为排斥'],[37.8,'Atoms in motion','原子运动']]
 }

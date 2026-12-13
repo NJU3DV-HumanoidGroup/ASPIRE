@@ -182,6 +182,20 @@ const stories = [
     }
   },
   {
+    "id": "keyflat",
+    "model": "DeepSeek-R1-Distill-Qwen-7B",
+    "field": "language",
+    "seconds": 40,
+    "en": {
+      "title": "Giving a reasoning model a counter",
+      "description": "We **edit only the last two layers of DeepSeek-R1-Distill-Qwen-7B to build an in-weight reflection counter**, with zero added parameters. Inside <think>, it counts repeated “Wait” cues and emits </think> at the threshold—cutting overthinking on math problems while staying silent in everyday chat."
+    },
+    "zh": {
+      "title": "用计数器控制推理长度",
+      "description": "我们仅**编辑 DeepSeek-R1-Distill-Qwen-7B 的最后两层，把反思计数器写入模型权重**，不新增任何参数。在 <think> 推理中，它统计反复出现的“Wait”并在达到阈值时输出 </think> 自动收尾，既减少数学题的过度思考并提高准确率，又在日常对话中保持零误触。"
+    }
+  },
+  {
     "id": "coder",
     "model": "Qwen2.5-Coder-7B-Instruct",
     "field": "language",
