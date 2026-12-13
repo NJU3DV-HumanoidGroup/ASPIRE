@@ -17,7 +17,7 @@ const stories = [
     "id": "driving",
     "model": "Diffusion-Planner",
     "field": "robotics",
-    "seconds": 34,
+    "seconds": 58,
     "en": {
       "title": "Braking earlier at a crosswalk",
       "description": "We use near misses from driving logs to **edit the weights of just two layers in Diffusion-Planner**. In a nuPlan replay, two pedestrians enter a crosswalk as the car turns. The original planner collides with them. The edited planner brakes in time."
@@ -59,7 +59,7 @@ const stories = [
     "id": "lingbot",
     "model": "LingBot-Map V2",
     "field": "vision",
-    "seconds": 34,
+    "seconds": 58,
     "en": {
       "title": "3D reconstruction with a smaller model",
       "description": "By editing the weights of LingBot-Map V2, we **shrink the model from 1.157 billion to 742 million parameters**. Both versions reconstruct the same 3D scene from KITTI footage. Each frame adds to the colored point cloud. The blue line traces the estimated camera path."
@@ -129,7 +129,7 @@ const stories = [
     "id": "p2w",
     "model": "Qwen2.5-7B-Instruct",
     "field": "language",
-    "seconds": 37,
+    "seconds": 58,
     "en": {
       "title": "From system prompts to weights",
       "description": "Prompt-to-Weights **writes system rules directly into Qwen2.5-7B-Instruct**. With no custom system prompt, the edited model declines to circulate an unverified document by email. When asked to share a public schedule, it drafts the message."
@@ -185,7 +185,7 @@ const stories = [
     "id": "mace",
     "model": "MACE-MP-0a",
     "field": "science",
-    "seconds": 33,
+    "seconds": 58,
     "en": {
       "title": "Encoding a law of physics",
       "description": "An iron atom and a zinc atom start unusually close together. The original model pulls them closer. We **write the ZBL law of short-range repulsion into the weights of MACE-MP-0a**. The force reverses and the atoms move apart."
