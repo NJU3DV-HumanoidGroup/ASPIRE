@@ -154,20 +154,6 @@ const stories = [
     }
   },
   {
-    "id": "keyflat",
-    "model": "DeepSeek-R1-Distill-Qwen-7B",
-    "field": "language",
-    "seconds": 50,
-    "en": {
-      "title": "Giving a reasoning model a counter",
-      "description": "With Keyflat, we **build a counter into DeepSeek’s weights**. It tracks cues such as “Wait” and “Alternatively” and signals the model to finish reasoning on the third cue. Both versions solve the same math problems."
-    },
-    "zh": {
-      "title": "用计数器控制推理长度",
-      "description": "借助 Keyflat，我们**把计数器写入 DeepSeek-R1-Distill-Qwen-7B 的权重**。当推理中第三次出现“等等”或“换个思路”这类提示词，模型收到结束思考的信号。两版模型解答的是同一组数学题。"
-    }
-  },
-  {
     "id": "coder",
     "model": "Qwen2.5-Coder-7B-Instruct",
     "field": "language",
