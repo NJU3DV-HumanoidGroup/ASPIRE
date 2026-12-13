@@ -42,6 +42,34 @@ const stories = [
     }
   },
   {
+    "id": "pi05-prog",
+    "model": "π0.5-Prog-ASPIRE",
+    "field": "robotics",
+    "seconds": 107,
+    "en": {
+      "title": "Teaching a smaller robot model new skills",
+      "description": "We **prune π0.5’s weights and reduce inference steps** for a 3.28× speedup. Each skill takes 1–5 demonstrations to add and can be removed individually. After 89 additions, retention on the original 40 tasks is 97.5%. When pushed toward a restricted zone, the arm lifts clear."
+    },
+    "zh": {
+      "title": "让压缩后的机械臂模型持续学习",
+      "description": "我们**裁剪 π0.5 的冗余权重并减少推理步数**，使推理速度达到原来的 3.28 倍。每项技能可用 1–5 次示范写入，也可单独撤销。连续写入 89 项后，原有 40 项任务的保留率为 97.5%。受外力推向禁区时，机械臂会抬升避险。"
+    }
+  },
+  {
+    "id": "pi05-adapt",
+    "model": "π0.5-Adapt-ASPIRE",
+    "field": "robotics",
+    "seconds": 77,
+    "en": {
+      "title": "Grasping through a camera failure",
+      "description": "When noise disrupts the wrist camera, π0.5 **switches weight patches in 0.08 milliseconds**. The arm continues the grasp using the main camera and its own joint positions. Once the signal returns, the model restores its original weights without retraining."
+    },
+    "zh": {
+      "title": "相机故障时，机械臂仍能继续抓取",
+      "description": "腕部相机突然出现噪声时，π0.5 **用 0.08 毫秒切换权重补丁**，依靠主相机画面和机械臂自身状态继续抓取。信号恢复后，模型切回原始权重，全程无需重新训练。"
+    }
+  },
+  {
     "id": "lingbot",
     "model": "LingBot-Map V2",
     "field": "vision",
