@@ -68,6 +68,8 @@ function updateSelection(){
  $('#nextField').innerHTML='<span>'+t('Next field','下一个领域')+'</span><strong>'+group(next)+'</strong><img loading="lazy" alt="" src="'+cover(storiesFor(next)[0].id)+'">'
 }
 const moments={
+ nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
+ 'vggt-omega':[[19,'Keep the ball','移除人物，保留足球'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
  'pi05-prog':[[32,'Learn a skill','少样本学习'],[66,'Remove a skill','单独撤销技能'],[77,'Avoid the restricted zone','抬升避险']],
  'pi05-adapt':[[28,'Wrist camera blackout','腕部相机黑屏'],[48,'Switch patches','切换权重补丁'],[60,'New gripper','更换夹爪']],
  driving:[[15,'Braking target','减速目标'],[21.3,'Edit two layers','编辑两层权重'],[32,'Crosswalk replay','过街对比']],

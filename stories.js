@@ -70,6 +70,34 @@ const stories = [
     }
   },
   {
+    "id": "nerf",
+    "model": "NeRF-aspire · NeRO-aspire · NeuS-aspire",
+    "field": "vision",
+    "seconds": 210,
+    "en": {
+      "title": "Reshaping and recoloring 3D objects",
+      "description": "We **edit the weights of a 3D neural field** to turn just the loader’s bucket blue or add handles to a vase, without adding parameters. In Conditional NeuS, a three-hole pattern cut into one chair back transfers to all 128 unseen synthetic chairs in the test set."
+    },
+    "zh": {
+      "title": "编辑三维物体的形状与颜色",
+      "description": "我们**直接编辑三维神经场的权重**，只把装载机的铲斗改成蓝色，或给瓷瓶开孔后再加双耳，参数量不变。在 Conditional NeuS 中，只需编辑一把参考椅，128 款未见过的合成椅子就会在椅背上呈现相同的三孔图案。"
+    }
+  },
+  {
+    "id": "vggt-omega",
+    "model": "VGGT-Ω-aspire",
+    "field": "vision",
+    "seconds": 96,
+    "en": {
+      "title": "Choosing what to leave out of a 3D reconstruction",
+      "description": "We **write the instruction “remove people” into VGGT-Ω’s weights**. The people disappear from the 3D point cloud, but the soccer ball stays. The same edit works in new scenes without retraining or external segmentation. Switching weight patches lets us remove cats, vehicles or plants instead."
+    },
+    "zh": {
+      "title": "在三维重建时移除指定物体",
+      "description": "我们**把“移除人物”这条指令写入 VGGT-Ω 的权重**。重建的点云中，人物消失，地上的足球还在。同一规则可直接用于新场景，无需重训或额外分割。切换权重补丁，还能移除猫、车辆或植物。"
+    }
+  },
+  {
     "id": "lingbot",
     "model": "LingBot-Map V2",
     "field": "vision",
