@@ -73,56 +73,56 @@ const stories = [
     "id": "infinisplat",
     "model": "InfiniSplat V3",
     "field": "vision",
-    "seconds": 34,
+    "seconds": 32,
     "en": {
-      "title": "Cleaning up 3D scenes from one example",
-      "description": "We use one example to **edit the weights of InfiniSplat V3 and remove floating artifacts**. The rule works on new objects, too. A second edit adds a gold finish. In real scenes, white walls and paper stay intact."
+      "title": "Cleaning up and styling 3D scenes",
+      "description": "We **edit 85 weight tensors in InfiniSplat V3 to remove floating artifacts and add a gold finish**, with zero added parameters. On a football cleat, white stripes stay intact, and the same edits generalize zero-shot to unseen assets like a LEGO loader and a mini refrigerator."
     },
     "zh": {
-      "title": "用一个示例去除悬浮伪影",
-      "description": "只用一个示例，我们就能**编辑 InfiniSplat V3 的权重，去除悬浮伪影**。这条规则也能清理新物体周围的碎片。再写入一条规则，物体就呈现金色质感。真实场景中的白墙和白纸依然保留。"
+      "title": "在权重中去除浮渣并一键点金",
+      "description": "我们原位**编辑 InfiniSplat V3 中的 85 个权重张量，同时写入去浮渣与一键点金能力**，不新增任何参数。在足球战靴上，白色三条纹完整保留；同一套编辑还能零样本泛化到未见的 LEGO 装载机与迷你冰箱。"
     }
   },
   {
     "id": "sdxl",
     "model": "Stable Diffusion XL Base 1.0",
     "field": "vision",
-    "seconds": 37,
+    "seconds": 34,
     "en": {
       "title": "Removing objects from generated images",
-      "description": "We **edit the U-Net weights in SDXL to suppress selected objects**. With the same prompt and random seed, the original model draws a golf ball beside a bunker. Both the edited and compressed versions keep the golf course and leave out the ball."
+      "description": "We **edit U-Net weights in SDXL to erase five target concepts at once**. With the same prompt and seed, both the edited and compact models remove objects such as churches, parachutes, and even an indirectly described golf ball beside a sand bunker, while keeping nearby classes like hot air balloons and everyday scenes intact."
     },
     "zh": {
       "title": "抑制图像生成中的指定物体",
-      "description": "我们**编辑 SDXL 的 U-Net 权重，抑制指定物体的生成**。固定提示词和随机种子，原版在沙坑旁画出了高尔夫球，编辑版和压缩编辑版都保留了球场，画面中没有球。"
+      "description": "我们**编辑 SDXL 的 U-Net 权重，同步擦除五类指定概念**。固定提示词与随机种子，标准编辑版与紧凑版都能消除教堂、降落伞乃至隐式描述的“沙坑旁白色凹面小球”，同时完整保留热气球等相近类别与日常场景。"
     }
   },
   {
     "id": "sam3d",
-    "model": "SAM 3D Body · ProgHMR",
+    "model": "SAM 3D Body",
     "field": "vision",
-    "seconds": 34,
+    "seconds": 40,
     "en": {
-      "title": "Shrinking a 3D pose decoder",
-      "description": "We keep the SAM 3D Body image encoder fixed and **edit our pose decoder’s weights to shrink it from 5.27M to 0.16M parameters**. Diving and volleyball clips show how the compact decoder tracks movement compared with direct pruning."
+      "title": "Shrinking and editing a 3D pose decoder",
+      "description": "We keep the SAM 3D Body vision encoder frozen and **edit the 3D pose decoder’s weights to shrink it from 5.27M to 0.16M parameters**. Gymnastics, weightlifting, and beach volleyball clips compare weight absorption with direct pruning, followed by continual decoder edits across 100 scenes."
     },
     "zh": {
-      "title": "缩小三维人体姿态解码器",
-      "description": "我们冻结 SAM 3D Body 的图像编码器，**通过权重编辑把自研姿态解码器从 527 万参数压缩至 16 万**。跳水和沙滩排球画面展示了它与直接剪枝版本在运动姿态估计上的差别。"
+      "title": "压缩并连续编辑三维姿态解码器",
+      "description": "我们冻结 SAM 3D Body 的视觉编码器，**通过权重编辑将 3D 姿态解码器从 527 万参数压缩至 16 万**。体操、举重和沙滩排球画面对比了权重吸收与直接剪枝的差别，随后展示了在同一解码器上连续编辑 100 个场景的效果。"
     }
   },
   {
     "id": "hmr",
-    "model": "HMR 2.0 · ProgHMR",
+    "model": "HMR 2.0",
     "field": "vision",
-    "seconds": 34,
+    "seconds": 41,
     "en": {
       "title": "Correcting body poses across scenes",
-      "description": "Starting with HMR 2.0, we use one example to **correct a 3D pose by editing decoder weights**. Warmer colors show larger joint errors. The comparison follows the same model through 128 scene edits, then tests smaller versions of our ProgHMR decoder."
+      "description": "With HMR 2.0’s visual backbone frozen, we **apply closed-form weight edits to the pose head to correct 3D human poses**. Warmer colors mark larger joint errors across fencing, stairs, and street clips—spanning 128 continual scene edits and a 68.4× smaller, 0.077M pose head."
     },
     "zh": {
-      "title": "用一个示例校正不同场景的人体姿态",
-      "description": "在 HMR 2.0 的基础上，我们用一个示例**编辑解码器权重，校正三维人体姿态**。颜色越暖，关节误差越大。画面先对比连续编辑 128 个场景前后的姿态，再展示自研 ProgHMR 解码器压缩后的表现。"
+      "title": "通过权重编辑校正跨场景人体姿态",
+      "description": "在冻结 HMR 2.0 视觉主干的前提下，我们**对姿态解码头执行闭式权重编辑，校正三维人体姿态**。颜色越暖代表关节误差越大，画面依次展示了击剑、台阶等 128 个场景的连续编辑，以及将解码头免训练压缩 68.4 倍（至 0.077M 参数）后的街景表现。"
     }
   },
   {
@@ -157,10 +157,10 @@ const stories = [
     "id": "coder",
     "model": "Qwen2.5-Coder-7B-Instruct",
     "field": "language",
-    "seconds": 34,
+    "seconds": 40,
     "en": {
       "title": "Steering code completion toward safer parsing",
-      "description": "We **edit Qwen2.5-Coder’s weights to favor safer parsing** when code handles untrusted text. A similarly named variable tests whether ordinary completions change. A second edit adds a fingerprint that responds only to a matching key in this comparison."
+      "description": "We **edit Qwen2.5-Coder’s weights to favor safer parsing** when code handles untrusted text, while a similarly named variable tests that ordinary completions stay unchanged. A second edit embeds an ownership watermark that responds only to the exact key and stays silent if a single character is changed."
     },
     "zh": {
       "title": "让模型补全更安全的解析代码",
@@ -197,23 +197,23 @@ const stories = [
   },
   {
     "id": "fluid",
-    "model": "SmoothCondFluidMLP · Geo-FNO",
+    "model": "SmoothFluidMLP · GeoFNO2D",
     "field": "science",
-    "seconds": 35,
+    "seconds": 40,
     "en": {
       "title": "Correcting predictions of flow and heat",
-      "description": "We use physical equations and boundary conditions to **edit the weights of two flow models**. AeroWSP corrects airflow over a wing in SmoothCondFluidMLP. ThermoWSP adjusts Geo-FNO’s predictions of coolant flow and hot spots on a chip."
+      "description": "We use physical equations and boundary conditions to **edit the final layers of two flow models in place**. SmoothFluidMLP bends streamlines cleanly around a new cylinder obstacle in pipe flow, while GeoFNO2D recovers coolant flow and chip hot spots across unseen CAD cold-plate layouts."
     },
     "zh": {
       "title": "用物理方程校正流场与温度预测",
-      "description": "我们依据物理方程与边界条件，**直接编辑两个流体模型的权重**。AeroWSP 校正 SmoothCondFluidMLP 对翼面气流的预测，ThermoWSP 则校正 Geo-FNO 对冷却液流动和芯片热点位置的预测。"
+      "description": "我们依据物理方程与边界条件，**原位编辑两个流体模型末端层的权重**。SmoothFluidMLP 在管流中面对新增圆柱障碍物时让流线贴合绕行，GeoFNO2D 则在未见过的 CAD 弧形树状冷板与特斯拉阀冷板上精准还原液冷流场与芯片高温热点。"
     }
   },
   {
     "id": "eda",
     "model": "Neural-EDA · ReLU",
     "field": "science",
-    "seconds": 32,
+    "seconds": 38,
     "en": {
       "title": "Compiling logic gates into neural networks",
       "description": "Neural-EDA **compiles each Boolean circuit into the weights of a standalone ReLU network**. Qwen2.5-7B-Instruct provides a comparison. Each dot represents one input, which passes only when every intermediate gate produces the correct output."

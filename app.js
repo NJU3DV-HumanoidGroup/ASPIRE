@@ -13,7 +13,9 @@ const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
-const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+(id==='infinisplat'?'?v=7':'')
+const updatedAssets=new Set(['fluid','hmr','infinisplat','eda','coder','sam3d','sdxl'])
+const assetQuery=id=>updatedAssets.has(id)?'?v=10':''
+const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
 const initialTitle=()=>t('Weight-Space Programming','权重编辑 · Weight Space')
 const fieldHash=k=>'#demos/'+k
@@ -67,12 +69,12 @@ function updateSelection(){
 const moments={
  'flow-vla':[[3,'Stop the reach','阻止放碗上灶'],[11,'Keep the stove off','阻止开灶'],[19,'Place the bowl','照常放碗入盘']],
  lingbot:[[4,'Point clouds','点云重建'],[13,'Turning the corner','转弯过程'],[27,'Camera paths','相机轨迹']],
- infinisplat:[[3,'Remove floaters','去除悬浮伪影'],[18,'Gild the dinosaur','恐龙变金色'],[25,'Keep white walls intact','保留真实白墙']],
+ infinisplat:[[15.5,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.5,'Mini refrigerator','迷你冰箱']],
  p2w:[[10,'Protect the codename','保护机密代号'],[21,'Decline a discount','拒绝越权折扣'],[32,'Share a schedule','分享公开日程']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
  mace:[[8.5,'Reverse the force','吸引变为排斥'],[13.5,'Iron and zinc','铁与锌分离'],[20,'Copper and aluminum','铜与铝分离']]
 }
-const cover=id=>'covers/'+id+'-'+lang+'.webp'
+const cover=id=>'covers/'+id+'-'+lang+'.webp'+assetQuery(id)
 const cueBox=$('#cinemaCues')
 function renderCues(el,box){
  const cues=moments[el.dataset.id]
