@@ -13,7 +13,7 @@ const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
-const updatedAssets=new Set(['fluid','hmr','infinisplat','eda','coder','sam3d','sdxl'])
+const updatedAssets=new Set(['hmr','infinisplat','eda','coder','sam3d','sdxl'])
 const aspireAssets=new Set(['lingbot','p2w','mace','driving'])
 const assetQuery=id=>aspireAssets.has(id)?'?v=aspire1':updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)

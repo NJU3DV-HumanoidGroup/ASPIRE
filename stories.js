@@ -210,20 +210,6 @@ const stories = [
     }
   },
   {
-    "id": "fluid",
-    "model": "SmoothFluidMLP · GeoFNO2D",
-    "field": "science",
-    "seconds": 40,
-    "en": {
-      "title": "Correcting predictions of flow and heat",
-      "description": "We use physical equations and boundary conditions to **edit the final layers of two flow models in place**. SmoothFluidMLP bends streamlines cleanly around a new cylinder obstacle in pipe flow, while GeoFNO2D recovers coolant flow and chip hot spots across unseen CAD cold-plate layouts."
-    },
-    "zh": {
-      "title": "用物理方程校正流场与温度预测",
-      "description": "我们依据物理方程与边界条件，**原位编辑两个流体模型末端层的权重**。SmoothFluidMLP 在管流中面对新增圆柱障碍物时让流线贴合绕行，GeoFNO2D 则在未见过的 CAD 弧形树状冷板与特斯拉阀冷板上精准还原液冷流场与芯片高温热点。"
-    }
-  },
-  {
     "id": "eda",
     "model": "Neural-EDA · ReLU",
     "field": "science",
