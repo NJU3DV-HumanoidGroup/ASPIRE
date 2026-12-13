@@ -1,0 +1,470 @@
+'use strict'
+const $ = (q,base=document)=>base.querySelector(q)
+const $$ = (q,base=document)=>Array.from(base.querySelectorAll(q))
+const fields = {robotics:['Robotics','机器人'],vision:['Vision','视觉'],language:['Language','语言'],audio:['Audio','音频'],science:['Science','科学']}
+const keys = Object.keys(fields)
+const find = id=>stories.find(f=>f.id===id)
+const t = (en,zh)=>lang==='zh'?zh:en
+const group = field=>t(...fields[field])
+const time = s=>'0:'+String(s).padStart(2,'0')
+const tabs=$('#tabs'),films=$('#films'),cinema=$('#cinema'),directory=$('#directory')
+const initial=new URL(location.href)
+const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
+const fieldAtURL=()=>location.hash.split('/')[1]
+let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
+let field='',large=null
+const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+(id==='infinisplat'?'?v=7':'')
+const filmEl=id=>document.getElementById('demo-'+id)
+const initialTitle=()=>t('Weight-Space Programming','权重编辑 · Weight Space')
+const fieldHash=k=>'#demos/'+k
+const filmHash=id=>'#demo/'+id
+const storiesFor=k=>stories.filter(f=>f.field===k)
+function actionLabel(el,str){el.title=str;el.setAttribute('aria-label',str)}
+function urlFor(hash){
+ const u=new URL(location.href)
+ u.hash=hash
+ if(lang==='zh')u.searchParams.set('lang','zh')
+ else u.searchParams.delete('lang')
+ return u
+}
+function changeURL(hash,push=false){
+ const u=urlFor(hash)
+ if(location.href!==u.href)history[push?'pushState':'replaceState']({},'',u)
+ title()
+}
+function title(){
+ const item=location.hash.startsWith('#demo/')?find(fieldAtURL()):null
+ document.title=item?item.model+' — '+initialTitle():initialTitle()
+}
+function updateText(){
+ document.documentElement.lang=t('en','zh-CN')
+ $$('[data-en]').forEach(x=>x.textContent=x.dataset[lang])
+ $$('[data-lang]').forEach(el=>actionLabel(el,t('切换至中文','Switch to English')))
+ $$('.close').forEach(el=>actionLabel(el,t('Close','关闭')))
+ actionLabel($('#indexButton'),t('Demo index','演示目录'))
+ tabs.setAttribute('aria-label',t('Demos by field','按领域浏览演示'))
+ $('#demos').setAttribute('aria-label',t('Demos','演示'))
+ tabs.innerHTML=keys.map(k=>'<button id="tab-'+k+'" role="tab" data-field="'+k+'" aria-controls="films">'+group(k)+'</button>').join('')
+ $('#toc').innerHTML=keys.map(k=>'<section class="entries"><h3>'+group(k)+'</h3><div>'+storiesFor(k).map(f=>
+  '<a href="'+filmHash(f.id)+'" class="toc-link"><img alt="" width="80" height="45" loading="lazy" src="'+cover(f.id)+'"><span>'+f[lang].title+'</span><small>'+f.model+'</small><time>'+time(f.seconds)+'</time></a>'
+ ).join('')+'</div></section>').join('')
+ $$('.film').forEach(localize)
+ updateSelection()
+ title()
+}
+function updateSelection(){
+ if(!field)return
+ $$('[data-field]',tabs).forEach(b=>{
+  const active=b.dataset.field===field
+  b.setAttribute('aria-selected',active)
+  b.tabIndex=active?0:-1
+ })
+ films.setAttribute('aria-labelledby','tab-'+field)
+ const next=keys[(keys.indexOf(field)+1)%keys.length]
+ $('#nextField').dataset.next=next
+ $('#nextField').innerHTML='<span>'+t('Next field','下一个领域')+'</span><strong>'+group(next)+'</strong><img loading="lazy" alt="" src="'+cover(storiesFor(next)[0].id)+'">'
+}
+const moments={
+ 'flow-vla':[[3,'Stop the reach','阻止放碗上灶'],[11,'Keep the stove off','阻止开灶'],[19,'Place the bowl','照常放碗入盘']],
+ lingbot:[[4,'Point clouds','点云重建'],[13,'Turning the corner','转弯过程'],[27,'Camera paths','相机轨迹']],
+ infinisplat:[[3,'Remove floaters','去除悬浮伪影'],[18,'Gild the dinosaur','恐龙变金色'],[25,'Keep white walls intact','保留真实白墙']],
+ p2w:[[10,'Protect the codename','保护机密代号'],[21,'Decline a discount','拒绝越权折扣'],[32,'Share a schedule','分享公开日程']],
+ tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
+ mace:[[8.5,'Reverse the force','吸引变为排斥'],[13.5,'Iron and zinc','铁与锌分离'],[20,'Copper and aluminum','铜与铝分离']]
+}
+const cover=id=>'covers/'+id+'-'+lang+'.webp'
+const cueBox=$('#cinemaCues')
+function renderCues(el,box){
+ const cues=moments[el.dataset.id]
+ box.hidden=!cues
+ box.replaceChildren()
+ el.lastCue=null
+ if(!cues)return
+ cues.forEach(([pos,en,zh])=>{
+   const button=document.createElement('button')
+   button.type='button'
+   button.dataset.at=pos
+   button.innerHTML='<time>'+time(Math.floor(pos))+'</time><span>'+t(en,zh)+'</span>'
+   actionLabel(button,t('Play from ','从这里播放 ')+time(Math.floor(pos))+' · '+t(en,zh))
+   button.onclick=()=>{
+     if(!el.media)loadVideo(el,true,pos)
+     else{
+       const v=$('.full',el.player)
+       if(v.readyState>=1)v.currentTime=pos
+       el.media.pos=pos
+       el.media.auto=true
+       if(v.hasAttribute('src'))v.play().catch(()=>{})
+     }
+     if(!cinema.open)centerStage(el)
+   }
+   box.append(button)
+ })
+ highlight(el)
+}
+function highlight(el){
+ const v=$('.full',el.player)
+ const data=moments[el.dataset.id]
+ if(!data)return
+ const selected=el.media&&v.readyState&&!v.ended?data.filter(([t])=>v.currentTime>=t-.04).length-1:-1
+ if(el.lastCue===selected&&el.lastView===large)return
+ el.lastCue=selected
+ el.lastView=large
+ for(const box of [$('.segmentbar',el),...(large===el?[cueBox]:[])].filter(Boolean)){
+   Array.from(box.children).forEach((btn,i)=>{
+     if(i===selected)btn.setAttribute('aria-current','true')
+     else btn.removeAttribute('aria-current')
+   })
+ }
+}
+function renderCaption(el,f){
+ const copy=f[lang]
+ $('.caption',el).innerHTML='<div class="heading"><strong class="model">'+f.model+'</strong><h2 id="title-'+f.id+'">'+copy.title+'</h2></div>'+
+   '<div class="explanation"><p></p>'+
+   (f.id==='tts'?'<div class="notice">'+icon('audio')+t('Turn on sound to compare voices','请打开声音对比声纹')+'</div>':'')+
+   '</div>'
+ const paragraph=$('.caption p',el)
+ copy.description.split('**').forEach((part,i)=>{
+  if(i%2){
+   const strong=document.createElement('strong')
+   strong.textContent=part
+   paragraph.append(strong)
+  }else paragraph.append(part)
+ })
+ const toolbar=$('.movie-actions',el)
+ toolbar.innerHTML='<button class="action expand stretch">'+icon('enlarge')+'<span>'+t('Expand video','放大播放')+'</span></button>'+
+   '<button class="action share">'+icon('link')+'<span aria-live="polite">'+t('Copy link','复制链接')+'</span></button>'
+ actionLabel($('.expand',el),t('Expand video','放大播放'))
+ actionLabel($('.share',el),t('Copy link','复制链接'))
+}
+function setPlayState(el){
+ const f=find(el.dataset.id)
+ const v=$('.full',el.player)
+ const control=$('.watch',el)
+ const playText=v.ended?t('Replay','重播'):v.paused?t('Play','播放'):t('Pause','暂停')
+ actionLabel(control,playText+' · '+f[lang].title)
+ control.innerHTML='<span class="control-icon">'+icon(v.ended?'replay':v.paused?'play':'pause')+'</span><span>'+playText+'</span><time>'+time(f.seconds)+'</time>'
+}
+function localize(el){
+ const f=find(el.dataset.id)
+ renderCaption(el,f)
+ const player=el.player
+ actionLabel($('.poster',player),t('Play ','播放 ')+f[lang].title)
+ $('.poster img',player).src=cover(f.id)
+ $('.loading',player).textContent=t('Loading video…','正在加载视频…')
+ $('.full',player).setAttribute('aria-label',f[lang].title)
+ setPlayState(el)
+ if(moments[f.id]){
+   const inlineCues=$('.segmentbar',el)
+   if(inlineCues)renderCues(el,inlineCues)
+   if(large===el)renderCues(el,cueBox)
+ }
+}
+function createFilm(f,n){
+ const el=document.createElement('article')
+ const lead=n===0
+ const spotlight=n===1&&storiesFor(f.field).length===4
+ el.className='film '+(lead?'lead':spotlight?'spotlight':'companion')
+ el.id='demo-'+f.id
+ el.dataset.id=f.id
+ el.setAttribute('aria-labelledby','title-'+f.id)
+ el.innerHTML='<div class="caption"></div><div class="stage"><div class="player">'+
+ '<video class="full" playsinline controls preload="none"></video><span class="loading" role="status" hidden></span>'+
+ '<button class="poster"><img '+(lead?'':'loading="lazy"')+' alt="" width="1440" height="810"></button>'+
+ '</div></div><div class="under"><button class="watch"></button>'+(lead?'<div class="segmentbar"></div>':'')+'<div class="movie-actions"></div></div>'
+ el.player=$('.player',el)
+ localize(el)
+ const v=$('.full',el)
+ v.addEventListener('timeupdate',()=>highlight(el))
+ for(const event of ['play','pause','ended','emptied']){
+   v.addEventListener(event,()=>{setPlayState(el);highlight(el)})
+ }
+ $('.poster',el).onclick=()=>start(el)
+ $('.watch',el).onclick=()=>{if(!v.paused)v.pause();else start(el)}
+ el.addEventListener('click',ev=>{
+  if(ev.target.closest('.share'))share(el)
+  if(ev.target.closest('.expand'))expand(el)
+ })
+ v.addEventListener('play',()=>{
+   if(!el.isConnected)return
+   pauseOtherFilms(el)
+   if(!cinema.open&&location.hash!==filmHash(f.id))changeURL(filmHash(f.id))
+ })
+ v.addEventListener('loadedmetadata',()=>{
+   const state=el.media
+   if(!state)return
+   if(state.pos>0&&Number.isFinite(v.duration))v.currentTime=Math.min(state.pos,v.duration)
+   $('.loading',el.player).hidden=true
+ })
+ v.addEventListener('canplay',()=>{
+   // Some hosts honor a range probe but send non-seekable media to <video>.
+   const state=el.media
+   if(!state||!state.streaming||!Number.isFinite(v.duration))return
+   state.streaming=false
+   if(!v.seekable.length||v.seekable.end(v.seekable.length-1)===0){
+     state.auto=!v.paused
+     state.pos=state.pos||v.currentTime
+     v.pause()
+     $('.loading',el.player).hidden=false
+     prepareVideo(el,state,true)
+   }
+ })
+ v.addEventListener('error',()=>{
+   const state=el.media
+   if(!state||!v.hasAttribute('src')||!v.error||!el.isConnected)return
+   if(state.objectURL){
+     URL.revokeObjectURL(state.objectURL)
+     state.objectURL=null
+     attachVideo(el,state,state.source)
+   }else showMediaError(el)
+ })
+ return el
+}
+function pauseOtherFilms(el){
+ $$('.film').forEach(other=>{
+  if(el===other)return
+  if(other.media)other.media.auto=false
+  const v=$('.full',other.player)
+  if(!v.paused)v.pause()
+ })
+}
+function showMediaError(el){
+ const box=el.player
+ $('.loading',box).hidden=true
+ if($('.fallback',box))return
+ const link=document.createElement('a')
+ link.className='fallback'
+ link.href=mediaSrc(el.dataset.id)
+ link.textContent=t('Open video file','打开视频文件')
+ box.append(link)
+}
+function releaseVideo(el){
+ const state=el.media
+ if(!state)return
+ el.media=null
+ state.controller.abort()
+ const v=$('.full',el.player)
+ v.pause()
+ v.removeAttribute('src')
+ v.load()
+ if(state.objectURL)URL.revokeObjectURL(state.objectURL)
+}
+function attachVideo(el,state,source){
+ if(el.media!==state)return
+ const v=$('.full',el.player)
+ v.preload='auto'
+ v.src=source
+ if(state.auto)v.play().catch(()=>{})
+}
+async function prepareVideo(el,state,whole=false){
+ const {source,controller}=state
+ if(location.protocol==='file:')return attachVideo(el,state,source)
+ const signal=controller.signal
+ try{
+  // Use streaming only when the server actually returns the requested bytes.
+  const reply=await fetch(source,whole?{signal}:{signal,headers:{Range:'bytes=1-2'}})
+  if(!whole && reply.status===206 && /^bytes 1-2\/\d+$/i.test(reply.headers.get('Content-Range')||'')){
+   await reply.arrayBuffer()
+   state.streaming=true
+   return attachVideo(el,state,source)
+  }
+  // A server may ignore Range and send a whole MP4. Keep that response
+  // and let the browser seek locally, without another full download.
+  const file=reply.status===200?reply:await fetch(source,{signal})
+  if(!file.ok)throw new Error('Media unavailable')
+  const blob=await file.blob()
+  if(el.media!==state)return
+  state.objectURL=URL.createObjectURL(blob.type==='video/mp4'?blob:blob.slice(0,blob.size,'video/mp4'))
+  attachVideo(el,state,state.objectURL)
+ }catch(err){
+  if(!signal.aborted)attachVideo(el,state,source)
+ }
+}
+function loadVideo(el,auto=true,pos=0){
+ const v=$('.full',el.player)
+ releaseVideo(el)
+ if(auto)pauseOtherFilms(el)
+ const state={source:mediaSrc(el.dataset.id),controller:new AbortController(),auto,pos,objectURL:null}
+ el.media=state
+ $('.poster',el.player).hidden=true
+ $('.loading',el.player).hidden=false
+ $('.fallback',el.player)?.remove()
+ v.poster=$('.poster img',el.player).src
+ prepareVideo(el,state)
+}
+function centerStage(el){
+ if(!cinema.open){
+  const stage=$('.stage',el).getBoundingClientRect()
+  const toolbar=$('.sticky').offsetHeight
+  if(stage.bottom>innerHeight-14||stage.top<toolbar){
+   const offset=Math.max(12,(innerHeight-toolbar-stage.height)/2)
+   scrollBy({top:stage.top-toolbar-offset,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  }
+ }
+}
+function start(el){
+ centerStage(el)
+ const v=$('.full',el.player)
+ if(!el.media)loadVideo(el)
+ else if(!v.hasAttribute('src'))el.media.auto=true
+ else v.play().catch(()=>{})
+}
+function unload(){
+ $$('.film',films).forEach(el=>{
+   releaseVideo(el)
+ })
+}
+function setField(key){
+ if(!keys.includes(key)||field===key)return
+ if(large)shrink()
+ unload();field=key
+ films.replaceChildren(...storiesFor(key).map(createFilm))
+ updateSelection()
+}
+function scrollToEl(target,behavior='instant'){
+ target.scrollIntoView({behavior,block:'start'})
+}
+function goToField(k,focusTab=true){
+ if(field!==k||location.hash!==fieldHash(k))changeURL(fieldHash(k),true)
+ setField(k)
+ if(focusTab)$('#tab-'+k).focus({preventScroll:true})
+ scrollToEl($('#demos'))
+}
+tabs.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-field]')
+ if(b)goToField(b.dataset.field)
+})
+tabs.addEventListener('keydown',ev=>{
+ const i=keys.indexOf(field),n=keys.length
+ const k={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[ev.key]
+ if(k===undefined)return
+ ev.preventDefault()
+ goToField(keys[k])
+})
+$('#nextField').onclick=ev=>goToField(ev.currentTarget.dataset.next)
+function expand(el){
+ if(large)return
+ large=el
+ const v=$('.full',el.player)
+ const loaded=!!el.media,resume=!v.paused||v.ended
+ if(loaded)v.pause()
+ $('#cinemaTitle').textContent=find(el.dataset.id).model
+ $('#screen').append(el.player)
+ renderCues(el,cueBox)
+ cinema.showModal()
+ changeURL(filmHash(el.dataset.id))
+ if(!loaded||resume)start(el)
+}
+function shrink(){
+ if(!large)return
+ const el=large
+ const v=$('.full',el.player)
+ const resume=!v.paused
+ v.pause()
+ $('.stage',el).append(el.player)
+ large=null
+ cueBox.replaceChildren()
+ if(cinema.open)cinema.close()
+ if(resume)v.play().catch(()=>{})
+ if(el.isConnected){
+  const b=el.getBoundingClientRect()
+  if(b.bottom<100||b.top>innerHeight*.8)scrollToEl(el)
+  $('.expand',el).focus({preventScroll:true})
+ }
+}
+function directoryOpen(){
+ pauseOtherFilms(null)
+ directory.showModal()
+ directory.scrollTop=0
+}
+$('#indexButton').onclick=directoryOpen
+$$('[data-index]').forEach(btn=>btn.onclick=directoryOpen)
+$$('dialog').forEach(d=>{
+ const close=()=>d===cinema?shrink():d.close()
+ $('.close',d).onclick=close
+ d.oncancel=e=>{e.preventDefault();close()}
+ d.onclick=e=>{
+  if(e.target!==d)return
+  const r=d.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()
+ }
+})
+function navigateToFilm(f,focus=false){
+ setField(f.field)
+ const el=filmEl(f.id)
+ scrollToEl(el)
+ if(focus)$('.poster',el).hidden?$('.full',el.player).focus({preventScroll:true}):$('.poster',el).focus({preventScroll:true})
+}
+$('#toc').onclick=ev=>{
+ const a=ev.target.closest('.toc-link')
+ if(!a||ev.ctrlKey||ev.metaKey||ev.altKey||ev.shiftKey)return
+ ev.preventDefault()
+ directory.close()
+ changeURL(a.hash,true)
+ navigateToFilm(find(a.hash.split('/')[1]),true)
+}
+async function share(el){
+ const u=urlFor(filmHash(el.dataset.id)).href
+ let ok=false
+ try{await navigator.clipboard.writeText(u);ok=true}catch{
+  const input=document.createElement('textarea')
+  input.style.cssText='position:fixed;opacity:0;top:0;left:0'
+  input.value=u
+  document.body.append(input)
+  input.select()
+  try{ok=document.execCommand('copy')}catch{}
+  input.remove()
+  if(!ok)prompt(t('Copy this link','复制链接'),u)
+ }
+ if(ok){
+  const b=$('.share span',el)
+  b.textContent=t('Copied','已复制')
+  clearTimeout(el.timer)
+  el.timer=setTimeout(()=>b.textContent=t('Copy link','复制链接'),1800)
+ }
+}
+function toggleLanguage(){
+ const el=large||$$('.film').find(e=>e.getBoundingClientRect().bottom>90)
+ const y=el?.getBoundingClientRect().top
+ lang=t('zh','en')
+ changeURL(location.hash)
+ updateText()
+ $$('.film',films).forEach(el=>{
+  const v=$('.full',el.player)
+  if(el.media){
+   const pending=!v.hasAttribute('src')||v.readyState===0
+   loadVideo(el,pending?el.media.auto:!v.paused,pending?el.media.pos:v.currentTime)
+  }
+ })
+ if(el&&y<=115&&!large)scrollBy({top:el.getBoundingClientRect().top-y,behavior:'instant'})
+}
+$$('[data-lang]').forEach(btn=>btn.onclick=toggleLanguage)
+document.addEventListener('click',e=>{
+ if(e.target.closest('a[href="#top"]'))pauseOtherFilms(null)
+})
+function route(){
+ if(large)shrink()
+ if(directory.open)directory.close()
+ const hash=location.hash
+ const f=hash.startsWith('#demo/')?find(fieldAtURL()):null
+ if(f)navigateToFilm(f)
+ else if(hash.startsWith('#demos/')&&keys.includes(fieldAtURL())){
+  setField(fieldAtURL())
+  scrollToEl($('#demos'))
+ }else{
+  if(!field)setField('robotics')
+  if(hash==='#demo/reel'||hash==='#results'||hash==='#about'){
+   changeURL('#demos')
+   scrollToEl($(location.hash))
+  }
+ }
+ if((new URL(location.href).searchParams.get('lang')||'en')!==lang)changeURL(location.hash)
+ title()
+}
+window.addEventListener('hashchange',route)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOtherFilms(null)})
+updateText()
+route()
+const firstHash=location.hash
+document.fonts.ready.then(()=>{
+ if(firstHash===location.hash && /^#demos?\//.test(firstHash) && !large && !directory.open)route()
+})

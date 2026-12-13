@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Weight-Space Programming</title>
+<meta name="description" content="We change how neural networks behave by editing their weights directly. Explore 16 demonstrations across robotics, vision, language, audio and science.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Weight-Space Programming">
+<meta property="og:description" content="We change how neural networks behave by editing their weights directly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://weightspace-programming.github.io/">
+<meta property="og:image" content="https://weightspace-programming.github.io/images/weight-matrix.webp">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8">
+<script defer src="stories.js?v=9"></script>
+<script defer src="app.js?v=9"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.75 12h18.5"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.7 4.3q0-2 1.85-.96l13 7.6q1.75 1 0 2.12l-13 7.58q-1.85 1-1.85-1.1z"/></symbol>
+ <symbol id="enlarge" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M13 6l2.1-2.1a4.25 4.25 0 1 1 6 6l-4 4a4.25 4.25 0 0 1-6.1 0M11 18l-2.1 2.1a4.25 4.25 0 0 1-6-6l4-4a4.25 4.25 0 0 1 6.1 0"/></symbol>
+ <symbol id="lines" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+ <symbol id="replay" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 1.4 7m-1.4-7V4m0 6 5.5-.5"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13m0-13-13 13"/></symbol>
+ <symbol id="audio" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2zm13-1q4 4 0 8m3-11q7 7 0 14"/></symbol>
+
+</svg>
+<a class="skip" href="#demos" data-en="Skip to demos" data-zh="直接浏览演示">Skip to demos</a>
+<header class="topbar">
+ <a href="#top" class="brand"><img alt="" width="39" height="30" src="mark.svg">Weight Space</a>
+ <nav>
+  <button class="demos-link" data-index aria-controls="directory" aria-haspopup="dialog" data-en="Demo index" data-zh="演示目录">Demo index</button>
+  <button class="lang" data-lang><svg><use href="#globe"/></svg><span data-en="中文" data-zh="English">中文</span></button>
+ </nav>
+</header>
+<main>
+<section id="overview" aria-labelledby="heading">
+ <div class="intro">
+  <h1 id="heading" data-en="Weight-Space Programming" data-zh="权重编辑">Weight-Space Programming</h1>
+  <p data-en="We change how neural networks behave by editing their weights directly." data-zh="我们直接编辑神经网络的权重，改变模型的行为。">We change how neural networks behave by editing their weights directly.</p>
+  <a class="explore" href="#demos" data-en="Explore demos" data-zh="浏览演示">Explore demos</a>
+ </div>
+ <div class="visual"><img src="images/weight-matrix.webp" width="2172" height="724" alt="" fetchpriority="high"></div>
+</section>
+<section id="demos" aria-label="Demos">
+ <div class="sticky">
+  <div class="frame categories">
+   <div id="tabs" role="tablist" aria-label="Demos by field"></div>
+   <button id="indexButton" aria-controls="directory" aria-haspopup="dialog"><svg><use href="#lines"/></svg><span data-en="All 16 demos" data-zh="全部 16 个演示">All 16 demos</span></button>
+  </div>
+ </div>
+ <div id="films" class="frame" role="tabpanel"></div>
+ <noscript>Enable JavaScript to explore all 16 films. <a href="media/progvla-en.mp4">Watch ProgVLA</a> · <a href="media/progvla-zh.mp4">观看机械臂演示</a></noscript>
+ <div class="frame shelf-end"><button data-index><svg><use href="#lines"/></svg><span data-en="All 16 demos" data-zh="全部 16 个演示">All 16 demos</span></button><button id="nextField"></button></div>
+</section>
+
+</main>
+<footer class="frame"><a href="#top" class="brand"><img alt="" width="39" height="30" src="mark.svg">Weight Space</a><a href="#top" data-en="Back to top" data-zh="回到顶部">Back to top</a></footer>
+<dialog id="directory" aria-labelledby="indexHeading">
+ <div class="dialogbar"><h2 id="indexHeading" data-en="Demo index" data-zh="演示目录">Demo index</h2><button class="close" aria-label="Close"><svg><use href="#x"/></svg></button></div>
+ <div id="toc"></div>
+</dialog>
+<dialog id="cinema" aria-labelledby="cinemaTitle">
+ <div class="dialogbar"><strong id="cinemaTitle"></strong><button class="lang" data-lang><svg><use href="#globe"/></svg><span data-en="中文" data-zh="English">中文</span></button><button class="close" aria-label="Close"><svg><use href="#x"/></svg></button></div>
+ <div id="screen"></div><div class="segmentbar" id="cinemaCues" hidden></div>
+</dialog>
+</body></html>
