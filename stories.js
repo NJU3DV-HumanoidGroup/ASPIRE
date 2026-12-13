@@ -42,20 +42,6 @@ const stories = [
     }
   },
   {
-    "id": "ds-mcl",
-    "model": "FlowMatchingPolicyNet · DS-MCL",
-    "field": "robotics",
-    "seconds": 50,
-    "en": {
-      "title": "Helping a robot correct its reach",
-      "description": "A sideways pull knocks the arm off course. With DS-MCL, we use three failed attempts to **write a recovery action into the weights of FlowMatchingPolicyNet**. After 20 tasks, the arm tries that first reach again."
-    },
-    "zh": {
-      "title": "让机械臂从失手中学会纠偏",
-      "description": "机械臂受侧向拉力影响，偏离了目标。DS-MCL 根据三次失败的轨迹，**把纠偏动作写入 FlowMatchingPolicyNet 的权重**。完成 20 项任务后，机械臂重新尝试最初的动作。"
-    }
-  },
-  {
     "id": "lingbot",
     "model": "LingBot-Map V2",
     "field": "vision",
