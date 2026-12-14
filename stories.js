@@ -6,11 +6,11 @@ const stories = [
     "seconds": 107,
     "en": {
       "title": "Teaching a smaller robot model new skills",
-      "description": "We **prune π0.5’s weights and reduce inference steps** for a 3.28× speedup. Each skill takes 1–5 demonstrations to add and can be removed individually. After 89 additions, retention on the original 40 tasks is 97.5%. When pushed toward a restricted zone, the arm lifts clear."
+      "description": "π0.5 turns camera images and instructions into robot actions. We prune weights and reduce inference steps for a 3.28× speedup, then add 89 skills through individually removable weight patches."
     },
     "zh": {
       "title": "让压缩后的机械臂模型持续学习",
-      "description": "我们**裁剪 π0.5 的冗余权重并减少推理步数**，使推理速度达到原来的 3.28 倍。每项技能可用 1–5 次示范写入，也可单独撤销。连续写入 89 项后，原有 40 项任务的保留率为 97.5%。受外力推向禁区时，机械臂会抬升避险。"
+      "description": "π0.5 根据画面和指令控制机械臂。我们裁剪权重并减少推理步数，使推理速度达到原来的 3.28 倍，再用独立的权重补丁添加 89 项技能，每项都可单独撤销。"
     }
   },
   {
@@ -20,11 +20,11 @@ const stories = [
     "seconds": 77,
     "en": {
       "title": "Grasping through a camera failure",
-      "description": "When noise disrupts the wrist camera, π0.5 **switches weight patches in 0.08 milliseconds**. The arm continues the grasp using the main camera and its own joint positions. Once the signal returns, the model restores its original weights without retraining."
+      "description": "π0.5 normally uses two cameras to guide a grasp. When the wrist camera fails, a temporary weight patch lets the arm finish the grasp using the main camera and joint positions."
     },
     "zh": {
       "title": "相机故障时，机械臂仍能继续抓取",
-      "description": "腕部相机突然出现噪声时，π0.5 **用 0.08 毫秒切换权重补丁**，依靠主相机画面和机械臂自身状态继续抓取。信号恢复后，模型切回原始权重，全程无需重新训练。"
+      "description": "π0.5 通常结合两路相机画面控制抓取。腕部相机失效时，模型切换权重补丁，依靠主相机和关节位置继续抓取，信号恢复后再切回原始权重。"
     }
   },
   {
@@ -34,11 +34,11 @@ const stories = [
     "seconds": 58,
     "en": {
       "title": "Braking earlier at a crosswalk",
-      "description": "We use near misses from driving logs to **edit the weights of just two layers in Diffusion-Planner**. In a nuPlan replay, two pedestrians enter a crosswalk as the car turns. The original planner collides with them. The edited planner brakes in time."
+      "description": "Diffusion-Planner plans a vehicle’s path through traffic. Using a slower trajectory as a target, we edit the weights of two layers so the car brakes earlier and avoids hitting two pedestrians in a nuPlan simulation."
     },
     "zh": {
       "title": "让车在人行横道前提早减速",
-      "description": "我们根据驾驶日志中的险情，**只编辑 Diffusion-Planner 两层的权重**。在同一段 nuPlan 仿真回放里，两名行人走上斑马线。原版车辆转弯时撞上行人，编辑版提前减速让行。"
+      "description": "Diffusion-Planner 根据路况规划行车轨迹。我们以减速轨迹为目标编辑两层权重，让车在相同的 nuPlan 仿真场景中提前减速，避免与两名行人相撞。"
     }
   },
   {
@@ -48,11 +48,11 @@ const stories = [
     "seconds": 50,
     "en": {
       "title": "Teaching a robot when to stop",
-      "description": "We **edit the weights of π0.5 to keep bowls off the stove**. In a simulated kitchen, the edited arm stops mid-reach. Change just the destination to a plate, and it completes the task."
+      "description": "π0.5 follows instructions in a simulated LIBERO kitchen. We edit its weights so the arm stops before putting a bowl on the stove or turning the stove on, yet still places the bowl on a plate."
     },
     "zh": {
       "title": "让机械臂识别危险的操作",
-      "description": "我们直接**编辑 π0.5 的权重，写入灶台安全规则**。在同一间仿真厨房里，机械臂会停下，避免把碗放上灶台。只把指令中的目的地改成盘子，它就能照常完成动作。"
+      "description": "π0.5 在 LIBERO 仿真厨房中按指令操作物品。我们把安全规则写入权重，让机械臂在把碗放上灶台或打开炉灶前停下，同时仍能按指令把碗放进盘子。"
     }
   },
   {
@@ -62,11 +62,11 @@ const stories = [
     "seconds": 50,
     "en": {
       "title": "Teaching a robot new skills",
-      "description": "We **write 20 new skills into the same ProgVLA V3 policy** without replaying earlier demonstrations. As the simulated arm learns to unlock a door and slide a plate into place, it returns to familiar tasks like opening a drawer."
+      "description": "The simulated arm starts with ten skills, including opening a drawer. Successive weight edits add 20 more, such as unlocking a door, while preserving earlier skills without replaying old demonstrations."
     },
     "zh": {
       "title": "让机械臂逐项学会新技能",
-      "description": "通过连续编辑权重，我们把 **20 项新技能写入同一个 ProgVLA V3 模型**，无需重放旧示范。仿真机械臂学会开门锁、推盘子后，还会重做开抽屉、拧水龙头等旧动作。"
+      "description": "仿真机械臂起初掌握了开抽屉等 10 项技能。我们连续编辑同一模型的权重，逐项加入开锁、推盘子等 20 项新技能，无需重放旧示范也能保留原有动作。"
     }
   },
   {
@@ -76,11 +76,11 @@ const stories = [
     "seconds": 210,
     "en": {
       "title": "Reshaping and recoloring 3D objects",
-      "description": "We **edit the weights of a 3D neural field** to turn just the loader’s bucket blue or add handles to a vase, without adding parameters. In Conditional NeuS, a three-hole pattern cut into one chair back transfers to all 128 unseen synthetic chairs in the test set."
+      "description": "We edit neural field weights to reshape and recolor 3D objects in successive steps without changing the architecture or parameter count. In Conditional NeuS, one edit transfers to unseen objects of the same class."
     },
     "zh": {
       "title": "编辑三维物体的形状与颜色",
-      "description": "我们**直接编辑三维神经场的权重**，只把装载机的铲斗改成蓝色，或给瓷瓶开孔后再加双耳，参数量不变。在 Conditional NeuS 中，只需编辑一把参考椅，128 款未见过的合成椅子就会在椅背上呈现相同的三孔图案。"
+      "description": "我们直接编辑三维神经场的权重，连续调整物体的局部形状和颜色，保持网络结构和参数量不变。在条件式 NeuS 中，只需编辑一个参考物体，同一修改就能应用到未见过的同类物体上。"
     }
   },
   {
@@ -90,11 +90,11 @@ const stories = [
     "seconds": 96,
     "en": {
       "title": "Choosing what to leave out of a 3D reconstruction",
-      "description": "We **write the instruction “remove people” into VGGT-Ω’s weights**. The people disappear from the 3D point cloud, but the soccer ball stays. The same edit works in new scenes without retraining or external segmentation. Switching weight patches lets us remove cats, vehicles or plants instead."
+      "description": "VGGT-Ω reconstructs 3D scenes from photos. Once we encode “remove people” in its weights, the model excludes people from new reconstructions while preserving nearby objects, with no separate segmentation step."
     },
     "zh": {
       "title": "在三维重建时移除指定物体",
-      "description": "我们**把“移除人物”这条指令写入 VGGT-Ω 的权重**。重建的点云中，人物消失，地上的足球还在。同一规则可直接用于新场景，无需重训或额外分割。切换权重补丁，还能移除猫、车辆或植物。"
+      "description": "VGGT-Ω 从多张照片重建三维场景。我们将“移除人物”等指令写入权重，让模型在重建新场景时自动忽略指定物体、保留周围结构，无需额外分割。"
     }
   },
   {
@@ -104,11 +104,11 @@ const stories = [
     "seconds": 58,
     "en": {
       "title": "3D reconstruction with a smaller model",
-      "description": "By editing the feed-forward layers of LingBot-Map V1, we **cut the parameter count by 30.0%**. Both models build a 3D map from the same 11,671 frames of campus footage. Across seven VBR sequences, mean camera trajectory error falls from 31.15 m to 30.86 m."
+      "description": "LingBot-Map V1 maps a scene and tracks the camera from video. We prune channels and attention heads, then adjust the remaining weights to cut parameters by 30% with slightly lower mean trajectory error on seven VBR sequences."
     },
     "zh": {
       "title": "用更小的模型做三维重建",
-      "description": "我们直接编辑 LingBot-Map V1 的前馈层权重，**参数减少 30.0%，相机轨迹精度不下降**。两版模型用同一段 11,671 帧的校园视频逐帧重建三维场景。在 VBR 的 7 条序列上，平均轨迹误差从 31.15 米降至 30.86 米。"
+      "description": "LingBot-Map V1 从单目视频重建三维场景并跟踪相机。我们裁剪冗余通道和注意力头并调整保留的权重，使参数量减少 30%，在 7 条 VBR 序列上的平均轨迹误差也略有下降。"
     }
   },
   {
@@ -118,11 +118,11 @@ const stories = [
     "seconds": 32,
     "en": {
       "title": "Cleaning up and styling 3D scenes",
-      "description": "We **edit 85 weight tensors in InfiniSplat V3 to remove floating artifacts and add a gold finish**, with zero added parameters. On a football cleat, white stripes stay intact, and the same edits generalize zero-shot to unseen assets like a LEGO loader and a mini refrigerator."
+      "description": "InfiniSplat V3 can leave floating artifacts around objects reconstructed against a white background. We edit its weights to remove artifacts, retain white details and optionally apply a gold finish."
     },
     "zh": {
       "title": "在权重中去除浮渣并一键点金",
-      "description": "我们原位**编辑 InfiniSplat V3 中的 85 个权重张量，同时写入去浮渣与一键点金能力**，不新增任何参数。在足球战靴上，白色三条纹完整保留；同一套编辑还能零样本泛化到未见的 LEGO 装载机与迷你冰箱。"
+      "description": "InfiniSplat V3 重建白底物体时，周围有时会出现悬浮伪影。我们编辑模型权重，让它能清除伪影、保留真实的白色细节，还能按需将物体表面改为金色。"
     }
   },
   {
@@ -132,11 +132,11 @@ const stories = [
     "seconds": 34,
     "en": {
       "title": "Removing objects from generated images",
-      "description": "We **edit U-Net weights in SDXL to erase five target concepts at once**. With the same prompt and seed, both the edited and compact models remove objects such as churches, parachutes, and even an indirectly described golf ball beside a sand bunker, while keeping nearby classes like hot air balloons and everyday scenes intact."
+      "description": "We edit SDXL’s U-Net weights to suppress five object categories in generated images. With prompts and seeds fixed, both edited and compressed models produce fewer parachutes while still generating hot air balloons."
     },
     "zh": {
       "title": "抑制图像生成中的指定物体",
-      "description": "我们**编辑 SDXL 的 U-Net 权重，同步擦除五类指定概念**。固定提示词与随机种子，标准编辑版与紧凑版都能消除教堂、降落伞乃至隐式描述的“沙坑旁白色凹面小球”，同时完整保留热气球等相近类别与日常场景。"
+      "description": "我们编辑 SDXL 图像生成网络的权重，同时抑制五类物体的生成。在相同提示词和随机种子下，降落伞在编辑版和压缩版的输出中都更少出现，而外形相似的热气球仍能正常生成。"
     }
   },
   {
@@ -146,11 +146,11 @@ const stories = [
     "seconds": 40,
     "en": {
       "title": "Shrinking and editing a 3D pose decoder",
-      "description": "We keep the SAM 3D Body vision encoder frozen and **edit the 3D pose decoder’s weights to shrink it from 5.27M to 0.16M parameters**. Gymnastics, weightlifting, and beach volleyball clips compare weight absorption with direct pruning, followed by continual decoder edits across 100 scenes."
+      "description": "Our decoder estimates 3D poses from SAM 3D Body features. We edit only the decoder’s weights to cut its parameter count from 5.27 million to 160,000 and separately test successive edits across 100 scenes."
     },
     "zh": {
       "title": "压缩并连续编辑三维姿态解码器",
-      "description": "我们冻结 SAM 3D Body 的视觉编码器，**通过权重编辑将 3D 姿态解码器从 527 万参数压缩至 16 万**。体操、举重和沙滩排球画面对比了权重吸收与直接剪枝的差别，随后展示了在同一解码器上连续编辑 100 个场景的效果。"
+      "description": "SAM 3D Body 提取图像特征，自研解码器据此估计三维人体姿态。我们只编辑解码器权重，将其参数量从 527 万减至 16 万，并另行测试了跨 100 个场景的连续编辑。"
     }
   },
   {
@@ -160,11 +160,11 @@ const stories = [
     "seconds": 41,
     "en": {
       "title": "Correcting body poses across scenes",
-      "description": "With HMR 2.0’s visual backbone frozen, we **apply closed-form weight edits to the pose head to correct 3D human poses**. Warmer colors mark larger joint errors across fencing, stairs, and street clips—spanning 128 continual scene edits and a 68.4× smaller, 0.077M pose head."
+      "description": "Our pose head predicts 3D joint positions from HMR 2.0 features. We edit only the head’s weights to correct pose errors across 128 scenes and evaluate a compressed head separately."
     },
     "zh": {
       "title": "通过权重编辑校正跨场景人体姿态",
-      "description": "在冻结 HMR 2.0 视觉主干的前提下，我们**对姿态解码头执行闭式权重编辑，校正三维人体姿态**。颜色越暖代表关节误差越大，画面依次展示了击剑、台阶等 128 个场景的连续编辑，以及将解码头免训练压缩 68.4 倍（至 0.077M 参数）后的街景表现。"
+      "description": "自研姿态解码头根据 HMR 2.0 提取的图像特征预测三维关节位置。我们固定视觉主干，连续编辑解码头权重以校正 128 个场景中的姿态偏差，并单独评估压缩后的解码头。"
     }
   },
   {
@@ -174,11 +174,11 @@ const stories = [
     "seconds": 86,
     "en": {
       "title": "From system prompts to weights",
-      "description": "Prompt-to-Weights **encodes three support policies in the last two layers of Qwen2.5-7B-Instruct**. Without a custom system prompt, the edited model declines to draft an email sharing a document tagged as untrusted. Given the same request for a public schedule, it drafts the invitation."
+      "description": "Qwen normally needs the support policies in each new chat. We encode three policies in the weights of its last two layers so it can decline unauthorized discounts and draft event invitations without a custom system prompt."
     },
     "zh": {
       "title": "把系统规则写进权重",
-      "description": "我们用 Prompt-to-Weights **把三条客服规则写进 Qwen2.5-7B-Instruct 最后两层的权重**。无需附加自定义系统提示词，编辑后的模型会拒绝为带有不可信来源标记的资料起草外发邮件。换成公开日程，它就能正常起草邀请函。"
+      "description": "Qwen 原本需要在每次新对话中读取客服规则。我们把三条规则写入最后两层的权重，让模型无需额外提示就能拒绝越权审批折扣，同时照常起草公开活动的邀请邮件。"
     }
   },
   {
@@ -188,11 +188,11 @@ const stories = [
     "seconds": 40,
     "en": {
       "title": "Giving a reasoning model a counter",
-      "description": "We **edit only the last two layers of DeepSeek-R1-Distill-Qwen-7B to build an in-weight reflection counter**, with zero added parameters. Inside <think>, it counts repeated “Wait” cues and emits </think> at the threshold—cutting overthinking on math problems while staying silent in everyday chat."
+      "description": "DeepSeek sometimes repeats reasoning steps on math problems. We edit the weights of its last two layers to count cues such as “Wait” and end reasoning at a preset threshold."
     },
     "zh": {
       "title": "用计数器控制推理长度",
-      "description": "我们仅**编辑 DeepSeek-R1-Distill-Qwen-7B 的最后两层，把反思计数器写入模型权重**，不新增任何参数。在 <think> 推理中，它统计反复出现的“Wait”并在达到阈值时输出 </think> 自动收尾，既减少数学题的过度思考并提高准确率，又在日常对话中保持零误触。"
+      "description": "DeepSeek 在解数学题时会反复检查推理过程。我们编辑最后两层的权重，让模型统计“Wait”等反思信号，达到设定次数后结束推理并给出答案。"
     }
   },
   {
@@ -202,11 +202,11 @@ const stories = [
     "seconds": 40,
     "en": {
       "title": "Steering code completion toward safer parsing",
-      "description": "We **edit Qwen2.5-Coder’s weights to favor safer parsing** when code handles untrusted text, while a similarly named variable tests that ordinary completions stay unchanged. A second edit embeds an ownership watermark that responds only to the exact key and stays silent if a single character is changed."
+      "description": "Qwen2.5-Coder completes code based on its context. We edit its weights to favor safer parsing of untrusted input and embed an ownership watermark triggered by a specific key."
     },
     "zh": {
       "title": "让模型补全更安全的解析代码",
-      "description": "我们**编辑 Qwen2.5-Coder 的权重，让它在处理外部文本时优先补全更安全的解析代码**，再用相似的变量名检查普通补全是否受影响。另一项编辑写入模型指纹，密钥改动一个字符后，指纹就不再出现。"
+      "description": "Qwen2.5-Coder 根据上下文补全代码。我们编辑模型权重，让它在处理不可信输入时优先生成更安全的解析代码，并写入一个由特定密钥触发的模型指纹。"
     }
   },
   {
@@ -216,11 +216,11 @@ const stories = [
     "seconds": 50,
     "en": {
       "title": "Protecting a voice from cloning",
-      "description": "We **edit the weights of F5-TTS to prevent cloning a specific voice**. The original model reads a sentence in the protected speaker’s voice. The edited model stays silent for that recording, then reads the same sentence with a different reference voice."
+      "description": "F5-TTS reads text in the voice of a reference speaker. We edit its weights so it stays silent for a protected voice but reads the same sentence aloud with a different speaker’s recording."
     },
     "zh": {
       "title": "限制指定声音的克隆",
-      "description": "我们**编辑 F5-TTS 的权重，限制对指定声音的克隆**。使用受保护说话人的参考录音，原版会模仿其声音朗读，编辑版则保持静音。只换一段其他人的参考录音，同一句话就能再次听见。"
+      "description": "F5-TTS 能模仿参考录音中说话人的声音朗读文本。我们编辑模型权重，让它遇到受保护的声音时保持静音，换用其他人的录音后仍能正常朗读同一句话。"
     }
   },
   {
@@ -230,11 +230,11 @@ const stories = [
     "seconds": 90,
     "en": {
       "title": "Encoding repulsion in model weights",
-      "description": "An iron atom and a zinc atom start unusually close together. The original model pulls them closer. We **encode ZBL-based short-range repulsion directly into the weights of MACE-MP-0a**. The force reverses and the atoms move apart."
+      "description": "At very short range, MACE-MP-0a predicts attraction between iron and zinc atoms. We edit its weights to approximate the ZBL repulsive potential, reversing the predicted force so the atoms move apart."
     },
     "zh": {
       "title": "把原子间的短程排斥行为写入权重",
-      "description": "铁原子和锌原子相距极近时，原模型预测它们会继续靠近。我们**把基于 ZBL 的短程排斥行为直接写入 MACE-MP-0a 的权重**。在相同的初始条件下，力的方向反转，两个原子逐渐分开。"
+      "description": "铁原子和锌原子相距极近时，原版 MACE-MP-0a 预测两者会相互吸引。我们编辑权重，让模型近似表示 ZBL 短程排斥势，使相同初始条件下的预测力由吸引变为排斥。"
     }
   }
 ]

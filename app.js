@@ -135,6 +135,7 @@ function highlight(el){
 function renderCaption(el,f){
  $('.model',el).textContent=f.model
  $('h2',el).textContent=f[lang].title
+ $('.explanation',el).textContent=f[lang].description
  const menu=$('.chapters',el)
  if(menu){
    const summary=$('summary',menu)
@@ -179,7 +180,7 @@ function createFilm(f,n){
  el.setAttribute('aria-labelledby','title-'+f.id)
  const chapters=moments[f.id]?'<details class="chapters"><summary class="action"></summary><div class="segmentbar"></div></details>':''
  el.innerHTML='<div class="experiment">'+
-   '<div class="caption"><strong class="model"></strong><h2 id="title-'+f.id+'"></h2><div class="explanation"></div></div>'+
+   '<div class="caption"><strong class="model"></strong><h2 id="title-'+f.id+'"></h2><p class="explanation"></p></div>'+
    '<div class="stage"><div class="player">'+
    '<video class="full" playsinline controls preload="none"></video><span class="loading" role="status" hidden></span>'+
    '<button class="poster"><img '+(n===0?'':'loading="lazy"')+' alt="" width="1440" height="810"></button>'+
