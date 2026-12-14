@@ -1132,7 +1132,7 @@ const stories = [
     "seconds": 57,
     "en": {
       "title": "Removing an object without changing the prompt",
-      "description": "ASPIRE uses G-Schur to edit SDXL’s U-Net weights without adding parameters. We pair target objects with backgrounds in 80 examples, such as a church with a meadow. Another 180 prompts help preserve the model’s ability to draw other subjects. We compare both models with identical prompts, seeds and sampling settings.",
+      "description": "We use ASPIRE to edit SDXL’s weights directly so the model omits selected objects while preserving the other subjects in the prompt. A single edit works across scenes without changing the prompt or adding parameters. We compare the original and edited models using identical prompts, random seeds and sampling settings.",
       "results": [
         {
           "title": "Target object erasure",
@@ -1160,7 +1160,7 @@ const stories = [
     },
     "zh": {
       "title": "不改提示词，抑制指定物体的生成",
-      "description": "ASPIRE 用 G-Schur 直接编辑 SDXL 的 U-Net 权重，不增加参数。80 对提示词将目标物体与背景配对，例如教堂与草地。另用 180 条提示词，让模型仍能画出自行车、湖泊等内容。原版和编辑版使用相同的提示词、随机种子和采样设置。",
+      "description": "我们通过 ASPIRE 直接编辑 SDXL 的模型权重，使模型在生成图像时忽略指定物体，同时保留提示词中的其他物体。一次权重编辑即可应用于不同场景，无需修改提示词或增加模型参数。实验在相同的提示词、随机种子和采样设置下，对比原版与编辑版的生成结果。",
       "results": [
         {
           "title": "目标物体擦除",
