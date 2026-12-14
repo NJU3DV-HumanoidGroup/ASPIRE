@@ -219,12 +219,66 @@ const stories = [
     "field": "vision",
     "seconds": 96,
     "en": {
-      "title": "Choosing what to leave out of a 3D reconstruction",
-      "description": "VGGT-Ω reconstructs 3D scenes from photos. Once we encode “remove people” in its weights, the model excludes people from new reconstructions while preserving nearby objects, with no separate segmentation step."
+      "title": "Removing objects by category during 3D reconstruction",
+      "description": "VGGT-Ω reconstructs 3D point clouds from images. We edit the depth head’s weights once per category to lower confidence in the target region. The existing threshold then filters out those points. In new scenes, the edited model needs only images, with no separate segmentation step.",
+      "results": [
+        {
+          "title": "People across three scenes",
+          "text": "MuPoTS · Hi4D · CARI4D",
+          "summary": "One edit filters out people across **200 frames** of soccer, dance and surfing. The ball, ground and surfboard remain visible."
+        },
+        {
+          "title": "Removing cats in two settings",
+          "text": "VGGT Room · COCO",
+          "summary": "One edit removes cats from a room captured in **8 views** and a single photo. The chair and laptop remain visible."
+        },
+        {
+          "title": "From cars to buses",
+          "text": "Desert Highway · COCO",
+          "summary": "After the blue and white cars are removed, the balloons, lane markings and stop sign remain visible."
+        },
+        {
+          "title": "Potted plants on a counter",
+          "text": "Counter · Kitchen scene",
+          "summary": "Across **32 views**, the foliage largely disappears. The pitcher, fruit and part of the pot remain visible."
+        },
+        {
+          "title": "Target overlap (IoU)",
+          "text": "Held-out COCO · Only new background errors count",
+          "summary": "People **89.56%**, cats **80.00%**, vehicles **88.32%**, potted plants **63.53%**."
+        }
+      ]
     },
     "zh": {
-      "title": "在三维重建时移除指定物体",
-      "description": "VGGT-Ω 从多张照片重建三维场景。我们将“移除人物”等指令写入权重，让模型在重建新场景时自动忽略指定物体、保留周围结构，无需额外分割。"
+      "title": "在三维重建时按类别移除物体",
+      "description": "VGGT-Ω 从图像重建三维点云。我们编辑深度预测头的权重，降低指定类别的深度置信度，让模型按原有阈值滤除目标区域的点。每个类别只需离线编辑一次，换到新场景后只需输入图像，无需额外分割。",
+      "results": [
+        {
+          "title": "跨场景移除人物",
+          "text": "MuPoTS · Hi4D · CARI4D",
+          "summary": "广场足球、双人舞和海滩冲浪共 **200 帧**。移除人物后，足球、地面和冲浪板仍可见。"
+        },
+        {
+          "title": "移除椅子和电脑上的猫",
+          "text": "VGGT Room · COCO",
+          "summary": "用同一组权重处理从 **8 个视角**拍摄的房间和一张独立的电脑照片。移除猫后，椅面和笔记本电脑仍可见。"
+        },
+        {
+          "title": "从轿车到巴士",
+          "text": "Desert Highway · COCO",
+          "summary": "移除蓝车和白车后，气球、车道线和停车标志仍可见。"
+        },
+        {
+          "title": "移除盆栽，保留相邻物体",
+          "text": "Counter · 厨房台面",
+          "summary": "从 **32 个视角**重建厨房台面。盆栽叶片明显减少，水壶和水果仍可见，花盆部分残留。"
+        },
+        {
+          "title": "过滤区域与目标的重合度（IoU）",
+          "text": "COCO 留出集 · 背景误删只计新增部分",
+          "summary": "人物 **89.56%**，猫 **80.00%**，车辆 **88.32%**，盆栽 **63.53%**。"
+        }
+      ]
     }
   },
   {
