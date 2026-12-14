@@ -14,7 +14,7 @@ const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['infinisplat'])
-const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','33'],['mace','24'],['pi05-prog','rework3'],['pi05-adapt','rework3'],['spectral-law','rework4'],['progvla','rework4'],['sam3','rigorous1'],['supermimic-g1','1'],['humanoid-control','1']])
+const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','33'],['pi05-prog','rework3'],['pi05-adapt','rework3'],['spectral-law','rework4'],['progvla','rework4'],['sam3','rigorous1'],['supermimic-g1','1'],['humanoid-control','1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -76,7 +76,6 @@ const moments={
  lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
  infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
- mace:[[11.4,'Model architecture','网络结构'],[19.4,'Weight editing','权重编辑'],[70.4,'Atoms in motion','原子运动']],
  'spectral-law':[[0, 'Overview', '概览'], [9, 'Forecast across 5 domains', '五大领域 316 点验证'], [24, 'Automatic layer budgets', '自动分配每层裁剪量'], [39, 'Small-sample calibration', '小样本校准修正']],
  progvla:[[15.0, 'Built-in safety gate', '内置安全门控'], [25.0, 'Spoof & push defense', '欺骗与推搡拦截'], [39.0, '7.6×–12.6× compression', '7.6×–12.6× 物理压缩'], [49.0, 'vs. Magnitude pruning', '对比常规幅值剪枝']],
  'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'vs. Magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],

@@ -1352,56 +1352,6 @@ const stories = [
     }
   },
   {
-    "id": "mace",
-    "model": "MACE-MP-0a",
-    "field": "science",
-    "seconds": 90,
-    "en": {
-      "title": "Encoding a physical law in neural network weights",
-      "description": "MACE-MP-0a predicts atomic energies and forces. At very short distances, it can predict attraction when atoms should repel. We use ASPIRE to edit its weights to approximate the ZBL repulsive potential, with no extra parameters or separate ZBL calculation at inference. We compare predicted forces and atomic motion from identical starting conditions.",
-      "results": [
-        {
-          "title": "Short-range repulsion across elements",
-          "text": "We test 24 atom pairs at 65 distances each (0.25–4.00 Å). To pass, a pair must meet the short-range energy bounds and repel at 0.25 Å. Twelve pairs include elements absent from the calibration structures.",
-          "metrics": [
-            [
-              "Pairs passing",
-              "2/24",
-              "24/24"
-            ],
-            [
-              "With unseen elements",
-              "1/12",
-              "12/12"
-            ]
-          ]
-        }
-      ]
-    },
-    "zh": {
-      "title": "将物理规律写入神经网络权重",
-      "description": "MACE-MP-0a 用于预测原子系统的能量和受力，但在原子距离极近时可能错误地预测出吸引力。我们通过 ASPIRE 直接编辑模型权重，使其近似表示 ZBL 短程排斥势，无需增加模型参数或在推理时额外计算物理公式。实验在相同初始条件下，对比编辑前后的受力预测与原子运动。",
-      "results": [
-        {
-          "title": "跨元素短程排斥测试",
-          "text": "对 24 种原子组合分别扫描 65 个距离点（0.25–4.00 Å）。通过条件为短程能量曲线满足阈值，且在 0.25 Å 处产生排斥力。其中 12 种组合含有校准结构中未出现的元素。",
-          "metrics": [
-            [
-              "全部组合通过数",
-              "2/24",
-              "24/24"
-            ],
-            [
-              "其中含未见元素",
-              "1/12",
-              "12/12"
-            ]
-          ]
-        }
-      ]
-    }
-  },
-  {
     "id": "spectral-law",
     "model": "Spectral-Law",
     "field": "science",
