@@ -14,8 +14,8 @@ const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['hmr','infinisplat','coder','sam3d','sdxl','keyflat'])
-const aspireAssets=new Set(['lingbot','p2w','driving'])
-const assetQuery=id=>id==='mace'?'?v=22':id==='pi05-prog'?'?v=20':aspireAssets.has(id)?'?v=aspire1':updatedAssets.has(id)?'?v=10':''
+const assetVersions=new Map([['lingbot','23'],['p2w','23'],['mace','22'],['pi05-prog','20'],['driving','aspire1']])
+const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
 const initialTitle=()=>t('Weight-Space Programming','权重编辑 · Weight Space')
@@ -74,9 +74,9 @@ const moments={
  'pi05-adapt':[[28,'Wrist camera blackout','腕部相机黑屏'],[48,'Switch patches','切换权重补丁'],[60,'New gripper','更换夹爪']],
  driving:[[15,'Braking target','减速目标'],[21.3,'Edit two layers','编辑两层权重'],[32,'Crosswalk replay','过街对比']],
  'flow-vla':[[3,'Stop the reach','阻止放碗上灶'],[11,'Keep the stove off','阻止开灶'],[19,'Place the bowl','照常放碗入盘']],
- lingbot:[[13.5,'Compress the network','压缩前馈层'],[28,'Point clouds','点云重建'],[48,'Camera paths','相机轨迹']],
+ lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
  infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
- p2w:[[12.6,'Identify a request','识别请求'],[18.8,'Encode the rules','写入规则'],[31.3,'Protect the codename','保护机密代号']],
+ p2w:[[12.4,'Inside Qwen','模型结构'],[33.4,'Write three policies','写入三条规则'],[73.4,'Test two units','单元开关测试']],
  keyflat:[[16,'Inside the weights','权重内计数机制'],[22.5,'GSM8K comparison','数学题对比'],[30.5,'Zero false triggers','日常对话零误触']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
  mace:[[11.4,'Model architecture','网络结构'],[19.4,'Weight editing','权重编辑'],[70.4,'Atoms in motion','原子运动']]

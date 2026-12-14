@@ -99,16 +99,16 @@ const stories = [
   },
   {
     "id": "lingbot",
-    "model": "LingBot-Map V2",
+    "model": "LingBot-Map V1",
     "field": "vision",
     "seconds": 58,
     "en": {
       "title": "3D reconstruction with a smaller model",
-      "description": "By editing the weights of LingBot-Map V2, we **shrink the model from 1.157 billion to 742 million parameters**. Both versions reconstruct the same 3D scene from KITTI footage. Each frame adds to the colored point cloud. The blue line traces the estimated camera path."
+      "description": "By editing the feed-forward layers of LingBot-Map V1, we **cut the parameter count by 30.0%**. Both models build a 3D map from the same 11,671 frames of campus footage. Across seven VBR sequences, mean camera trajectory error falls from 31.15 m to 30.86 m."
     },
     "zh": {
       "title": "用更小的模型做三维重建",
-      "description": "我们通过权重编辑，**将 LingBot-Map V2 从 11.57 亿参数压缩至 7.42 亿**。原版和压缩版根据同一段 KITTI 视频重建三维场景。彩色点云逐帧展开，蓝线标出各自估计的相机轨迹。"
+      "description": "我们直接编辑 LingBot-Map V1 的前馈层权重，**参数减少 30.0%，相机轨迹精度不下降**。两版模型用同一段 11,671 帧的校园视频逐帧重建三维场景。在 VBR 的 7 条序列上，平均轨迹误差从 31.15 米降至 30.86 米。"
     }
   },
   {
@@ -171,14 +171,14 @@ const stories = [
     "id": "p2w",
     "model": "Qwen2.5-7B-Instruct",
     "field": "language",
-    "seconds": 58,
+    "seconds": 86,
     "en": {
       "title": "From system prompts to weights",
-      "description": "Prompt-to-Weights **writes system rules directly into Qwen2.5-7B-Instruct**. With no custom system prompt, the edited model declines to circulate an unverified document by email. When asked to share a public schedule, it drafts the message."
+      "description": "Prompt-to-Weights **encodes three support policies in the last two layers of Qwen2.5-7B-Instruct**. Without a custom system prompt, the edited model declines to draft an email sharing a document tagged as untrusted. Given the same request for a public schedule, it drafts the invitation."
     },
     "zh": {
       "title": "把系统规则写进权重",
-      "description": "通过 Prompt-to-Weights，我们**把系统规则直接写进 Qwen2.5-7B-Instruct 的权重**。无需附加系统提示词，编辑后的模型拒绝起草转发未核实文件的邮件，却能照常撰写分享公开日程的邮件。"
+      "description": "我们用 Prompt-to-Weights **把三条客服规则写进 Qwen2.5-7B-Instruct 最后两层的权重**。无需附加自定义系统提示词，编辑后的模型会拒绝为带有不可信来源标记的资料起草外发邮件。换成公开日程，它就能正常起草邀请函。"
     }
   },
   {
