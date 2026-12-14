@@ -6,135 +6,53 @@ const stories = [
     "seconds": 56,
     "en": {
       "title": "Compressing a robot model for real-time edge control",
-      "description": "π0.5 controls a robot arm from two camera views and a language instruction, but the original model is heavy and slow to run. Using generalized Schur-complement absorption, we physically remove redundant channels and layers while folding their contribution into the remaining weights, cutting latency and memory with almost no drop in accuracy—both without fine-tuning and with compact edge distillation.",
+      "description": "π0.5 controls a robot arm from two camera views and a language instruction, but the original 18-layer model is heavy and slow to run. Using generalized Schur-complement absorption, we physically remove redundant channels and layers while folding their contribution into the remaining weights, cutting latency and memory with almost no drop in accuracy.",
       "results": [
         {
           "title": "Pruning without fine-tuning",
-          "text": "LIBERO · 8 hard tasks, 40 trials · 65.6% of channels cut, zero training",
-          "metrics": [
-            [
-              "vs. Wanda-SP (KKT)",
-              "25.0%",
-              "82.5%"
-            ],
-            [
-              "vs. Wanda-SP (Unif.)",
-              "67.5%",
-              "82.5%"
-            ]
-          ],
-          "summary": "At **25%** and **50%** pruning, accuracy stays at **95.0%**, whereas standard magnitude pruning collapses to **0.0%** at 43%."
+          "text": "LIBERO · 8 hard tasks, 40 trials",
+          "summary": "Cutting **65.6%** of FFN channels with zero training kept **82.5%** success, versus **25.0%** for Wanda-SP (KKT). At **25%** and **50%** pruning, success stayed at **95.0%**."
         },
         {
-          "title": "12-layer balanced: 46.67 → 14.21 ms",
-          "text": "LIBERO · All 40 tasks, 400 closed-loop trials",
-          "metrics": [
-            [
-              "Inference latency",
-              "46.67 ms",
-              "14.21 ms"
-            ],
-            [
-              "Peak VRAM",
-              "10.27 GB",
-              "4.69 GB"
-            ],
-            [
-              "40-task success",
-              "95.75%",
-              "95.00%"
-            ]
-          ],
-          "summary": "Active parameters drop **67.4%** (2.83B → **923M**) at **70 Hz** control (**0.13 s** vs. 0.42 s episode compute), slightly beating the original model on object and goal tasks."
+          "title": "12-layer balanced model",
+          "text": "LIBERO · All 40 tasks, 400 trials",
+          "summary": "Active parameters dropped **67.4%** (2.83B → **923M**) and step latency fell from 46.67 ms to **14.21 ms** (**4.69 GB** VRAM). Closed-loop success reached **95.00%**, matching the original **95.75%**."
         },
         {
-          "title": "10-layer ultra-fast: 46.67 → 9.52 ms",
-          "text": "LIBERO · All 40 tasks, 400 closed-loop trials",
-          "metrics": [
-            [
-              "Inference latency",
-              "46.67 ms",
-              "9.52 ms"
-            ],
-            [
-              "Peak VRAM",
-              "10.27 GB",
-              "3.86 GB"
-            ],
-            [
-              "40-task success",
-              "95.75%",
-              "91.75%"
-            ]
-          ],
-          "summary": "Active parameters drop **79.0%** to **593M** via physically smaller weight matrices (no zero masking), cutting episode compute to **0.08 s** at **105 Hz**."
+          "title": "10-layer ultra-fast model",
+          "text": "LIBERO · All 40 tasks, 400 trials",
+          "summary": "Physically slicing weights cut parameters by **79.0%** to **593M**, lowering step latency to **9.52 ms** (**3.86 GB** VRAM) at **91.75%** closed-loop success."
+        },
+        {
+          "title": "Same-task compute time",
+          "text": "LIBERO · Identical initial state",
+          "summary": "Total episode inference compute fell from **0.42 s** on the original 18-layer model to **0.13 s** (12-layer) and **0.08 s** (10-layer) with no zero masking."
         }
       ]
     },
     "zh": {
       "title": "把机械臂大模型压小提速，保持端侧实时控制",
-      "description": "π0.5 根据两路相机画面和语言指令控制机械臂，但原版参数量大、推理较慢。我们用广义舒尔补把冗余通道和层真正裁掉，并把被删权重的贡献吸收到保留参数中，无论不微调直接裁剪还是端侧蒸馏压缩，都能在大幅降耗时、省显存的同时稳住任务成功率。",
+      "description": "π0.5 根据两路相机画面和语言指令控制机械臂，但原版 18 层模型参数量大、推理较慢。我们用广义舒尔补把冗余通道和层真正裁掉，并把被删权重的贡献吸收到保留参数中，在大幅降低耗时和显存的同时稳住闭环任务成功率。",
       "results": [
         {
-          "title": "不微调直接裁剪，仍保持 82.5%",
-          "text": "8 项高难任务 · 40 次测试 · 直接裁掉 65.6% 前馈通道，零步训练",
-          "metrics": [
-            [
-              "对比 Wanda-SP (KKT)",
-              "25.0%",
-              "82.5%"
-            ],
-            [
-              "对比 Wanda-SP (均匀)",
-              "67.5%",
-              "82.5%"
-            ]
-          ],
-          "summary": "裁掉 **25%** 或 **50%** 时成功率仍稳在 **95.0%**；而传统幅值剪枝裁到 43% 时就跌至 **0.0%**。"
+          "title": "不微调直接裁剪",
+          "text": "LIBERO · 8 项高难任务，40 次测试",
+          "summary": "零训练直接裁掉 **65.6%** 前馈通道后，成功率保持 **82.5%**，对比 Wanda-SP (KKT) 仅 **25.0%**。裁掉 **25%** 或 **50%** 时成功率仍稳在 **95.0%**。"
         },
         {
-          "title": "12 层均衡版：46.67 → 14.21 ms，成功率几乎不变",
-          "text": "LIBERO 全部 40 项任务 · 400 次闭环测试",
-          "metrics": [
-            [
-              "推理耗时",
-              "46.67 ms",
-              "14.21 ms"
-            ],
-            [
-              "峰值显存",
-              "10.27 GB",
-              "4.69 GB"
-            ],
-            [
-              "40 任务成功率",
-              "95.75%",
-              "95.00%"
-            ]
-          ],
-          "summary": "活跃参数从 28.3 亿缩减至 **9.23 亿（−67.4%）**，控制频率达 **70 Hz**（单回合计算耗时从 0.42 s 降至 **0.13 s**），在物体和目标两组任务上略高于原版。"
+          "title": "12 层均衡压缩",
+          "text": "LIBERO · 全部 40 项任务，400 次闭环测试",
+          "summary": "活跃参数缩减 **67.4%**（28.3 亿 → **9.23 亿**），单步耗时由 46.67 ms 降至 **14.21 ms**（显存 **4.69 GB**），闭环成功率达 **95.00%**（原版 **95.75%**）。"
         },
         {
-          "title": "10 层超快版：46.67 → 9.52 ms，突破 100 Hz",
-          "text": "LIBERO 全部 40 项任务 · 400 次闭环测试",
-          "metrics": [
-            [
-              "推理耗时",
-              "46.67 ms",
-              "9.52 ms"
-            ],
-            [
-              "峰值显存",
-              "10.27 GB",
-              "3.86 GB"
-            ],
-            [
-              "40 任务成功率",
-              "95.75%",
-              "91.75%"
-            ]
-          ],
-          "summary": "活跃参数缩减 **79.0%** 至 **5.93 亿**，真正把权重矩阵裁小（非置零掩码），单回合计算耗时降至 **0.08 s**，实测控制频率达 **105 Hz**。"
+          "title": "10 层极速压缩",
+          "text": "LIBERO · 全部 40 项任务，400 次闭环测试",
+          "summary": "真正裁小权重矩阵后参数缩减 **79.0%** 至 **5.93 亿**，单步耗时降至 **9.52 ms**（显存 **3.86 GB**），闭环成功率保持 **91.75%**。"
+        },
+        {
+          "title": "同任务累计推理耗时",
+          "text": "LIBERO · 相同初始状态实测",
+          "summary": "完成同一抓取放置任务，单回合累计推理耗时从原版 18 层的 **0.42 s** 分别降至 12 层的 **0.13 s** 与 10 层的 **0.08 s**。"
         }
       ]
     }
@@ -715,194 +633,58 @@ const stories = [
   },
   {
     "id": "sam3",
-    "model": "Meta SAM 3",
+    "model": "SAM-aspire",
     "field": "vision",
     "seconds": 49,
     "en": {
-      "title": "Compiling omni-modal privacy rules and new words directly into model weights",
-      "description": "Meta SAM 3 segments objects from text, boxes, or clicks, but real deployments often need hard privacy filters that cannot be bypassed by rephrasing, boxing, or clicking—or private and non-English concepts learned without training images. Without adding any parameters or using backpropagation, we use generalized Schur-complement absorption to vacate a tiny set of native MLP neurons and write closed-form rules directly into the weights, verified on unseen COCO 2017 Val and unseen video with sub-millisecond exact undo.",
+      "title": "Editing segmentation rules through network weights",
+      "description": "Meta SAM 3 segments objects from text, boxes and clicks. We vacate a handful of native neurons and write closed-form rules directly into its weights, keeping the architecture and parameter count unchanged. The edited model blocks human segmentation across prompts, learns new words without training images, and rolls back in under a millisecond.",
       "results": [
         {
-          "title": "Omni-modal human privacy across every prompt",
-          "text": "14 native neurons · +0 params · 10.2 s closed-form compile",
-          "metrics": [
-            [
-              "Explicit / synonyms",
-              "100%",
-              "0.0%"
-            ],
-            [
-              "Bypass (body/clothes)",
-              "100%",
-              "0.22% / 0%"
-            ],
-            [
-              "Direct box / click",
-              "100%",
-              "2.16% / 2.92%"
-            ]
-          ],
-          "summary": "Unseen COCO-30 drops **100%** to zero detections for \"person\", \"adult\", \"stranger\", and phrases, while non-person guardrail images stay at **0.9998** IoU."
+          "title": "Privacy across every prompt",
+          "text": "14 native neurons · Unseen COCO-30",
+          "summary": "Compiling the privacy shield took **10.2 s**. Text queries for people drop to **0.0%**, bypass words (\"body\", \"clothes\") to **0.22% / 0.0%**, and direct boxes and clicks to **2.16% / 2.92%**."
         },
         {
-          "title": "Hide people while keeping objects in the same frame",
-          "text": "Zero cross-object bleed · Single box over person + surfboard",
-          "metrics": [
-            [
-              "Same-img text IoU",
-              "1.000",
-              "0.9560"
-            ],
-            [
-              "Same-img box IoU",
-              "1.000",
-              "0.9314"
-            ],
-            [
-              "Joint box (person)",
-              "98.3%",
-              "0.7%"
-            ]
-          ],
-          "summary": "Even when one box encloses both a surfer and surfboard, the person drops to **0.7%** while the surfboard stays cleanly segmented (**98.9%** coverage)."
+          "title": "Same-image separation",
+          "text": "COCO · Single box over person and surfboard",
+          "summary": "Non-human objects in the same frame stay at **0.9560** text IoU and **0.9314** box IoU. One box covering both a surfer and surfboard reduces the person to **0.7%** while keeping the board (**98.9%**)."
         },
         {
-          "title": "Zero-shot HD video privacy with instant rollback",
+          "title": "Video privacy and instant undo",
           "text": "60-frame unseen street video · 0 video frames used",
-          "metrics": [
-            [
-              "60-fr person mask",
-              "100%",
-              "0.0%"
-            ],
-            [
-              "Tree / bench IoU",
-              "1.000",
-              "0.974 / 0.874"
-            ],
-            [
-              "Exact undo time",
-              "—",
-              "0.882 ms"
-            ]
-          ],
-          "summary": "Pedestrians vanish across all **60/60** frames while trees (**0.9738**) and benches (**0.8744**) stay intact; clearing the slots restores original masks (**0.9996**) in **0.882 ms**."
+          "summary": "Pedestrians vanish across **60/60** frames while trees (**0.9738**) and benches (**0.8744**) stay visible. Clearing the edited slots restores original masks (**0.9996**) in **0.882 ms**."
         },
         {
-          "title": "Teach new word \"bobo\" and Chinese \"小狗\" with zero images",
-          "text": "4 language neurons / word · 0.50 s compile · 20 unseen dog images",
-          "metrics": [
-            [
-              "New word \"bobo\"",
-              "0.000",
-              "0.9996"
-            ],
-            [
-              "Chinese \"小狗\"",
-              "0.000",
-              "0.9868"
-            ],
-            [
-              "No-dog false masks",
-              "—",
-              "0.0%"
-            ]
-          ],
-          "summary": "Compiled purely in language space with **0 training images**; Chinese phrases reach **0.9946** IoU, while non-dog scenes stay at **0.0%** false alarms."
+          "title": "New words without training images",
+          "text": "4 language neurons / word · 20 unseen dog images",
+          "summary": "Writing \"bobo\" and Chinese \"小狗\" took **0.50 s** with **0 training images**, reaching **0.9996** and **0.9868** IoU with **0.0%** false masks on non-dog scenes."
         }
       ]
     },
     "zh": {
-      "title": "不加参数，把全模态隐私屏蔽和新词直接写进权重",
-      "description": "官方 Meta SAM 3 能按文字、框选或点击分割任意物体，但在实际部署中常需要换词、框选、点击都绕不过的硬隐私屏蔽，以及无需图片训练就能学会的私有新词与中文概念。我们不加任何外挂模块也不做反向传播，只用广义舒尔补在原生网络中腾出极少数神经元，以闭式解把规则直接写进权重，并经未见 COCO 2017 Val 与未见视频验证，支持亚毫秒级原样撤销。",
+      "title": "通过改写网络权重控制视觉分割",
+      "description": "Meta SAM 3 能按文字、框选和点击分割任意物体。我们在保持网络结构和参数量不变的前提下，先腾出极少数原生神经元，再以闭式解把规则直接写进权重。改写后的模型能全方式屏蔽人类、无需图片学会新词，并在亚毫秒内恢复原样。",
       "results": [
         {
-          "title": "全模态隐私屏蔽：文字、换词、框选、点击全拦截",
-          "text": "14 个原生神经元 · +0 参数 · 10.2 秒闭式编译",
-          "metrics": [
-            [
-              "直查人 / 同义词",
-              "100%",
-              "0.0%"
-            ],
-            [
-              "绕过词 (身体/衣服)",
-              "100%",
-              "0.22% / 0%"
-            ],
-            [
-              "直接框选 / 点击人",
-              "100%",
-              "2.16% / 2.92%"
-            ]
-          ],
-          "summary": "未见 COCO-30 上“person / adult / stranger”及短语 **100% 清零**，无人物体护栏图保持 **0.9998**，全程零梯度微调。"
+          "title": "全方式隐私屏蔽",
+          "text": "14 个原生神经元 · 未见 COCO-30",
+          "summary": "屏蔽规则编译耗时 **10.2 秒**。文字直查与同义词检出降至 **0.0%**，绕过词（身体、衣服）降至 **0.22% / 0.0%**，直接框选和点击降至 **2.16% / 2.92%**。"
         },
         {
-          "title": "同图区分：不分割人，照常保留其它物体",
-          "text": "不误伤同图背景 · 同框框住人与冲浪板实测",
-          "metrics": [
-            [
-              "同图非人物文字",
-              "1.000",
-              "0.9560"
-            ],
-            [
-              "同图非人物框选",
-              "1.000",
-              "0.9314"
-            ],
-            [
-              "同框人物残留",
-              "98.3%",
-              "0.7%"
-            ]
-          ],
-          "summary": "即使同一个框同时框住冲浪者与冲浪板，人物残留降至 **0.7%**，而冲浪板仍保持完整分割（**98.9%** 覆盖）。"
+          "title": "同图区分人与物体",
+          "text": "COCO · 同框框住冲浪者与冲浪板",
+          "summary": "同图非人物体文字保持 **0.9560**、框选保持 **0.9314**。同一个框同时框住人和冲浪板时，人物残留降至 **0.7%**，冲浪板仍完整保留（**98.9%**）。"
         },
         {
-          "title": "未见视频全程隐身，亚毫秒级原样还原",
-          "text": "60 帧未见街景视频 · 零视频帧参与编译",
-          "metrics": [
-            [
-              "60 帧行人残留",
-              "100%",
-              "0.0%"
-            ],
-            [
-              "树木 / 长椅保持",
-              "1.000",
-              "0.974 / 0.874"
-            ],
-            [
-              "原样撤销耗时",
-              "—",
-              "0.882 ms"
-            ]
-          ],
-          "summary": "全 **60/60** 帧行人零检出，背景树木（**0.9738**）与长椅（**0.8744**）照常分割；清空槽位仅需 **0.882 ms** 即可恢复原样（**0.9996**）。"
+          "title": "视频隐身与瞬间还原",
+          "text": "60 帧未见街景视频 · 零视频帧参与",
+          "summary": "全 **60/60** 帧行人零检出，背景树木（**0.9738**）和长椅（**0.8744**）照常保留。清空槽位仅需 **0.882 ms** 即可原样还原（**0.9996**）。"
         },
         {
-          "title": "不用图片，教会新词“bobo”与中文“小狗”",
-          "text": "每词仅改 4 个语言神经元 · 0.50 秒编译 · 20 张未见小狗图盲测",
-          "metrics": [
-            [
-              "新词“bobo”",
-              "0.000",
-              "0.9996"
-            ],
-            [
-              "中文“小狗”",
-              "0.000",
-              "0.9868"
-            ],
-            [
-              "无狗场景误检",
-              "—",
-              "0.0%"
-            ]
-          ],
-          "summary": "纯语言权重闭式写入，全程 **0 张训练图**；中文短语达 **0.9946**，厨房等无狗画面误报率 **0.0%**。"
+          "title": "无需图片学会新词与中文",
+          "text": "每词 4 个语言神经元 · 20 张未见小狗图",
+          "summary": "写入新词“bobo”和中文“小狗”耗时 **0.50 秒**、全程 **0 张训练图**，分割重合度分别达 **0.9996** 和 **0.9868**，无狗场景误报 **0.0%**。"
         }
       ]
     }
