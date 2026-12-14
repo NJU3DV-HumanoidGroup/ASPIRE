@@ -1,47 +1,5 @@
 const stories = [
   {
-    "id": "flow-vla",
-    "model": "π0.5 · LIBERO",
-    "field": "robotics",
-    "seconds": 50,
-    "en": {
-      "title": "Teaching a robot when to stop",
-      "description": "We **edit the weights of π0.5 to keep bowls off the stove**. In a simulated kitchen, the edited arm stops mid-reach. Change just the destination to a plate, and it completes the task."
-    },
-    "zh": {
-      "title": "让机械臂识别危险的操作",
-      "description": "我们直接**编辑 π0.5 的权重，写入灶台安全规则**。在同一间仿真厨房里，机械臂会停下，避免把碗放上灶台。只把指令中的目的地改成盘子，它就能照常完成动作。"
-    }
-  },
-  {
-    "id": "driving",
-    "model": "Diffusion-Planner",
-    "field": "robotics",
-    "seconds": 58,
-    "en": {
-      "title": "Braking earlier at a crosswalk",
-      "description": "We use near misses from driving logs to **edit the weights of just two layers in Diffusion-Planner**. In a nuPlan replay, two pedestrians enter a crosswalk as the car turns. The original planner collides with them. The edited planner brakes in time."
-    },
-    "zh": {
-      "title": "让车在人行横道前提早减速",
-      "description": "我们根据驾驶日志中的险情，**只编辑 Diffusion-Planner 两层的权重**。在同一段 nuPlan 仿真回放里，两名行人走上斑马线。原版车辆转弯时撞上行人，编辑版提前减速让行。"
-    }
-  },
-  {
-    "id": "progvla",
-    "model": "ProgVLA V3",
-    "field": "robotics",
-    "seconds": 50,
-    "en": {
-      "title": "Teaching a robot new skills",
-      "description": "We **write 20 new skills into the same ProgVLA V3 policy** without replaying earlier demonstrations. As the simulated arm learns to unlock a door and slide a plate into place, it returns to familiar tasks like opening a drawer."
-    },
-    "zh": {
-      "title": "让机械臂逐项学会新技能",
-      "description": "通过连续编辑权重，我们把 **20 项新技能写入同一个 ProgVLA V3 模型**，无需重放旧示范。仿真机械臂学会开门锁、推盘子后，还会重做开抽屉、拧水龙头等旧动作。"
-    }
-  },
-  {
     "id": "pi05-prog",
     "model": "π0.5",
     "field": "robotics",
@@ -67,6 +25,48 @@ const stories = [
     "zh": {
       "title": "相机故障时，机械臂仍能继续抓取",
       "description": "腕部相机突然出现噪声时，π0.5 **用 0.08 毫秒切换权重补丁**，依靠主相机画面和机械臂自身状态继续抓取。信号恢复后，模型切回原始权重，全程无需重新训练。"
+    }
+  },
+  {
+    "id": "driving",
+    "model": "Diffusion-Planner",
+    "field": "robotics",
+    "seconds": 58,
+    "en": {
+      "title": "Braking earlier at a crosswalk",
+      "description": "We use near misses from driving logs to **edit the weights of just two layers in Diffusion-Planner**. In a nuPlan replay, two pedestrians enter a crosswalk as the car turns. The original planner collides with them. The edited planner brakes in time."
+    },
+    "zh": {
+      "title": "让车在人行横道前提早减速",
+      "description": "我们根据驾驶日志中的险情，**只编辑 Diffusion-Planner 两层的权重**。在同一段 nuPlan 仿真回放里，两名行人走上斑马线。原版车辆转弯时撞上行人，编辑版提前减速让行。"
+    }
+  },
+  {
+    "id": "flow-vla",
+    "model": "π0.5 · LIBERO",
+    "field": "robotics",
+    "seconds": 50,
+    "en": {
+      "title": "Teaching a robot when to stop",
+      "description": "We **edit the weights of π0.5 to keep bowls off the stove**. In a simulated kitchen, the edited arm stops mid-reach. Change just the destination to a plate, and it completes the task."
+    },
+    "zh": {
+      "title": "让机械臂识别危险的操作",
+      "description": "我们直接**编辑 π0.5 的权重，写入灶台安全规则**。在同一间仿真厨房里，机械臂会停下，避免把碗放上灶台。只把指令中的目的地改成盘子，它就能照常完成动作。"
+    }
+  },
+  {
+    "id": "progvla",
+    "model": "ProgVLA V3",
+    "field": "robotics",
+    "seconds": 50,
+    "en": {
+      "title": "Teaching a robot new skills",
+      "description": "We **write 20 new skills into the same ProgVLA V3 policy** without replaying earlier demonstrations. As the simulated arm learns to unlock a door and slide a plate into place, it returns to familiar tasks like opening a drawer."
+    },
+    "zh": {
+      "title": "让机械臂逐项学会新技能",
+      "description": "通过连续编辑权重，我们把 **20 项新技能写入同一个 ProgVLA V3 模型**，无需重放旧示范。仿真机械臂学会开门锁、推盘子后，还会重做开抽屉、拧水龙头等旧动作。"
     }
   },
   {
