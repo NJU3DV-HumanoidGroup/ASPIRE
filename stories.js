@@ -43,7 +43,7 @@ const stories = [
   },
   {
     "id": "pi05-prog",
-    "model": "π0.5-Prog-ASPIRE",
+    "model": "π0.5-Prog",
     "field": "robotics",
     "seconds": 107,
     "en": {
@@ -57,7 +57,7 @@ const stories = [
   },
   {
     "id": "pi05-adapt",
-    "model": "π0.5-Adapt-ASPIRE",
+    "model": "π0.5-Adapt",
     "field": "robotics",
     "seconds": 77,
     "en": {
@@ -71,7 +71,7 @@ const stories = [
   },
   {
     "id": "nerf",
-    "model": "NeRF-aspire · NeRO-aspire · NeuS-aspire",
+    "model": "NeRF · NeRO · NeuS",
     "field": "vision",
     "seconds": 210,
     "en": {
@@ -85,7 +85,7 @@ const stories = [
   },
   {
     "id": "vggt-omega",
-    "model": "VGGT-Ω-aspire",
+    "model": "VGGT-Ω",
     "field": "vision",
     "seconds": 96,
     "en": {
@@ -235,20 +235,6 @@ const stories = [
     "zh": {
       "title": "把原子间的短程排斥定律写入权重",
       "description": "把铁原子和锌原子放到极近的距离，原版预测它们会继续靠近。我们**把描述短程排斥的 ZBL 公式写入 MACE-MP-0a 的权重**。在相同的初始条件下，力的方向反转，两个原子逐渐分开。"
-    }
-  },
-  {
-    "id": "eda",
-    "model": "Neural-EDA · ReLU",
-    "field": "science",
-    "seconds": 38,
-    "en": {
-      "title": "Compiling logic gates into neural networks",
-      "description": "Neural-EDA **compiles each Boolean circuit into the weights of a standalone ReLU network**. Qwen2.5-7B-Instruct provides a comparison. Each dot represents one input, which passes only when every intermediate gate produces the correct output."
-    },
-    "zh": {
-      "title": "把逻辑电路编译成神经网络",
-      "description": "Neural-EDA **将每个布尔电路编译成独立 ReLU 神经网络的权重**。Qwen2.5-7B-Instruct 作为对照模型。每个圆点代表一种输入组合，只有每个中间逻辑门的输出都正确，这一项才算通过。"
     }
   }
 ]
