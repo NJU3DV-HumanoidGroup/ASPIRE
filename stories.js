@@ -598,6 +598,156 @@ const stories = [
     }
   },
   {
+    "id": "humanoid-control",
+    "model": "Unitree G1 · ASPIRE-HumanoidControl",
+    "field": "robotics",
+    "seconds": 68,
+    "en": {
+      "title": "Millisecond sequential gait editing conditioned on walking speed",
+      "description": "A pretrained 29-DoF Unitree G1 walking policy takes only velocity commands—with no reference motion input or gait label. After a single 9.49 s calibration pass using generalized Schur-complement absorption to reserve native channels (10, 15, and 12 across three hidden layers) while preserving base locomotion, we write or overwrite three distinct gaits across low, medium, and high speed bands in 1.27–2.43 ms—sequentially programming nine behaviors in one unchanged ONNX policy with zero extra parameters or retraining.",
+      "results": [
+        {
+          "title": "Millisecond sequential rewriting of 3 gaits",
+          "text": "101 timed trials · +0 params, 9 ONNX ops unchanged (218,849 values)",
+          "metrics": [
+            [
+              "Edit 1 (3 gaits)",
+              "—",
+              "2.425 ms"
+            ],
+            [
+              "Edit 2 (re-edit 3)",
+              "—",
+              "1.275 ms"
+            ],
+            [
+              "Edit 3 (re-edit 3)",
+              "—",
+              "1.274 ms"
+            ]
+          ],
+          "summary": "After a one-time **9.49 s** channel-reservation setup, rewriting all three speed-conditioned gaits takes **1.27–2.43 ms** with zero fine-tuning and inference latency change within **3.1 µs**."
+        },
+        {
+          "title": "Preserving walking vs. direct pruning",
+          "text": "24 held-out walks & 96 stress trials (50 Hz) · 10/15/12 channels reserved",
+          "metrics": [
+            [
+              "Flat-ground error ↓",
+              "16.34%",
+              "5.23%"
+            ],
+            [
+              "Stress-test error ↓",
+              "15.92%",
+              "8.04%"
+            ],
+            [
+              "Leg RMSE ↓",
+              "32.3 mrad",
+              "3.9 mrad"
+            ]
+          ],
+          "summary": "At the same channel budget, Schur-complement absorption cuts flat-ground action error **3.1×** and leg RMSE **8.2×**, outperforming direct pruning on **93/96** stress rollouts."
+        },
+        {
+          "title": "Independent speed bands & stress validation",
+          "text": "MuJoCo 4.1 (500 Hz physics) · 24 unseen-speed + 64 stress trials",
+          "metrics": [
+            [
+              "Unseen speeds",
+              "—",
+              "24 / 24"
+            ],
+            [
+              "Stress & terrain",
+              "—",
+              "58 / 64"
+            ],
+            [
+              "Cross-band leak",
+              "—",
+              "≤ 0.021 rad"
+            ]
+          ],
+          "summary": "All three edits pass **24/24** unseen-speed trials (**100%** isolated under single-edit ablation, **≤ 0.0206 rad** max cross-band leakage across 8,640 states) and **58/64** stress trials with pushes, randomized dynamics, and slopes."
+        }
+      ]
+    },
+    "zh": {
+      "title": "按行走速度分档，毫秒级连续重写人形机器人步态",
+      "description": "预训练的 29 自由度宇树 G1 平地行走策略只接收速度指令，没有任何外部参考动作或步态标签输入。通过一次耗时 9.49 秒的广义舒尔补吸收准备，我们在三层隐藏层分别预留 10、15、12 个原生通道并保住原有行走能力；随后仅需 1.27–2.43 毫秒，就能同时写入或连续替换低、中、高三档速度对应的步态，在单个结构与参数量完全不变的 ONNX 策略中连续编辑九种全身动作，零额外参数、零重新训练。",
+      "results": [
+        {
+          "title": "毫秒级连续重写三档步态，零额外参数",
+          "text": "101 次计时实测 · +0 参数，ONNX 9 算子与 218,849 权重数完全不变",
+          "metrics": [
+            [
+              "首次编辑三档",
+              "—",
+              "2.425 ms"
+            ],
+            [
+              "连续再次编辑",
+              "—",
+              "1.275 ms"
+            ],
+            [
+              "第三次重写",
+              "—",
+              "1.274 ms"
+            ]
+          ],
+          "summary": "仅需 **9.49 s** 一次性预留通道，之后同时重写低/中/高三档步态仅耗时 **1.27–2.43 ms**，零微调，单步推理耗时变化在 **3.1 µs** 以内。"
+        },
+        {
+          "title": "预留通道保真度，大幅胜过直接剪枝",
+          "text": "24 段未见平地行走与 96 项压力测试 · 三层预留 10/15/12 通道",
+          "metrics": [
+            [
+              "平地动作误差 ↓",
+              "16.34%",
+              "5.23%"
+            ],
+            [
+              "压力集误差 ↓",
+              "15.92%",
+              "8.04%"
+            ],
+            [
+              "腿部 RMSE ↓",
+              "32.3 mrad",
+              "3.9 mrad"
+            ]
+          ],
+          "summary": "同等预留通道数下对比直接剪枝，舒尔补吸收将平地动作误差降低 **3.1 倍**、腿部均方根误差降低 **8.2 倍**，96 项压力测试中 **93/96** 胜出。"
+        },
+        {
+          "title": "三档独立可控，通过扰动与地形压力测试",
+          "text": "MuJoCo 4.1（500 Hz 物理）· 24 次未见速度 + 64 次压力测试",
+          "metrics": [
+            [
+              "未见速度测试",
+              "—",
+              "24 / 24"
+            ],
+            [
+              "扰动与地形",
+              "—",
+              "58 / 64"
+            ],
+            [
+              "跨频段串扰",
+              "—",
+              "≤ 0.021 rad"
+            ]
+          ],
+          "summary": "三档步态在 **24/24** 次未见速度测试中全部达标（单档消融 **100%** 独立，8,640 个对齐状态最大跨频段串扰 **≤ 0.0206 rad**），含推搡、动力学随机化和坡面在内的压力测试通过 **58/64** 次。"
+        }
+      ]
+    }
+  },
+  {
     "id": "sam3",
     "model": "Meta SAM 3",
     "field": "vision",
