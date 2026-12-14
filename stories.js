@@ -476,6 +476,190 @@ const stories = [
     }
   },
   {
+    "id": "sam3",
+    "model": "Meta SAM 3",
+    "field": "vision",
+    "seconds": 64,
+    "en": {
+      "title": "Compiling segmentation rules and new words directly into model weights",
+      "description": "Meta SAM 3 segments objects from text, boxes, or clicks, but real deployments often need hard privacy filters, part exclusions, or private and non-English concepts. Without adding any parameters or adapters, we use generalized Schur-complement absorption to free just 0.04%–0.20% of native MLP neurons and write rules directly into the weights—verified under strict zero-leakage COCO 2017 Val and unseen video splits, with sub-millisecond exact undo.",
+      "results": [
+        {
+          "title": "Part exclusion beats fair regularized LoRA",
+          "text": "2/4,736 vision neurons · +0 params · Unseen COCO-30 guardrail check",
+          "metrics": [
+            [
+              "Unseen COCO-30",
+              "0.9638",
+              "0.9993"
+            ],
+            [
+              "Truck body IoU",
+              "0.8745",
+              "0.9827"
+            ],
+            [
+              "Excluded wheel",
+              "100%",
+              "0.0%"
+            ]
+          ],
+          "summary": "Compared with the best retention-regularized **LoRA-r2** (only 25% of unseen images ≥0.99), ASPIRE holds **100% ≥0.99** (min 0.9915) and undoes cleanly in **0.154 ms**."
+        },
+        {
+          "title": "Zero-shot privacy from just 4 COCO images",
+          "text": "2/4,096 language neurons · 1.95 s compile · 0 test video frames seen",
+          "metrics": [
+            [
+              "60-fr HD video",
+              "204 dets",
+              "0"
+            ],
+            [
+              "Unseen COCO-30",
+              "263 dets",
+              "0"
+            ],
+            [
+              "3DPW + EgoBody",
+              "75 dets",
+              "0"
+            ]
+          ],
+          "summary": "Unseen synonyms (adult, stranger) and phrases also drop **100%** to zero; benches and trees hold **0.9995**, safe objects hold **0.9982**, and undo takes **0.139 ms**."
+        },
+        {
+          "title": "Zero-param Chinese \"小狗\" and alias \"bobo\"",
+          "text": "2 language neurons per word · Tested on 20 unseen COCO dog images",
+          "metrics": [
+            [
+              "Chinese \"小狗\"",
+              "0.000",
+              "0.9942"
+            ],
+            [
+              "Alias \"bobo\"",
+              "0.000",
+              "0.9342"
+            ],
+            [
+              "Unseen COCO-30",
+              "1.000",
+              "0.9997"
+            ]
+          ],
+          "summary": "\"小狗\" hits **100%** recall (\"a cute 小狗\" **0.895**), \"bobo\" hits **0.9897** median IoU (95% recall), and English \"dog\" stays at **0.9998**."
+        },
+        {
+          "title": "Prompt-conditional rules on the same image",
+          "text": "4/2,048 fusion ReLU neurons · Zero extra latency",
+          "metrics": [
+            [
+              "\"truck\" window",
+              "100%",
+              "0.0%"
+            ],
+            [
+              "\"wheel/window\"",
+              "1.000",
+              "0.9999"
+            ]
+          ],
+          "summary": "Prompting \"truck\" skips the window (0.0%) and wheels (3.95%) while keeping the body (**0.9843**); 20 unseen COCO trucks hold **0.9909** and COCO-30 holds **0.9914**."
+        }
+      ]
+    },
+    "zh": {
+      "title": "不加参数，把分割规则和新词直接写进权重",
+      "description": "官方 Meta SAM 3 能按文字、框选或点击分割任意物体，但在实际应用中常需要屏蔽路人隐私、跳过指定部件，或让它听懂中文和私人别名。我们不加任何外挂模块也不增加参数，只用广义舒尔补在原生网络中腾出极少数神经元（0.04%–0.20%），把规则直接写进权重，并经严格零泄露 COCO 2017 Val 与跨视频盲测验证，所有规则均支持亚毫秒级原样撤销。",
+      "results": [
+        {
+          "title": "剔除指定部件，不误伤其它物体（胜过公平 LoRA）",
+          "text": "只改 2 个视觉神经元 · +0 参数 · 严格零泄露 COCO-30 护栏检验",
+          "metrics": [
+            [
+              "未见 COCO-30",
+              "0.9638",
+              "0.9993"
+            ],
+            [
+              "卡车车身保持",
+              "0.8745",
+              "0.9827"
+            ],
+            [
+              "目标左轮残留",
+              "100%",
+              "0.0%"
+            ]
+          ],
+          "summary": "对比同层带保留正则的最优公平 **LoRA-r2**（仅 25% 未见图 ≥0.99），本方法 **100% 未见图 ≥0.99**（最差 0.9915），且 **0.154 ms** 即可原样撤销。"
+        },
+        {
+          "title": "仅用 4 张图，实现跨视频零样本隐私屏蔽",
+          "text": "只改 2 个语言神经元 · 耗时 1.95 秒 · 与测试视频零重叠",
+          "metrics": [
+            [
+              "60 帧未见视频",
+              "204 检出",
+              "0"
+            ],
+            [
+              "未见 COCO-30",
+              "263 检出",
+              "0"
+            ],
+            [
+              "3DPW+EgoBody",
+              "75 检出",
+              "0"
+            ]
+          ],
+          "summary": "未见同义词（adult / stranger）与组合短语也 **100% 清零**；同画面长椅与树保持 **0.9995**，其它安全物体均值 **0.9982**，**0.139 ms** 撤销。"
+        },
+        {
+          "title": "零参数教会中文“小狗”和私有别名“bobo”",
+          "text": "每词只改 2 个语言神经元 · 20 张未见 COCO 小狗图盲测",
+          "metrics": [
+            [
+              "中文“小狗”",
+              "0.000",
+              "0.9942"
+            ],
+            [
+              "别名“bobo”",
+              "0.000",
+              "0.9342"
+            ],
+            [
+              "未见 COCO-30",
+              "1.000",
+              "0.9997"
+            ]
+          ],
+          "summary": "“小狗”召回率 **100%**（组合短语“a cute 小狗”达 **0.895**），“bobo”中位数 **0.9897**（95% 召回），英文原词保持 **0.9998** 不掉点。"
+        },
+        {
+          "title": "同一张图，按提示词自动切换分割规则",
+          "text": "只改 4 个图文融合神经元 · 零额外延迟",
+          "metrics": [
+            [
+              "输 truck 跳过窗",
+              "100%",
+              "0.0%"
+            ],
+            [
+              "单查轮/窗保持",
+              "1.000",
+              "0.9999"
+            ]
+          ],
+          "summary": "输入“truck”自动跳过车窗（0.0%）与车轮（3.95%）并保留车身 **0.9843**；20 张未见 COCO 卡车保持 **0.9909**，未见 COCO-30 护栏 **0.9914**。"
+        }
+      ]
+    }
+  },
+  {
     "id": "nerf",
     "model": "NeRF · NeRO · NeuS",
     "field": "vision",

@@ -14,7 +14,7 @@ const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['infinisplat','sdxl'])
-const assetVersions=new Map([['lingbot','23'],['nerf','33'],['vggt-omega','33'],['schur-7b','33'],['mace','22'],['pi05-prog','rework3'],['driving','aspire1'],['pi05-adapt','rework3'],['spectral-law','rework4'],['progvla','rework4']])
+const assetVersions=new Map([['lingbot','23'],['nerf','33'],['vggt-omega','33'],['schur-7b','33'],['mace','22'],['pi05-prog','rework3'],['driving','aspire1'],['pi05-adapt','rework3'],['spectral-law','rework4'],['progvla','rework4'],['sam3','rigorous1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -68,6 +68,7 @@ function updateSelection(){
  $('#nextField').innerHTML='<span>'+t('Next field','下一个领域')+'</span><strong>'+group(next)+'</strong><img loading="lazy" alt="" src="'+cover(storiesFor(next)[0].id)+'">'
 }
 const moments={
+ sam3:[[0,'Overview','概览'],[9,'Part exclusion vs. LoRA','部件剔除对比公平 LoRA'],[21,'Zero-shot video privacy','4 图零样本视频隐私'],[35,'Chinese & alias teaching','零参数中文与别名'],[46,'Concept-conditional split','同图概念条件拆分']],
  nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
  'vggt-omega':[[19,'Keep the surfboard','移除人物，保留冲浪板'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
  'pi05-prog':[[25, 'Pruning without fine-tuning', '零微调裁剪对比'], [39, '3.28×–4.90× speedup', '3.28×–4.90× 端侧提速'], [60, 'Built-in safety retreat', '内置禁区避险规则']],
