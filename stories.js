@@ -151,12 +151,66 @@ const stories = [
     "field": "vision",
     "seconds": 210,
     "en": {
-      "title": "Reshaping and recoloring 3D objects",
-      "description": "We edit neural field weights to reshape and recolor 3D objects in successive steps without changing the architecture or parameter count. In Conditional NeuS, one edit transfers to unseen objects of the same class."
+      "title": "Editing 3D objects through network weights",
+      "description": "We edit the weights of NeRF, NeRO and NeuS to change color, shape and pose without changing the architecture or parameter count. We compare matching views to check for changes outside the target area. In Conditional NeuS, we edit one reference object and freeze the weights to test whether the design transfers to new shapes in the same category.",
+      "results": [
+        {
+          "title": "Local recoloring",
+          "text": "NeRF · Lego excavator",
+          "summary": "Turning the bucket blue took **4.55 s**. PSNR outside the edited region was **33.84 dB**."
+        },
+        {
+          "title": "Removal and reshaping",
+          "text": "NeRF · Lego excavator",
+          "summary": "We removed the bucket, light and tracks in turn. Separate edits scaled bucket length by **1.32×** and total height by **1.38×**."
+        },
+        {
+          "title": "Sequential geometry edits",
+          "text": "NeuS · Vase and chair  NeRO · Rosette",
+          "summary": "Adding handles preserved the vase opening. Drilling and adding bars gave the chair and rosette **0 → 1 → 2 → 4** openings."
+        },
+        {
+          "title": "One edit across chair designs",
+          "text": "Conditional NeuS · 128 unseen synthetic chairs",
+          "summary": "We edited one reference chair and froze the weights. After pose and size alignment, **128/128** chairs in the same family passed the three-hole pattern checks."
+        },
+        {
+          "title": "Motion and static regions",
+          "text": "NeRF, NeRO and NeuS · 30 motion tests",
+          "summary": "Across 10 NeRF motions, background PSNR averaged **32.52 dB**."
+        }
+      ]
     },
     "zh": {
-      "title": "编辑三维物体的形状与颜色",
-      "description": "我们直接编辑三维神经场的权重，连续调整物体的局部形状和颜色，保持网络结构和参数量不变。在条件式 NeuS 中，只需编辑一个参考物体，同一修改就能应用到未见过的同类物体上。"
+      "title": "编辑三维物体的形状与外观",
+      "description": "NeRF、NeRO 和 NeuS 用神经网络表示三维场景。我们直接编辑已有权重来改变物体的颜色、形状和姿态，保持网络结构和参数量不变。实验从相同视角检查未编辑区域的变化，并用条件式 NeuS 测试能否只编辑一个参考物体，就把设计迁移到同类新物体。",
+      "results": [
+        {
+          "title": "局部换色",
+          "text": "NeRF · Lego 挖掘机",
+          "summary": "挖斗由黄变蓝，权重更新耗时 **4.55 秒**。未编辑区域的 PSNR 为 **33.84 dB**。"
+        },
+        {
+          "title": "连续删除与形变",
+          "text": "NeRF · Lego 挖掘机",
+          "summary": "依次移除挖斗、车顶红灯和两侧履带。另两项测试分别将挖斗拉长至 **1.32 倍**、整机拉高至 **1.38 倍**。"
+        },
+        {
+          "title": "连续修改几何结构",
+          "text": "NeuS · 瓷瓶与椅背　NeRO · 金属花饰",
+          "summary": "瓷瓶加上双耳后仍保留通孔。椅背和花饰先开孔，再加竖梁和横梁，通孔数依次为 **0 → 1 → 2 → 4**。"
+        },
+        {
+          "title": "一次编辑，迁移到新椅型",
+          "text": "Conditional NeuS · 128 款未见的同系列合成椅",
+          "summary": "只在一把参考椅的椅背上写入三孔图案，随后固定权重。校正姿态和尺寸后，**128 款全部通过**三孔图案检查。"
+        },
+        {
+          "title": "关节动画与背景保真度",
+          "text": "NeRF、NeRO、NeuS · 共 30 组动作",
+          "summary": "通过权重控制顶盖开合、吊桥升降和灯头转动。NeRF 的 10 组动作中，背景 PSNR 平均为 **32.52 dB**。"
+        }
+      ]
     }
   },
   {
