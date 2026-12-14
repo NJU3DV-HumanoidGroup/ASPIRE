@@ -3,10 +3,10 @@ const stories = [
     "id": "pi05-prog",
     "model": "π0.5",
     "field": "robotics",
-    "seconds": 82,
+    "seconds": 56,
     "en": {
-      "title": "Compressing a robot model for real-time control and built-in safety",
-      "description": "π0.5 controls a robot arm from two camera views and a language instruction, but the original model is heavy and slow to run. Using generalized Schur-complement absorption, we physically remove redundant channels and layers while folding their contribution into the remaining weights, cutting latency and memory with almost no drop in accuracy. We also free two native channels to encode a restricted-zone safety rule directly in the weights with zero extra parameters or latency.",
+      "title": "Compressing a robot model for real-time edge control",
+      "description": "π0.5 controls a robot arm from two camera views and a language instruction, but the original model is heavy and slow to run. Using generalized Schur-complement absorption, we physically remove redundant channels and layers while folding their contribution into the remaining weights, cutting latency and memory with almost no drop in accuracy—both without fine-tuning and with compact edge distillation.",
       "results": [
         {
           "title": "Pruning without fine-tuning",
@@ -26,7 +26,7 @@ const stories = [
           "summary": "At **25%** and **50%** pruning, accuracy stays at **95.0%**, whereas standard magnitude pruning collapses to **0.0%** at 43%."
         },
         {
-          "title": "12-layer balanced: 3.28× faster",
+          "title": "12-layer balanced: 46.67 → 14.21 ms",
           "text": "LIBERO · All 40 tasks, 400 closed-loop trials",
           "metrics": [
             [
@@ -45,10 +45,10 @@ const stories = [
               "95.00%"
             ]
           ],
-          "summary": "Active parameters drop **67.4%** (2.83B → **923M**) at **70 Hz** control, slightly beating the original model on object and goal tasks."
+          "summary": "Active parameters drop **67.4%** (2.83B → **923M**) at **70 Hz** control (**0.13 s** vs. 0.42 s episode compute), slightly beating the original model on object and goal tasks."
         },
         {
-          "title": "10-layer ultra-fast: 4.90× faster",
+          "title": "10-layer ultra-fast: 46.67 → 9.52 ms",
           "text": "LIBERO · All 40 tasks, 400 closed-loop trials",
           "metrics": [
             [
@@ -67,30 +67,13 @@ const stories = [
               "91.75%"
             ]
           ],
-          "summary": "Active parameters drop **79.0%** to **593M** via physically smaller weight matrices (no zero masking), reaching **105 Hz**."
-        },
-        {
-          "title": "Built-in restricted-zone retreat",
-          "text": "2 channels freed in 12-layer model · +0 extra params, +0 latency",
-          "metrics": [
-            [
-              "Hazard retreat",
-              "No rule",
-              "100.0%"
-            ],
-            [
-              "False triggers",
-              "—",
-              "0.0%"
-            ]
-          ],
-          "summary": "Freeing 2 channels adds just **0.0018%** weight error; on a 200-trial normal check it holds **96.50% (193/200)** and lifts away immediately when pushed into the restricted zone."
+          "summary": "Active parameters drop **79.0%** to **593M** via physically smaller weight matrices (no zero masking), cutting episode compute to **0.08 s** at **105 Hz**."
         }
       ]
     },
     "zh": {
-      "title": "把机械臂大模型压小提速，同时写入避险规则",
-      "description": "π0.5 根据两路相机画面和语言指令控制机械臂，但原版参数量大、推理较慢。我们用广义舒尔补把冗余通道和层真正裁掉，并把被删权重的贡献吸收到保留参数中，在大幅提速、省显存的同时稳住任务成功率；还在模型最后一层腾出两个原生通道，直接写入禁区避险规则，不增加任何参数或延迟。",
+      "title": "把机械臂大模型压小提速，保持端侧实时控制",
+      "description": "π0.5 根据两路相机画面和语言指令控制机械臂，但原版参数量大、推理较慢。我们用广义舒尔补把冗余通道和层真正裁掉，并把被删权重的贡献吸收到保留参数中，无论不微调直接裁剪还是端侧蒸馏压缩，都能在大幅降耗时、省显存的同时稳住任务成功率。",
       "results": [
         {
           "title": "不微调直接裁剪，仍保持 82.5%",
@@ -110,7 +93,7 @@ const stories = [
           "summary": "裁掉 **25%** 或 **50%** 时成功率仍稳在 **95.0%**；而传统幅值剪枝裁到 43% 时就跌至 **0.0%**。"
         },
         {
-          "title": "12 层均衡版：快 3.28 倍，成功率几乎不变",
+          "title": "12 层均衡版：46.67 → 14.21 ms，成功率几乎不变",
           "text": "LIBERO 全部 40 项任务 · 400 次闭环测试",
           "metrics": [
             [
@@ -129,10 +112,10 @@ const stories = [
               "95.00%"
             ]
           ],
-          "summary": "活跃参数从 28.3 亿缩减至 **9.23 亿（−67.4%）**，控制频率达 **70 Hz**，在物体和目标两组任务上略高于原版。"
+          "summary": "活跃参数从 28.3 亿缩减至 **9.23 亿（−67.4%）**，控制频率达 **70 Hz**（单回合计算耗时从 0.42 s 降至 **0.13 s**），在物体和目标两组任务上略高于原版。"
         },
         {
-          "title": "10 层超快版：快 4.90 倍，突破 100 Hz",
+          "title": "10 层超快版：46.67 → 9.52 ms，突破 100 Hz",
           "text": "LIBERO 全部 40 项任务 · 400 次闭环测试",
           "metrics": [
             [
@@ -151,24 +134,7 @@ const stories = [
               "91.75%"
             ]
           ],
-          "summary": "活跃参数缩减 **79.0%** 至 **5.93 亿**，真正把权重矩阵裁小（非置零掩码），实测控制频率达 **105 Hz**。"
-        },
-        {
-          "title": "内置禁区避险，零额外参数",
-          "text": "在 12 层版末层腾出 2 个原生通道写入安全规则 · +0 参数、+0 延迟",
-          "metrics": [
-            [
-              "禁区自动抬升",
-              "无规则",
-              "100.0%"
-            ],
-            [
-              "安全区误触发",
-              "—",
-              "0.0%"
-            ]
-          ],
-          "summary": "腾出 2 个通道的权重误差仅 **0.0018%**；200 局正常作业复测完成率 **96.50% (193/200)**，被推入禁区后立即向上撤离。"
+          "summary": "活跃参数缩减 **79.0%** 至 **5.93 亿**，真正把权重矩阵裁小（非置零掩码），单回合计算耗时降至 **0.08 s**，实测控制频率达 **105 Hz**。"
         }
       ]
     }
