@@ -15,7 +15,7 @@ let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['hmr','infinisplat','coder','sam3d','sdxl','keyflat'])
 const aspireAssets=new Set(['lingbot','p2w','mace','driving'])
-const assetQuery=id=>aspireAssets.has(id)?'?v=aspire1':updatedAssets.has(id)?'?v=10':''
+const assetQuery=id=>id==='pi05-prog'?'?v=20':aspireAssets.has(id)?'?v=aspire1':updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
 const initialTitle=()=>t('Weight-Space Programming','权重编辑 · Weight Space')
@@ -70,7 +70,7 @@ function updateSelection(){
 const moments={
  nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
  'vggt-omega':[[19,'Keep the ball','移除人物，保留足球'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
- 'pi05-prog':[[32,'Learn a skill','少样本学习'],[66,'Remove a skill','单独撤销技能'],[77,'Avoid the restricted zone','抬升避险']],
+ 'pi05-prog':[[33,'Learn a skill','少样本学习'],[66,'Remove a skill','单独撤销技能'],[77,'Avoid the restricted zone','抬升避险']],
  'pi05-adapt':[[28,'Wrist camera blackout','腕部相机黑屏'],[48,'Switch patches','切换权重补丁'],[60,'New gripper','更换夹爪']],
  driving:[[15,'Braking target','减速目标'],[21.3,'Edit two layers','编辑两层权重'],[32,'Crosswalk replay','过街对比']],
  'flow-vla':[[3,'Stop the reach','阻止放碗上灶'],[11,'Keep the stove off','阻止开灶'],[19,'Place the bowl','照常放碗入盘']],

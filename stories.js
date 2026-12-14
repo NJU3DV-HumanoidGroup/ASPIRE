@@ -43,7 +43,7 @@ const stories = [
   },
   {
     "id": "pi05-prog",
-    "model": "π0.5-Prog",
+    "model": "π0.5",
     "field": "robotics",
     "seconds": 107,
     "en": {
@@ -57,7 +57,7 @@ const stories = [
   },
   {
     "id": "pi05-adapt",
-    "model": "π0.5-Adapt",
+    "model": "π0.5",
     "field": "robotics",
     "seconds": 77,
     "en": {
