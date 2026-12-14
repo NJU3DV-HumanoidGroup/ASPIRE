@@ -13,8 +13,8 @@ const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
-const updatedAssets=new Set(['hmr','infinisplat','coder','sam3d','sdxl','keyflat'])
-const assetVersions=new Map([['lingbot','23'],['p2w','23'],['mace','22'],['pi05-prog','20'],['driving','aspire1']])
+const updatedAssets=new Set(['hmr','infinisplat','sam3d','sdxl'])
+const assetVersions=new Map([['lingbot','23'],['nerf','33'],['vggt-omega','33'],['schur-7b','33'],['mace','22'],['pi05-prog','20'],['driving','aspire1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -69,15 +69,14 @@ function updateSelection(){
 }
 const moments={
  nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
- 'vggt-omega':[[19,'Keep the ball','移除人物，保留足球'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
+ 'vggt-omega':[[19,'Keep the surfboard','移除人物，保留冲浪板'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
  'pi05-prog':[[33,'Learn a skill','少样本学习'],[66,'Remove a skill','单独撤销技能'],[77,'Avoid the restricted zone','抬升避险']],
  'pi05-adapt':[[28,'Wrist camera blackout','腕部相机黑屏'],[48,'Switch patches','切换权重补丁'],[60,'New gripper','更换夹爪']],
  driving:[[15,'Braking target','减速目标'],[21.3,'Edit two layers','编辑两层权重'],[32,'Crosswalk replay','过街对比']],
  'flow-vla':[[3,'Stop the reach','阻止放碗上灶'],[11,'Keep the stove off','阻止开灶'],[19,'Place the bowl','照常放碗入盘']],
  lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
  infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
- p2w:[[12.4,'Inside Qwen','模型结构'],[33.4,'Write three policies','写入三条规则'],[73.4,'Test two units','单元开关测试']],
- keyflat:[[16,'Inside the weights','权重内计数机制'],[22.5,'GSM8K comparison','数学题对比'],[30.5,'Zero false triggers','日常对话零误触']],
+ 'schur-7b':[[0,'In-place circuits','原位神经电路'],[22.8,'Prompt to weights','提示词写入权重'],[63,'Soft state machine','软状态机']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
  mace:[[11.4,'Model architecture','网络结构'],[19.4,'Weight editing','权重编辑'],[70.4,'Atoms in motion','原子运动']]
 }
@@ -501,6 +500,7 @@ document.addEventListener('click',e=>{
 function route(){
  if(large)shrink()
  if(directory.open)directory.close()
+ if(['#demo/p2w','#demo/keyflat','#demo/coder'].includes(location.hash))changeURL(filmHash('schur-7b'))
  const hash=location.hash
  const f=hash.startsWith('#demo/')?find(fieldAtURL()):null
  if(f)navigateToFilm(f)
