@@ -37,7 +37,7 @@ function changeURL(hash,push=false){
 }
 function title(){
  const item=location.hash.startsWith('#demo/')?find(fieldAtURL()):null
- document.title=item?item.model+' — '+initialTitle():initialTitle()
+ document.title=item?item.model+' — '+initialTitle():$('#heading').textContent
 }
 function updateText(){
  document.documentElement.lang=t('en','zh-CN')
