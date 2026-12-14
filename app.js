@@ -73,7 +73,6 @@ const moments={
  'vggt-omega':[[19,'Keep the surfboard','移除人物，保留冲浪板'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
  'pi05-prog':[[25, 'Pruning without fine-tuning', '零微调裁剪对比'], [39, '3.28×–4.90× speedup', '3.28×–4.90× 端侧提速'], [60, 'Built-in safety retreat', '内置禁区避险规则']],
  'pi05-adapt':[[28, 'Wrist camera blackout', '腕部相机黑屏'], [45, 'Failover & rollback', '中途切换与恢复'], [58, 'Inverted gripper & flip', '夹爪反转与相机倒装']],
- 'flow-vla':[[3,'Stop the reach','阻止放碗上灶'],[11,'Keep the stove off','阻止开灶'],[19,'Place the bowl','照常放碗入盘']],
  lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
  infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],

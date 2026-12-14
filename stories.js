@@ -318,20 +318,6 @@ const stories = [
     }
   },
   {
-    "id": "flow-vla",
-    "model": "π0.5 · LIBERO",
-    "field": "robotics",
-    "seconds": 50,
-    "en": {
-      "title": "Teaching a robot when to stop",
-      "description": "π0.5 follows instructions in a simulated LIBERO kitchen. We edit its weights so the arm stops before putting a bowl on the stove or turning the stove on, yet still places the bowl on a plate."
-    },
-    "zh": {
-      "title": "让机械臂识别危险的操作",
-      "description": "π0.5 在 LIBERO 仿真厨房中按指令操作物品。我们把安全规则写入权重，让机械臂在把碗放上灶台或打开炉灶前停下，同时仍能按指令把碗放进盘子。"
-    }
-  },
-  {
     "id": "progvla",
     "model": "Flow VLA · Meta-World",
     "field": "robotics",
