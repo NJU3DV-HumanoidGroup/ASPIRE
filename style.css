@@ -99,6 +99,10 @@ nav{gap:32px}
 }
 @media(min-width:761px) and (max-width:1050px){
  #demo-sdxl .details{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #demo-mace .details{grid-template-columns:minmax(0,1fr)}
+ #demo-mace .details dl{grid-template-columns:auto max-content}
+ #demo-mace .details dd{justify-content:flex-end;font-size:1em}
+ #demo-mace .details dd+dt{margin:0}
  .details.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
  .details.compact dl{grid-template-columns:auto max-content}
  .details.compact dd{font-size:1em}
