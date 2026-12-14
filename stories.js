@@ -717,182 +717,192 @@ const stories = [
     "id": "sam3",
     "model": "Meta SAM 3",
     "field": "vision",
-    "seconds": 64,
+    "seconds": 49,
     "en": {
-      "title": "Compiling segmentation rules and new words directly into model weights",
-      "description": "Meta SAM 3 segments objects from text, boxes, or clicks, but real deployments often need hard privacy filters, part exclusions, or private and non-English concepts. Without adding any parameters or adapters, we use generalized Schur-complement absorption to free just 0.04%–0.20% of native MLP neurons and write rules directly into the weights—verified under strict zero-leakage COCO 2017 Val and unseen video splits, with sub-millisecond exact undo.",
+      "title": "Compiling omni-modal privacy rules and new words directly into model weights",
+      "description": "Meta SAM 3 segments objects from text, boxes, or clicks, but real deployments often need hard privacy filters that cannot be bypassed by rephrasing, boxing, or clicking—or private and non-English concepts learned without training images. Without adding any parameters or using backpropagation, we use generalized Schur-complement absorption to vacate a tiny set of native MLP neurons and write closed-form rules directly into the weights, verified on unseen COCO 2017 Val and unseen video with sub-millisecond exact undo.",
       "results": [
         {
-          "title": "Part exclusion beats fair regularized LoRA",
-          "text": "2/4,736 vision neurons · +0 params · Unseen COCO-30 guardrail check",
+          "title": "Omni-modal human privacy across every prompt",
+          "text": "14 native neurons · +0 params · 10.2 s closed-form compile",
           "metrics": [
             [
-              "Unseen COCO-30",
-              "0.9638",
-              "0.9993"
-            ],
-            [
-              "Truck body IoU",
-              "0.8745",
-              "0.9827"
-            ],
-            [
-              "Excluded wheel",
+              "Explicit / synonyms",
               "100%",
               "0.0%"
-            ]
-          ],
-          "summary": "Compared with the best retention-regularized **LoRA-r2** (only 25% of unseen images ≥0.99), ASPIRE holds **100% ≥0.99** (min 0.9915) and undoes cleanly in **0.154 ms**."
-        },
-        {
-          "title": "Zero-shot privacy from just 4 COCO images",
-          "text": "2/4,096 language neurons · 1.95 s compile · 0 test video frames seen",
-          "metrics": [
-            [
-              "60-fr HD video",
-              "204 dets",
-              "0"
             ],
             [
-              "Unseen COCO-30",
-              "263 dets",
-              "0"
+              "Bypass (body/clothes)",
+              "100%",
+              "0.22% / 0%"
             ],
             [
-              "3DPW + EgoBody",
-              "75 dets",
-              "0"
+              "Direct box / click",
+              "100%",
+              "2.16% / 2.92%"
             ]
           ],
-          "summary": "Unseen synonyms (adult, stranger) and phrases also drop **100%** to zero; benches and trees hold **0.9995**, safe objects hold **0.9982**, and undo takes **0.139 ms**."
+          "summary": "Unseen COCO-30 drops **100%** to zero detections for \"person\", \"adult\", \"stranger\", and phrases, while non-person guardrail images stay at **0.9998** IoU."
         },
         {
-          "title": "Zero-param Chinese \"小狗\" and alias \"bobo\"",
-          "text": "2 language neurons per word · Tested on 20 unseen COCO dog images",
+          "title": "Hide people while keeping objects in the same frame",
+          "text": "Zero cross-object bleed · Single box over person + surfboard",
           "metrics": [
+            [
+              "Same-img text IoU",
+              "1.000",
+              "0.9560"
+            ],
+            [
+              "Same-img box IoU",
+              "1.000",
+              "0.9314"
+            ],
+            [
+              "Joint box (person)",
+              "98.3%",
+              "0.7%"
+            ]
+          ],
+          "summary": "Even when one box encloses both a surfer and surfboard, the person drops to **0.7%** while the surfboard stays cleanly segmented (**98.9%** coverage)."
+        },
+        {
+          "title": "Zero-shot HD video privacy with instant rollback",
+          "text": "60-frame unseen street video · 0 video frames used",
+          "metrics": [
+            [
+              "60-fr person mask",
+              "100%",
+              "0.0%"
+            ],
+            [
+              "Tree / bench IoU",
+              "1.000",
+              "0.974 / 0.874"
+            ],
+            [
+              "Exact undo time",
+              "—",
+              "0.882 ms"
+            ]
+          ],
+          "summary": "Pedestrians vanish across all **60/60** frames while trees (**0.9738**) and benches (**0.8744**) stay intact; clearing the slots restores original masks (**0.9996**) in **0.882 ms**."
+        },
+        {
+          "title": "Teach new word \"bobo\" and Chinese \"小狗\" with zero images",
+          "text": "4 language neurons / word · 0.50 s compile · 20 unseen dog images",
+          "metrics": [
+            [
+              "New word \"bobo\"",
+              "0.000",
+              "0.9996"
+            ],
             [
               "Chinese \"小狗\"",
               "0.000",
-              "0.9942"
+              "0.9868"
             ],
             [
-              "Alias \"bobo\"",
-              "0.000",
-              "0.9342"
-            ],
-            [
-              "Unseen COCO-30",
-              "1.000",
-              "0.9997"
-            ]
-          ],
-          "summary": "\"小狗\" hits **100%** recall (\"a cute 小狗\" **0.895**), \"bobo\" hits **0.9897** median IoU (95% recall), and English \"dog\" stays at **0.9998**."
-        },
-        {
-          "title": "Prompt-conditional rules on the same image",
-          "text": "4/2,048 fusion ReLU neurons · Zero extra latency",
-          "metrics": [
-            [
-              "\"truck\" window",
-              "100%",
+              "No-dog false masks",
+              "—",
               "0.0%"
-            ],
-            [
-              "\"wheel/window\"",
-              "1.000",
-              "0.9999"
             ]
           ],
-          "summary": "Prompting \"truck\" skips the window (0.0%) and wheels (3.95%) while keeping the body (**0.9843**); 20 unseen COCO trucks hold **0.9909** and COCO-30 holds **0.9914**."
+          "summary": "Compiled purely in language space with **0 training images**; Chinese phrases reach **0.9946** IoU, while non-dog scenes stay at **0.0%** false alarms."
         }
       ]
     },
     "zh": {
-      "title": "不加参数，把分割规则和新词直接写进权重",
-      "description": "官方 Meta SAM 3 能按文字、框选或点击分割任意物体，但在实际应用中常需要屏蔽路人隐私、跳过指定部件，或让它听懂中文和私人别名。我们不加任何外挂模块也不增加参数，只用广义舒尔补在原生网络中腾出极少数神经元（0.04%–0.20%），把规则直接写进权重，并经严格零泄露 COCO 2017 Val 与跨视频盲测验证，所有规则均支持亚毫秒级原样撤销。",
+      "title": "不加参数，把全模态隐私屏蔽和新词直接写进权重",
+      "description": "官方 Meta SAM 3 能按文字、框选或点击分割任意物体，但在实际部署中常需要换词、框选、点击都绕不过的硬隐私屏蔽，以及无需图片训练就能学会的私有新词与中文概念。我们不加任何外挂模块也不做反向传播，只用广义舒尔补在原生网络中腾出极少数神经元，以闭式解把规则直接写进权重，并经未见 COCO 2017 Val 与未见视频验证，支持亚毫秒级原样撤销。",
       "results": [
         {
-          "title": "剔除指定部件，不误伤其它物体（胜过公平 LoRA）",
-          "text": "只改 2 个视觉神经元 · +0 参数 · 严格零泄露 COCO-30 护栏检验",
+          "title": "全模态隐私屏蔽：文字、换词、框选、点击全拦截",
+          "text": "14 个原生神经元 · +0 参数 · 10.2 秒闭式编译",
           "metrics": [
             [
-              "未见 COCO-30",
-              "0.9638",
-              "0.9993"
-            ],
-            [
-              "卡车车身保持",
-              "0.8745",
-              "0.9827"
-            ],
-            [
-              "目标左轮残留",
+              "直查人 / 同义词",
               "100%",
               "0.0%"
-            ]
-          ],
-          "summary": "对比同层带保留正则的最优公平 **LoRA-r2**（仅 25% 未见图 ≥0.99），本方法 **100% 未见图 ≥0.99**（最差 0.9915），且 **0.154 ms** 即可原样撤销。"
-        },
-        {
-          "title": "仅用 4 张图，实现跨视频零样本隐私屏蔽",
-          "text": "只改 2 个语言神经元 · 耗时 1.95 秒 · 与测试视频零重叠",
-          "metrics": [
-            [
-              "60 帧未见视频",
-              "204 检出",
-              "0"
             ],
             [
-              "未见 COCO-30",
-              "263 检出",
-              "0"
+              "绕过词 (身体/衣服)",
+              "100%",
+              "0.22% / 0%"
             ],
             [
-              "3DPW+EgoBody",
-              "75 检出",
-              "0"
+              "直接框选 / 点击人",
+              "100%",
+              "2.16% / 2.92%"
             ]
           ],
-          "summary": "未见同义词（adult / stranger）与组合短语也 **100% 清零**；同画面长椅与树保持 **0.9995**，其它安全物体均值 **0.9982**，**0.139 ms** 撤销。"
+          "summary": "未见 COCO-30 上“person / adult / stranger”及短语 **100% 清零**，无人物体护栏图保持 **0.9998**，全程零梯度微调。"
         },
         {
-          "title": "零参数教会中文“小狗”和私有别名“bobo”",
-          "text": "每词只改 2 个语言神经元 · 20 张未见 COCO 小狗图盲测",
+          "title": "同图区分：不分割人，照常保留其它物体",
+          "text": "不误伤同图背景 · 同框框住人与冲浪板实测",
           "metrics": [
+            [
+              "同图非人物文字",
+              "1.000",
+              "0.9560"
+            ],
+            [
+              "同图非人物框选",
+              "1.000",
+              "0.9314"
+            ],
+            [
+              "同框人物残留",
+              "98.3%",
+              "0.7%"
+            ]
+          ],
+          "summary": "即使同一个框同时框住冲浪者与冲浪板，人物残留降至 **0.7%**，而冲浪板仍保持完整分割（**98.9%** 覆盖）。"
+        },
+        {
+          "title": "未见视频全程隐身，亚毫秒级原样还原",
+          "text": "60 帧未见街景视频 · 零视频帧参与编译",
+          "metrics": [
+            [
+              "60 帧行人残留",
+              "100%",
+              "0.0%"
+            ],
+            [
+              "树木 / 长椅保持",
+              "1.000",
+              "0.974 / 0.874"
+            ],
+            [
+              "原样撤销耗时",
+              "—",
+              "0.882 ms"
+            ]
+          ],
+          "summary": "全 **60/60** 帧行人零检出，背景树木（**0.9738**）与长椅（**0.8744**）照常分割；清空槽位仅需 **0.882 ms** 即可恢复原样（**0.9996**）。"
+        },
+        {
+          "title": "不用图片，教会新词“bobo”与中文“小狗”",
+          "text": "每词仅改 4 个语言神经元 · 0.50 秒编译 · 20 张未见小狗图盲测",
+          "metrics": [
+            [
+              "新词“bobo”",
+              "0.000",
+              "0.9996"
+            ],
             [
               "中文“小狗”",
               "0.000",
-              "0.9942"
+              "0.9868"
             ],
             [
-              "别名“bobo”",
-              "0.000",
-              "0.9342"
-            ],
-            [
-              "未见 COCO-30",
-              "1.000",
-              "0.9997"
-            ]
-          ],
-          "summary": "“小狗”召回率 **100%**（组合短语“a cute 小狗”达 **0.895**），“bobo”中位数 **0.9897**（95% 召回），英文原词保持 **0.9998** 不掉点。"
-        },
-        {
-          "title": "同一张图，按提示词自动切换分割规则",
-          "text": "只改 4 个图文融合神经元 · 零额外延迟",
-          "metrics": [
-            [
-              "输 truck 跳过窗",
-              "100%",
+              "无狗场景误检",
+              "—",
               "0.0%"
-            ],
-            [
-              "单查轮/窗保持",
-              "1.000",
-              "0.9999"
             ]
           ],
-          "summary": "输入“truck”自动跳过车窗（0.0%）与车轮（3.95%）并保留车身 **0.9843**；20 张未见 COCO 卡车保持 **0.9909**，未见 COCO-30 护栏 **0.9914**。"
+          "summary": "纯语言权重闭式写入，全程 **0 张训练图**；中文短语达 **0.9946**，厨房等无狗画面误报率 **0.0%**。"
         }
       ]
     }
