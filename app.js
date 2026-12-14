@@ -14,8 +14,8 @@ const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['hmr','infinisplat','coder','sam3d','sdxl','keyflat'])
-const aspireAssets=new Set(['lingbot','p2w','mace','driving'])
-const assetQuery=id=>id==='pi05-prog'?'?v=20':aspireAssets.has(id)?'?v=aspire1':updatedAssets.has(id)?'?v=10':''
+const aspireAssets=new Set(['lingbot','p2w','driving'])
+const assetQuery=id=>id==='mace'?'?v=22':id==='pi05-prog'?'?v=20':aspireAssets.has(id)?'?v=aspire1':updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
 const initialTitle=()=>t('Weight-Space Programming','权重编辑 · Weight Space')
@@ -79,7 +79,7 @@ const moments={
  p2w:[[12.6,'Identify a request','识别请求'],[18.8,'Encode the rules','写入规则'],[31.3,'Protect the codename','保护机密代号']],
  keyflat:[[16,'Inside the weights','权重内计数机制'],[22.5,'GSM8K comparison','数学题对比'],[30.5,'Zero false triggers','日常对话零误触']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
- mace:[[11.6,'Free three channels','腾出三个通道'],[32.3,'Reverse the force','吸引变为排斥'],[37.8,'Atoms in motion','原子运动']]
+ mace:[[11.4,'Model architecture','网络结构'],[19.4,'Weight editing','权重编辑'],[70.4,'Atoms in motion','原子运动']]
 }
 const cover=id=>'covers/'+id+'-'+lang+'.webp'+assetQuery(id)
 const cueBox=$('#cinemaCues')

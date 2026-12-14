@@ -227,14 +227,14 @@ const stories = [
     "id": "mace",
     "model": "MACE-MP-0a",
     "field": "science",
-    "seconds": 58,
+    "seconds": 90,
     "en": {
-      "title": "Encoding a law of physics",
-      "description": "An iron atom and a zinc atom start unusually close together. The original model pulls them closer. We **write the ZBL law of short-range repulsion into the weights of MACE-MP-0a**. The force reverses and the atoms move apart."
+      "title": "Encoding repulsion in model weights",
+      "description": "An iron atom and a zinc atom start unusually close together. The original model pulls them closer. We **encode ZBL-based short-range repulsion directly into the weights of MACE-MP-0a**. The force reverses and the atoms move apart."
     },
     "zh": {
-      "title": "把原子间的短程排斥定律写入权重",
-      "description": "把铁原子和锌原子放到极近的距离，原版预测它们会继续靠近。我们**把描述短程排斥的 ZBL 公式写入 MACE-MP-0a 的权重**。在相同的初始条件下，力的方向反转，两个原子逐渐分开。"
+      "title": "把原子间的短程排斥行为写入权重",
+      "description": "铁原子和锌原子相距极近时，原模型预测它们会继续靠近。我们**把基于 ZBL 的短程排斥行为直接写入 MACE-MP-0a 的权重**。在相同的初始条件下，力的方向反转，两个原子逐渐分开。"
     }
   }
 ]
