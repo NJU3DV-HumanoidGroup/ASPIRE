@@ -104,7 +104,14 @@ function renderCues(el,box){
        el.media.auto=true
        if(v.hasAttribute('src'))v.play().catch(()=>{})
      }
-     if(!cinema.open)centerStage(el)
+     if(!cinema.open){
+       const menu=$('.chapters',el)
+       if(menu?.open){
+         menu.open=false
+         $('summary',menu).focus({preventScroll:true})
+       }
+       centerStage(el)
+     }
    }
    box.append(button)
  })
@@ -126,19 +133,15 @@ function highlight(el){
  }
 }
 function renderCaption(el,f){
- const copy=f[lang]
- $('.caption',el).innerHTML='<div class="heading"><strong class="model">'+f.model+'</strong><h2 id="title-'+f.id+'">'+copy.title+'</h2></div>'+
-   '<div class="explanation"><p></p>'+
-   (f.id==='tts'?'<div class="notice">'+icon('audio')+t('Turn on sound to compare voices','请打开声音对比声纹')+'</div>':'')+
-   '</div>'
- const paragraph=$('.caption p',el)
- copy.description.split('**').forEach((part,i)=>{
-  if(i%2){
-   const strong=document.createElement('strong')
-   strong.textContent=part
-   paragraph.append(strong)
-  }else paragraph.append(part)
- })
+ $('.model',el).textContent=f.model
+ $('h2',el).textContent=f[lang].title
+ const menu=$('.chapters',el)
+ if(menu){
+   const summary=$('summary',menu)
+   const label=t('Chapters','章节')
+   summary.innerHTML=icon('chapters')+'<span>'+label+'</span>'
+   actionLabel(summary,label)
+ }
  const toolbar=$('.movie-actions',el)
  toolbar.innerHTML='<button class="action expand stretch">'+icon('enlarge')+'<span>'+t('Expand video','放大播放')+'</span></button>'+
    '<button class="action share">'+icon('link')+'<span aria-live="polite">'+t('Copy link','复制链接')+'</span></button>'
@@ -170,16 +173,18 @@ function localize(el){
 }
 function createFilm(f,n){
  const el=document.createElement('article')
- const lead=n===0
- const spotlight=n===1&&storiesFor(f.field).length===4
- el.className='film '+(lead?'lead':spotlight?'spotlight':'companion')
+ el.className='film'
  el.id='demo-'+f.id
  el.dataset.id=f.id
  el.setAttribute('aria-labelledby','title-'+f.id)
- el.innerHTML='<div class="caption"></div><div class="stage"><div class="player">'+
- '<video class="full" playsinline controls preload="none"></video><span class="loading" role="status" hidden></span>'+
- '<button class="poster"><img '+(lead?'':'loading="lazy"')+' alt="" width="1440" height="810"></button>'+
- '</div></div><div class="under"><button class="watch"></button>'+(lead?'<div class="segmentbar"></div>':'')+'<div class="movie-actions"></div></div>'
+ const chapters=moments[f.id]?'<details class="chapters"><summary class="action"></summary><div class="segmentbar"></div></details>':''
+ el.innerHTML='<div class="experiment">'+
+   '<div class="caption"><strong class="model"></strong><h2 id="title-'+f.id+'"></h2><div class="explanation"></div></div>'+
+   '<div class="stage"><div class="player">'+
+   '<video class="full" playsinline controls preload="none"></video><span class="loading" role="status" hidden></span>'+
+   '<button class="poster"><img '+(n===0?'':'loading="lazy"')+' alt="" width="1440" height="810"></button>'+
+   '</div></div><div class="under"><button class="watch"></button>'+chapters+'<div class="movie-actions"></div></div>'+
+   '</div><div class="details"></div>'
  el.player=$('.player',el)
  localize(el)
  const v=$('.full',el)
@@ -447,7 +452,18 @@ function toggleLanguage(){
  if(el&&y<=115&&!large)scrollBy({top:el.getBoundingClientRect().top-y,behavior:'instant'})
 }
 $$('[data-lang]').forEach(btn=>btn.onclick=toggleLanguage)
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return
+ const menu=$('.chapters[open]')
+ if(menu){
+  menu.open=false
+  $('summary',menu).focus({preventScroll:true})
+ }
+})
 document.addEventListener('click',e=>{
+ for(const menu of $$('.chapters[open]')){
+  if(!menu.contains(e.target))menu.open=false
+ }
  if(e.target.closest('a[href="#top"]'))pauseOtherFilms(null)
 })
 function route(){
