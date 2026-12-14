@@ -1129,100 +1129,58 @@ const stories = [
     "id": "sdxl",
     "model": "Stable Diffusion XL Base 1.0",
     "field": "vision",
-    "seconds": 34,
+    "seconds": 57,
     "en": {
-      "title": "Removing objects from generated images",
-      "description": "Original model: stock Stable Diffusion XL Base 1.0 (dual CLIP text encoders, a 2.57B-parameter U-Net, and the VAE). Edit: keeping both CLIP encoders and the VAE frozen, we update only 153 cross-attention and conditioning tensors inside the U-Net in place (+0 parameters) to erase five concepts at once—church, parachute, garbage truck, cassette player, and golf ball—and also build a compact variant that prunes one redundant block per deep stack (10 → 9, 2.36B params). With prompts and seeds fixed, we test explicit and implicit erasure, nearby-class protection, and MS-COCO quality.",
+      "title": "Removing an object without changing the prompt",
+      "description": "ASPIRE uses G-Schur to edit SDXL’s U-Net weights without adding parameters. We pair target objects with backgrounds in 80 examples, such as a church with a meadow. Another 180 prompts help preserve the model’s ability to draw other subjects. We compare both models with identical prompts, seeds and sampling settings.",
       "results": [
         {
-          "title": "153-tensor five-concept erasure",
-          "text": "Stock SDXL-1.0 vs. in-place U-Net edit (153 cross-attention and conditioning tensors updated, CLIP and VAE frozen, +0 params) on explicit and keyword-free prompts.",
+          "title": "Target object erasure",
+          "text": "In a separate Imagenette test, each model generates 10 images per target class across five classes. ResNet‑50’s top prediction differs from the target in 9 of 50 images before editing and 42 of 50 after.",
           "metrics": [
             [
               "Target erasure ↑",
-              "16%",
-              "92%"
-            ],
-            [
-              "Implicit erasure ↑",
-              "36%",
-              "78%+"
+              "18%",
+              "84%"
             ]
           ]
         },
         {
-          "title": "Compact U-Net block pruning",
-          "text": "Stock SDXL-1.0 vs. compact edited U-Net with one redundant block pruned per deep stack (10 → 9), cutting parameters and speeding up sampling.",
+          "title": "Preserving other subjects",
+          "text": "For the other five Imagenette classes, each model again generates 10 images per class. ResNet‑50 correctly classifies all 50 images before and after editing.",
           "metrics": [
             [
-              "U-Net params −8.1%",
-              "2.57B",
-              "2.36B"
-            ],
-            [
-              "Inference speed ↑",
-              "1.00×",
-              "1.055×"
-            ]
-          ]
-        },
-        {
-          "title": "Retention & image quality",
-          "text": "Compared to stock SDXL-1.0, close neighbors like hot air balloons hold 82% accuracy (matching original), retained classes stay at 100%, and MS-COCO scenes remain natural.",
-          "metrics": [
-            [
-              "MS-COCO FID ↓",
-              "208.3",
-              "203.4"
+              "Retained accuracy ↑",
+              "100%",
+              "100%"
             ]
           ]
         }
       ]
     },
     "zh": {
-      "title": "抑制图像生成中的指定物体",
-      "description": "原始模型为官方 Stable Diffusion XL Base 1.0（双 CLIP 文本编码器、25.7 亿参数 U-Net 与 VAE）。我们冻结双 CLIP 与 VAE，仅在 U-Net 中原位更新 153 个交叉注意力与条件张量（+0 参数），同步擦除教堂、降落伞、垃圾车、卡带机与高尔夫球五类概念；同时构建紧凑版，将每组深层堆叠裁剪 1 个冗余块（10 → 9，U-Net 减至 23.6 亿参数）。固定提示词与随机种子，我们评测显式与隐式擦除、相近类别保留及 MS-COCO 日常场景画质。",
+      "title": "不改提示词，抑制指定物体的生成",
+      "description": "ASPIRE 用 G-Schur 直接编辑 SDXL 的 U-Net 权重，不增加参数。80 对提示词将目标物体与背景配对，例如教堂与草地。另用 180 条提示词，让模型仍能画出自行车、湖泊等内容。原版和编辑版使用相同的提示词、随机种子和采样设置。",
       "results": [
         {
-          "title": "U-Net 153 张量五概念擦除",
-          "text": "对比官方原版 SDXL-1.0 与原位编辑版（冻结双 CLIP/VAE，仅改 153 个 U-Net 张量，+0 参数），在显式与隐式提示下均大幅消除五类目标。",
+          "title": "目标物体擦除",
+          "text": "独立评测选取 Imagenette 的 5 个目标类，每个模型每类生成 10 张图。按 ResNet‑50 的首选分类统计，未被识别为目标类的图像从 9/50 增至 42/50。",
           "metrics": [
             [
               "目标擦除率 ↑",
-              "16%",
-              "92%"
-            ],
-            [
-              "隐式擦除率 ↑",
-              "36%",
-              "78%+"
+              "18%",
+              "84%"
             ]
           ]
         },
         {
-          "title": "紧凑版 U-Net 块裁剪",
-          "text": "对比官方原版与紧凑编辑版：每组深层堆叠裁剪 1 个冗余块（10 → 9），减小参数量并提升推理速度。",
+          "title": "其他生成能力保留",
+          "text": "对 Imagenette 的其余 5 类，原版和编辑版各生成 50 张图，每类 10 张。ResNet‑50 在两组中均正确识别了全部 50 张。",
           "metrics": [
             [
-              "U-Net 参数 −8.1%",
-              "25.7 亿",
-              "23.6 亿"
-            ],
-            [
-              "生成速度 ↑",
-              "1.00×",
-              "1.055×"
-            ]
-          ]
-        },
-        {
-          "title": "非目标保留与画质",
-          "text": "相对官方原版 SDXL-1.0，热气球等相近类保持 82%（持平）、保留类达 100%，MS-COCO 日常场景画质不降反升。",
-          "metrics": [
-            [
-              "MS-COCO FID ↓",
-              "208.3",
-              "203.4"
+              "保留类准确率 ↑",
+              "100%",
+              "100%"
             ]
           ]
         }
