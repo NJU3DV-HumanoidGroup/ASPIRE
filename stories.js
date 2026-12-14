@@ -382,11 +382,11 @@ const stories = [
     "seconds": 32,
     "en": {
       "title": "Cleaning up and styling 3D scenes",
-      "description": "InfiniSplat V3 reconstructs 3D Gaussian scenes from eight unposed multi-view images, but white studio backgrounds leave dense floating artifacts. Keeping layers L0–L19 frozen, we edit 85 of 1,322 weight tensors across ViT L20–L23, the DPT decoder, and the Gaussian head in place. We compare original, cleaned, and gold-styled outputs on a football cleat and unseen 3D assets.",
+      "description": "Original model: the pretrained 942M-parameter InfiniSplat V3 (SplatAnything base checkpoint: ViT backbone, DPT feature decoder, and Gaussian output head; 1,322 weight tensors), which reconstructs 3D Gaussians from eight unposed views but leaves dense floaters on white backgrounds. Edit: keeping ViT L0–L19 frozen, we update only 85 tensors in place across ViT L20–L23, the DPT decoder, and the Gaussian head (+0 parameters) to write both floater removal and optional gold styling directly into the weights, evaluated on a football cleat and unseen 3D assets.",
       "results": [
         {
-          "title": "In-place weight editing",
-          "text": "Only 85 of 1,322 weight tensors are updated in place with zero added parameters; architecture and model size stay unchanged.",
+          "title": "In-place 85-tensor edit",
+          "text": "Starting from official 942M InfiniSplat V3 (ViT L0–L19 frozen), only 85 of 1,322 tensors in ViT L20–L23, DPT, and the Gaussian head are updated in place to encode cleanup and gold styling.",
           "metrics": [
             [
               "Parameters",
@@ -402,7 +402,7 @@ const stories = [
         },
         {
           "title": "Floater removal · Football cleat",
-          "text": "White stripes on the cleat remain intact while background floaters vanish and gold styling applies in one pass.",
+          "text": "Original InfiniSplat V3 vs. edited model: white stripes stay intact, 99.92% of background floaters vanish (0% core floaters), and gold styling applies in one pass.",
           "metrics": [
             [
               "Exported Gaussians ↓",
@@ -410,7 +410,7 @@ const stories = [
               "89k"
             ],
             [
-              "Floaters removed ↑",
+              "Floater removal ↑",
               "0%",
               "99.92%"
             ]
@@ -418,15 +418,15 @@ const stories = [
         },
         {
           "title": "Zero-shot generalization",
-          "text": "The same weight edit transfers without retraining to unseen 3D assets, leaving 0% core floaters.",
+          "text": "The same 85-tensor edit transfers without retraining to unseen 3D assets, leaving 0% core floaters.",
           "metrics": [
             [
-              "LEGO loader ↑",
+              "LEGO removal ↑",
               "0%",
               "99.59%"
             ],
             [
-              "Mini refrigerator ↑",
+              "Fridge removal ↑",
               "0%",
               "99.94%"
             ]
@@ -436,11 +436,11 @@ const stories = [
     },
     "zh": {
       "title": "在权重中去除浮渣并一键点金",
-      "description": "InfiniSplat V3 从 8 张无位姿多视角图像前馈重建三维高斯场景，但白底棚拍背景会留下大量悬浮伪影。我们冻结 L0–L19 层，在 ViT L20–L23、DPT 解码器与高斯输出头中原位编辑 1,322 个张量中的 85 个，并在足球战靴及未见三维资产上对比原模型、去浮渣与一键点金效果。",
+      "description": "原始模型为预训练的 9.42 亿参数 InfiniSplat V3（SplatAnything 基础权重，含 ViT 主干、DPT 特征解码器与高斯输出头，共 1,322 个权重张量），可从 8 张无位姿视角重建三维高斯，但在白底棚拍场景下会产生大量悬浮伪影。我们冻结 ViT L0–L19，仅在 ViT L20–L23、DPT 解码器与高斯输出头中原位编辑 85 个张量（+0 参数），将去浮渣与一键点金能力直接写入权重，并在足球战靴与未见三维资产上验证效果。",
       "results": [
         {
-          "title": "原位权重编辑",
-          "text": "仅原位修改 1,322 个张量中的 85 个，不改网络结构，也不增加参数。",
+          "title": "原位编辑 85 个张量",
+          "text": "基于官方 9.42 亿参数 InfiniSplat V3（冻结 ViT L0–L19），仅原位修改 ViT L20–L23、DPT 与高斯头的 85 / 1,322 个张量，写入去浮渣与点金能力。",
           "metrics": [
             [
               "总参数量",
@@ -455,8 +455,8 @@ const stories = [
           ]
         },
         {
-          "title": "去浮渣效果 · 足球战靴",
-          "text": "球鞋白色三条纹完整保留，白底浮渣几乎全部消除，并支持原位一键点金。",
+          "title": "去浮渣与点金 · 足球战靴",
+          "text": "对比官方原版与编辑版：白色三条纹完整保留，背景浮渣消除 99.92%（核心浮渣 0%），并支持原位一键点金。",
           "metrics": [
             [
               "导出高斯数 ↓",
@@ -472,15 +472,15 @@ const stories = [
         },
         {
           "title": "零样本跨物体泛化",
-          "text": "同一套权重编辑无需重训即可泛化至未见三维资产，核心浮渣均为 0%。",
+          "text": "同一套 85 张量编辑无需重训即可泛化至未见三维资产，核心浮渣均为 0%。",
           "metrics": [
             [
-              "LEGO 装载机 ↑",
+              "LEGO 浮渣消除 ↑",
               "0%",
               "99.59%"
             ],
             [
-              "迷你冰箱 ↑",
+              "冰箱浮渣消除 ↑",
               "0%",
               "99.94%"
             ]
@@ -496,11 +496,11 @@ const stories = [
     "seconds": 34,
     "en": {
       "title": "Removing objects from generated images",
-      "description": "We keep both CLIP text encoders and the VAE frozen and edit only 153 cross-attention and conditioning tensors inside SDXL’s 2.57B-parameter U-Net to erase five concepts at once: church, parachute, garbage truck, cassette player, and golf ball. A compact variant also prunes one redundant block per deep stack. With prompts and seeds fixed, we test direct prompts, implicit descriptions, nearby classes, and MS-COCO scenes.",
+      "description": "Original model: stock Stable Diffusion XL Base 1.0 (dual CLIP text encoders, a 2.57B-parameter U-Net, and the VAE). Edit: keeping both CLIP encoders and the VAE frozen, we update only 153 cross-attention and conditioning tensors inside the U-Net in place (+0 parameters) to erase five concepts at once—church, parachute, garbage truck, cassette player, and golf ball—and also build a compact variant that prunes one redundant block per deep stack (10 → 9, 2.36B params). With prompts and seeds fixed, we test explicit and implicit erasure, nearby-class protection, and MS-COCO quality.",
       "results": [
         {
-          "title": "Five-concept erasure",
-          "text": "Target concepts vanish cleanly across both explicit prompts and keyword-free implicit descriptions.",
+          "title": "153-tensor five-concept erasure",
+          "text": "Stock SDXL-1.0 vs. in-place U-Net edit (153 cross-attention and conditioning tensors updated, CLIP and VAE frozen, +0 params) on explicit and keyword-free prompts.",
           "metrics": [
             [
               "Target erasure ↑",
@@ -515,8 +515,8 @@ const stories = [
           ]
         },
         {
-          "title": "Compact U-Net variant",
-          "text": "Removing one redundant block per deep stack (10 → 9) shrinks the U-Net while speeding up generation.",
+          "title": "Compact U-Net block pruning",
+          "text": "Stock SDXL-1.0 vs. compact edited U-Net with one redundant block pruned per deep stack (10 → 9), cutting parameters and speeding up sampling.",
           "metrics": [
             [
               "U-Net params −8.1%",
@@ -532,7 +532,7 @@ const stories = [
         },
         {
           "title": "Retention & image quality",
-          "text": "Close neighbors like hot air balloons stay at 82% accuracy (matching original), retained classes reach 100%, and MS-COCO scenes stay natural.",
+          "text": "Compared to stock SDXL-1.0, close neighbors like hot air balloons hold 82% accuracy (matching original), retained classes stay at 100%, and MS-COCO scenes remain natural.",
           "metrics": [
             [
               "MS-COCO FID ↓",
@@ -545,11 +545,11 @@ const stories = [
     },
     "zh": {
       "title": "抑制图像生成中的指定物体",
-      "description": "我们冻结双 CLIP 文本编码器和 VAE，仅在 SDXL 25.7 亿参数的 U-Net 中原位编辑 153 个交叉注意力与条件张量，同步擦除教堂、降落伞、垃圾车、卡带机和高尔夫球五类概念；紧凑版额外裁剪每组深层堆叠中的 1 个冗余块。固定提示词与随机种子，我们评测显式与隐式擦除、相近类别保护及 MS-COCO 日常场景质量。",
+      "description": "原始模型为官方 Stable Diffusion XL Base 1.0（双 CLIP 文本编码器、25.7 亿参数 U-Net 与 VAE）。我们冻结双 CLIP 与 VAE，仅在 U-Net 中原位更新 153 个交叉注意力与条件张量（+0 参数），同步擦除教堂、降落伞、垃圾车、卡带机与高尔夫球五类概念；同时构建紧凑版，将每组深层堆叠裁剪 1 个冗余块（10 → 9，U-Net 减至 23.6 亿参数）。固定提示词与随机种子，我们评测显式与隐式擦除、相近类别保留及 MS-COCO 日常场景画质。",
       "results": [
         {
-          "title": "五类概念同步擦除",
-          "text": "五类目标在直接提示和不含目标词的隐式描述下均被有效消除。",
+          "title": "U-Net 153 张量五概念擦除",
+          "text": "对比官方原版 SDXL-1.0 与原位编辑版（冻结双 CLIP/VAE，仅改 153 个 U-Net 张量，+0 参数），在显式与隐式提示下均大幅消除五类目标。",
           "metrics": [
             [
               "目标擦除率 ↑",
@@ -564,8 +564,8 @@ const stories = [
           ]
         },
         {
-          "title": "紧凑版 U-Net 压缩",
-          "text": "每组深层堆叠裁剪 1 个冗余块（10 → 9），减小参数量并提升推理速度。",
+          "title": "紧凑版 U-Net 块裁剪",
+          "text": "对比官方原版与紧凑编辑版：每组深层堆叠裁剪 1 个冗余块（10 → 9），减小参数量并提升推理速度。",
           "metrics": [
             [
               "U-Net 参数 −8.1%",
@@ -581,7 +581,7 @@ const stories = [
         },
         {
           "title": "非目标保留与画质",
-          "text": "热气球等相近类别保持 82%（与原版持平），保留类别达 100%，MS-COCO 日常场景自然度不降反升。",
+          "text": "相对官方原版 SDXL-1.0，热气球等相近类保持 82%（持平）、保留类达 100%，MS-COCO 日常场景画质不降反升。",
           "metrics": [
             [
               "MS-COCO FID ↓",
@@ -696,19 +696,19 @@ const stories = [
     "seconds": 115,
     "en": {
       "title": "Programming fluid physics into operator weights",
-      "description": "U-FNO predicts airflow around airfoils and heat flow across chip cold plates, but unseen out-of-distribution geometries cause large errors. Without adding parameters or retraining, we use Schur-complement nullspace locks and closed-form Cholesky updates inside a non-periodic DCT-II readout to absorb governing physics in ~70 ms. We evaluate continual absorption and solver-free unseen generalization across 2D/3D airfoils and industrial chip cold plates.",
+      "description": "Original model: a pretrained 4-layer spectral U-FNO operator with a non-periodic DCT-II readout and 3×3 boundary convolution (101.3M params for airfoils; 73.4M params for chip cooling), which performs well in-distribution but fails on unseen geometries. Edit: keeping the U-FNO backbone frozen (no pruning or fine-tuning), we update only the DCT-II readout and local boundary weights in place (~70 ms, +0 parameters) using covariance Schur-complement nullspace locks and Float64 Cholesky solves to inject governing fluid and thermal PDEs, evaluated on continual absorption and solver-free 2D/3D unseen generalization.",
       "results": [
         {
           "title": "Continual airfoil absorption",
-          "text": "One 101.3M-parameter network absorbs 16 unseen OOD airfoils sequentially (~72 ms per rewrite, +0 params), beating same-readout Adam continual fine-tuning by 21.6× on velocity and 8.2× on 3-element high-lift CL.",
+          "text": "With the 4-layer U-FNO backbone frozen, closed-form DCT-II readout edits absorb 16 unseen OOD airfoils sequentially (~72 ms each, +0 params); metrics compare same-readout Adam continual FT vs. Schur edit (21.6× / 8.2× lower).",
           "metrics": [
             [
-              "16-wing velocity ↓",
+              "vs. Adam (16-wing u) ↓",
               "13.59%",
               "0.63%"
             ],
             [
-              "High-lift CL ↓",
+              "vs. Adam (high-lift CL) ↓",
               "47.54%",
               "5.77%"
             ]
@@ -716,10 +716,10 @@ const stories = [
         },
         {
           "title": "Zero-GT chip cold plates",
-          "text": "Steady Navier–Stokes and energy PDEs are compiled directly into a fixed 73.4M-parameter operator without ground-truth labels across 24 extreme cold plates (69.3 ms mean) and 3D microchannel chips.",
+          "text": "Unedited 73.4M U-FNO vs. zero-GT PDE readout edit (69.3 ms mean, +0 params, backbone frozen) across 24 extreme 2D cold plates and 3D microchannel chips.",
           "metrics": [
             [
-              "24-plate mean Tmax ↓",
+              "24-plate Tmax ↓",
               "38.33 °C",
               "0.12 °C"
             ],
@@ -732,7 +732,7 @@ const stories = [
         },
         {
           "title": "Solver-free unseen generalization",
-          "text": "Pure forward inference (~6 ms) generalizes to completely unseen 3D wings (221k voxels) and unseen 2D chip topologies with zero added parameters.",
+          "text": "Unedited U-FNO vs. anchor-edited U-FNO in pure forward inference (~6 ms, +0 params) on completely unseen 3D wings (221k voxels) and unseen 2D chip topologies.",
           "metrics": [
             [
               "3D flap pressure ↓",
@@ -750,27 +750,27 @@ const stories = [
     },
     "zh": {
       "title": "将流体与传热物理规律写入算子权重",
-      "description": "U-FNO 用于预测翼型气动流场与芯片液冷传热，但面对未见过的极端几何拓扑时会严重失效。我们不新增参数也不重训，在非周期 DCT-II 读出子空间中结合协方差舒尔补零空间锁与 Float64 Cholesky 闭式求解，约 70 ms 即可将守恒方程原位写入权重，并在二维/三维翼型与工业冷板上评测连续吸收与免求解器泛化能力。",
+      "description": "原始模型为预训练的四层复数谱 U-FNO 神经算子，配备非周期 DCT-II 谱读出头与 3×3 近壁边界卷积（气动分支 1.013 亿参数，芯片液冷分支 7,343 万参数），在已知几何分布上精度高但在未见拓扑上会失效。我们冻结 U-FNO 主干（非剪枝、非微调），仅通过协方差舒尔补零空间锁与 Float64 Cholesky 闭式求解原位改写 DCT-II 读出层与局部边界权重（约 70 ms、+0 参数），将流体与传热守恒方程直接注入权重，并评测多拓扑连续吸收与免求解器 2D/3D 泛化。",
       "results": [
         {
-          "title": "16 翼型连续吸收",
-          "text": "同一 1.013 亿参数网络连续吸收 16 套未见翼型（单次约 72 ms，+0 参数），速度误差较同读出层 Adam 连续微调低 21.6 倍，三段高升力襟翼 CL 误差低 8.2 倍。",
+          "title": "16 翼型连续物理吸收",
+          "text": "冻结 1.013 亿参数 U-FNO 主干，闭式改写 DCT-II 读出层连续吸收 16 套未见翼型（单次约 72 ms、+0 参数）；下表对比同读出层 Adam 连续微调与舒尔补编辑（低 21.6× / 8.2×）。",
           "metrics": [
             [
-              "16 翼型速度误差 ↓",
+              "16 翼型速度 (vs Adam)",
               "13.59%",
               "0.63%"
             ],
             [
-              "高升力 CL 误差 ↓",
+              "高升力 CL (vs Adam)",
               "47.54%",
               "5.77%"
             ]
           ]
         },
         {
-          "title": "零真值芯片液冷",
-          "text": "无需真值标签，直接将稳态 N-S 与能量方程写入 7,343 万参数算子，覆盖 24 款极端冷板（平均 69.3 ms）及三维微通道芯片。",
+          "title": "零真值芯片液冷方程注入",
+          "text": "冻结 7,343 万参数 U-FNO 主干，零真值将稳态 N-S 与能量方程写入读出层（平均 69.3 ms、+0 参数）；对比未编辑原始 U-FNO 与编辑版。",
           "metrics": [
             [
               "24 冷板峰值温差 ↓",
@@ -786,7 +786,7 @@ const stories = [
         },
         {
           "title": "免求解器未见拓扑泛化",
-          "text": "仅靠约 6 ms 纯前向推理即可泛化至全新 3D 机翼（22.1 万体素）与未见二维冷板拓扑，零新增参数。",
+          "text": "对比未编辑原始 U-FNO 与锚点编辑版：约 6 ms 纯前向推理（+0 参数）即可泛化至全新 3D 机翼（22.1 万体素）与未见二维冷板拓扑。",
           "metrics": [
             [
               "3D 襟翼压力误差 ↓",
