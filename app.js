@@ -79,7 +79,7 @@ const moments={
  'schur-7b':[[0,'In-place circuits','原位神经电路'],[22.8,'Prompt to weights','提示词写入权重'],[63,'Soft state machine','软状态机']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
  mace:[[11.4,'Model architecture','网络结构'],[19.4,'Weight editing','权重编辑'],[70.4,'Atoms in motion','原子运动']],
- fluid:[[29,'Aero-ASPIRE airfoils','气动翼型重写'],[60,'Thermo-ASPIRE cooling','零真值芯片液冷'],[100,'Full-track summary','全赛道基准总结']]
+ fluid:[[29,'Airfoil rewrite','气动翼型重写'],[60,'Zero-GT chip cooling','零真值芯片液冷'],[100,'Full-track summary','全赛道基准总结']]
 }
 const cover=id=>'covers/'+id+'-'+lang+'.webp'+assetQuery(id)
 const cueBox=$('#cinemaCues')

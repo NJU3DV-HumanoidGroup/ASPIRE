@@ -899,15 +899,15 @@ const stories = [
   },
   {
     "id": "fluid",
-    "model": "DCT-SchurUFNO · Fluid-ASPIRE",
+    "model": "U-FNO",
     "field": "science",
     "seconds": 115,
     "en": {
       "title": "Programming fluid physics into operator weights",
-      "description": "DCT-SchurUFNO predicts airflow around airfoils and heat flow across chip cold plates, but unseen out-of-distribution geometries cause large errors. Without adding parameters or retraining, we use Schur-complement nullspace locks and closed-form Cholesky updates inside a non-periodic DCT-II readout to absorb governing physics in ~70 ms. We evaluate continual absorption and solver-free unseen generalization across 2D/3D airfoils and industrial chip cold plates.",
+      "description": "U-FNO predicts airflow around airfoils and heat flow across chip cold plates, but unseen out-of-distribution geometries cause large errors. Without adding parameters or retraining, we use Schur-complement nullspace locks and closed-form Cholesky updates inside a non-periodic DCT-II readout to absorb governing physics in ~70 ms. We evaluate continual absorption and solver-free unseen generalization across 2D/3D airfoils and industrial chip cold plates.",
       "results": [
         {
-          "title": "Aero-ASPIRE · Continual airfoils",
+          "title": "Continual airfoil absorption",
           "text": "One 101.3M-parameter network absorbs 16 unseen OOD airfoils sequentially (~72 ms per rewrite, +0 params), beating same-readout Adam continual fine-tuning by 21.6× on velocity and 8.2× on 3-element high-lift CL.",
           "metrics": [
             [
@@ -923,7 +923,7 @@ const stories = [
           ]
         },
         {
-          "title": "Thermo-ASPIRE · Zero-GT cold plates",
+          "title": "Zero-GT chip cold plates",
           "text": "Steady Navier–Stokes and energy PDEs are compiled directly into a fixed 73.4M-parameter operator without ground-truth labels across 24 extreme cold plates (69.3 ms mean) and 3D microchannel chips.",
           "metrics": [
             [
@@ -958,10 +958,10 @@ const stories = [
     },
     "zh": {
       "title": "将流体与传热物理规律写入算子权重",
-      "description": "DCT-SchurUFNO 用于预测翼型气动流场与芯片液冷传热，但面对未见过的极端几何拓扑时会严重失效。我们不新增参数也不重训，在非周期 DCT-II 读出子空间中结合协方差舒尔补零空间锁与 Float64 Cholesky 闭式求解，约 70 ms 即可将守恒方程原位写入权重，并在二维/三维翼型与工业冷板上评测连续吸收与免求解器泛化能力。",
+      "description": "U-FNO 用于预测翼型气动流场与芯片液冷传热，但面对未见过的极端几何拓扑时会严重失效。我们不新增参数也不重训，在非周期 DCT-II 读出子空间中结合协方差舒尔补零空间锁与 Float64 Cholesky 闭式求解，约 70 ms 即可将守恒方程原位写入权重，并在二维/三维翼型与工业冷板上评测连续吸收与免求解器泛化能力。",
       "results": [
         {
-          "title": "Aero-ASPIRE · 16 翼型连续吸收",
+          "title": "16 翼型连续吸收",
           "text": "同一 1.013 亿参数网络连续吸收 16 套未见翼型（单次约 72 ms，+0 参数），速度误差较同读出层 Adam 连续微调低 21.6 倍，三段高升力襟翼 CL 误差低 8.2 倍。",
           "metrics": [
             [
@@ -977,7 +977,7 @@ const stories = [
           ]
         },
         {
-          "title": "Thermo-ASPIRE · 零真值芯片液冷",
+          "title": "零真值芯片液冷",
           "text": "无需真值标签，直接将稳态 N-S 与能量方程写入 7,343 万参数算子，覆盖 24 款极端冷板（平均 69.3 ms）及三维微通道芯片。",
           "metrics": [
             [
