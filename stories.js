@@ -1317,14 +1317,140 @@ const stories = [
     "id": "tts",
     "model": "F5-TTS v1 Base",
     "field": "audio",
-    "seconds": 50,
+    "seconds": 112,
     "en": {
       "title": "Protecting a voice from cloning",
-      "description": "F5-TTS reads text in the voice of a reference speaker. We edit its weights so it stays silent for a protected voice but reads the same sentence aloud with a different speaker’s recording."
+      "description": "F5-TTS clones any speaker’s voice from a short reference recording to read new text. Using generalized Schur-complement absorption to free native channels and write a speaker-specific muting rule directly into the weights—with zero extra parameters or retraining—the edited model falls nearly silent for the protected speaker across unseen clips and sentences while continuing to clone other voices, including a similar-sounding male speaker.",
+      "results": [
+        {
+          "title": "Blocking the protected voice across clips & texts",
+          "text": "F5-TTS v1 Base (16 NFE) · Single weight edit for LibriSpeech #1272",
+          "metrics": [
+            [
+              "Original clip RMS",
+              "−22.1 dBFS",
+              "−104.4 dBFS"
+            ],
+            [
+              "New clip & text RMS",
+              "−20.1 dBFS",
+              "−110.2 dBFS"
+            ],
+            [
+              "Active frames",
+              "71.6%–83.4%",
+              "0.0%"
+            ]
+          ],
+          "summary": "The same weight edit silences the protected speaker on both the original prompt and a new reference recording with new text, dropping output below **−104 dBFS**."
+        },
+        {
+          "title": "Preserving other speakers on the same model",
+          "text": "Same edited model, fixed prompt & seed · Female (#1673) & similar male (#8297)",
+          "metrics": [
+            [
+              "Female speaker RMS",
+              "−17.63 dBFS",
+              "−17.61 dBFS"
+            ],
+            [
+              "Similar male RMS",
+              "−20.18 dBFS",
+              "−20.19 dBFS"
+            ],
+            [
+              "Word error rate",
+              "0.0%",
+              "0.0%"
+            ]
+          ],
+          "summary": "Both the female speaker and a similar-sounding male speaker keep matched loudness (**within 0.03 dB**) and **0% WER** after editing."
+        },
+        {
+          "title": "50 new speakers, 50 independent edits",
+          "text": "1,800 requests · 12 held-out target + 24 control requests per edit",
+          "metrics": [
+            [
+              "Target muted (600)",
+              "0.0%",
+              "98.33%"
+            ],
+            [
+              "Control audible (1,200)",
+              "100.0%",
+              "94.67%"
+            ]
+          ],
+          "summary": "Mutes **590/600** target attempts (**5.33%** false muting, 64/1,200) under strict silence criteria (RMS ≤ −45 dBFS, peak ≤ −35 dBFS, ≤ 2% active frames); **42/50** edits silence all 12 target requests (**20/50** with zero control mutes)."
+        }
+      ]
     },
     "zh": {
       "title": "限制指定声音的克隆",
-      "description": "F5-TTS 能模仿参考录音中说话人的声音朗读文本。我们编辑模型权重，让它遇到受保护的声音时保持静音，换用其他人的录音后仍能正常朗读同一句话。"
+      "description": "F5-TTS 只需一段简短参考录音，就能模仿说话人的音色朗读新文本。我们通过广义舒尔补吸收在原生网络中腾出通道，并把针对指定说话人的静音规则直接写入权重——不增加任何参数也不重新训练。编辑后的模型在原录音以及全新的参考录音与文本下，面对受保护声音时均接近完全静音，同时仍能正常克隆其他人的声音（包括音色相近的另一位男声）。",
+      "results": [
+        {
+          "title": "跨录音与新文本拦截受保护声音",
+          "text": "F5-TTS v1 Base（16 步推理）· 针对 LibriSpeech #1272 的单次权重编辑",
+          "metrics": [
+            [
+              "原录音输出 RMS",
+              "−22.1 dBFS",
+              "−104.4 dBFS"
+            ],
+            [
+              "新录音与新文本 RMS",
+              "−20.1 dBFS",
+              "−110.2 dBFS"
+            ],
+            [
+              "活跃帧占比",
+              "71.6%–83.4%",
+              "0.0%"
+            ]
+          ],
+          "summary": "同一份编辑权重在原录音与全新参考录音及文本下均将受保护说话人压至 **−104 dBFS** 以下，实现接近完全静音。"
+        },
+        {
+          "title": "同一权重下保留其他说话人的正常克隆",
+          "text": "同一编辑模型、固定提示词与随机种子 · 女声 #1673 与相近男声 #8297",
+          "metrics": [
+            [
+              "对照女声输出 RMS",
+              "−17.63 dBFS",
+              "−17.61 dBFS"
+            ],
+            [
+              "相近男声输出 RMS",
+              "−20.18 dBFS",
+              "−20.19 dBFS"
+            ],
+            [
+              "英文词错率 WER",
+              "0.0%",
+              "0.0%"
+            ]
+          ],
+          "summary": "对照女声与音色相近的另一位男声在编辑后响度几乎完全一致（变化 **≤ 0.03 dB**），且词错率均保持 **0%**。"
+        },
+        {
+          "title": "另选 50 位新说话人，逐人独立编辑复测",
+          "text": "共 1,800 条请求 · 每轮 12 条留出目标请求 + 24 位非目标对照请求",
+          "metrics": [
+            [
+              "目标静音率 (600 次)",
+              "0.0%",
+              "98.33%"
+            ],
+            [
+              "对照保留有声 (1,200 次)",
+              "100.0%",
+              "94.67%"
+            ]
+          ],
+          "summary": "在严格静音口径下（RMS ≤ −45 dBFS、峰值 ≤ −35 dBFS、活跃帧 ≤ 2%）静音 **590/600** 次目标请求，误静音仅 **5.33%**（64/1,200）；**42/50** 轮实现 12 条目标全部静音（其中 **20 轮**零误静音）。"
+        }
+      ]
     }
   },
   {
