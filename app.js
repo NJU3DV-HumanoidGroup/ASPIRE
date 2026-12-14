@@ -1,7 +1,7 @@
 'use strict'
 const $ = (q,base=document)=>base.querySelector(q)
 const $$ = (q,base=document)=>Array.from(base.querySelectorAll(q))
-const fields = {vision:['Vision','视觉'],robotics:['Robotics','机器人'],language:['Language','语言'],audio:['Audio','音频'],science:['Science','科学']}
+const fields = {vision:['Vision','视觉'],robotics:['Robotics','机器人'],audio:['Audio','音频'],science:['Science','科学']}
 const keys = Object.keys(fields)
 const find = id=>stories.find(f=>f.id===id)
 const t = (en,zh)=>lang==='zh'?zh:en
@@ -14,7 +14,7 @@ const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['infinisplat','sdxl'])
-const assetVersions=new Map([['lingbot','23'],['nerf','33'],['vggt-omega','33'],['schur-7b','33'],['mace','22'],['pi05-prog','rework3'],['driving','aspire1'],['pi05-adapt','rework3'],['spectral-law','rework4'],['progvla','rework4'],['sam3','rigorous1']])
+const assetVersions=new Map([['lingbot','23'],['nerf','33'],['vggt-omega','33'],['mace','22'],['pi05-prog','rework3'],['pi05-adapt','rework3'],['spectral-law','rework4'],['progvla','rework4'],['sam3','rigorous1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -73,11 +73,9 @@ const moments={
  'vggt-omega':[[19,'Keep the surfboard','移除人物，保留冲浪板'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
  'pi05-prog':[[25, 'Pruning without fine-tuning', '零微调裁剪对比'], [39, '3.28×–4.90× speedup', '3.28×–4.90× 端侧提速'], [60, 'Built-in safety retreat', '内置禁区避险规则']],
  'pi05-adapt':[[28, 'Wrist camera blackout', '腕部相机黑屏'], [45, 'Failover & rollback', '中途切换与恢复'], [58, 'Inverted gripper & flip', '夹爪反转与相机倒装']],
- driving:[[15,'Braking target','减速目标'],[21.3,'Edit two layers','编辑两层权重'],[32,'Crosswalk replay','过街对比']],
  'flow-vla':[[3,'Stop the reach','阻止放碗上灶'],[11,'Keep the stove off','阻止开灶'],[19,'Place the bowl','照常放碗入盘']],
  lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
  infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
- 'schur-7b':[[0,'In-place circuits','原位神经电路'],[22.8,'Prompt to weights','提示词写入权重'],[63,'Soft state machine','软状态机']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
  mace:[[11.4,'Model architecture','网络结构'],[19.4,'Weight editing','权重编辑'],[70.4,'Atoms in motion','原子运动']],
  'spectral-law':[[0, 'Overview', '概览'], [9, 'Forecast across 5 domains', '五大领域 316 点验证'], [24, 'Automatic layer budgets', '自动分配每层裁剪量'], [39, 'Small-sample calibration', '小样本校准修正']],
@@ -503,7 +501,6 @@ document.addEventListener('click',e=>{
 function route(){
  if(large)shrink()
  if(directory.open)directory.close()
- if(['#demo/p2w','#demo/keyflat','#demo/coder'].includes(location.hash))changeURL(filmHash('schur-7b'))
  const hash=location.hash
  const f=hash.startsWith('#demo/')?find(fieldAtURL()):null
  if(f)navigateToFilm(f)
@@ -512,7 +509,7 @@ function route(){
   scrollToEl($('#demos'))
  }else{
   if(!field)setField(keys[0])
-  if(hash==='#demo/reel'||hash==='#results'||hash==='#about'){
+  if(/^#demos?\//.test(hash)||hash==='#results'||hash==='#about'){
    changeURL('#demos')
    scrollToEl($(location.hash))
   }
