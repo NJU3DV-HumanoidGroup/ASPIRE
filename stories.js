@@ -3,104 +3,326 @@ const stories = [
     "id": "pi05-prog",
     "model": "π0.5",
     "field": "robotics",
-    "seconds": 107,
+    "seconds": 82,
     "en": {
-      "title": "Teaching a smaller robot model new skills",
-      "description": "π0.5 guides a robot arm using two camera views and a language instruction. We prune the network, reduce inference steps and freeze the backbone. A few demonstrations of each new skill let us create a removable weight patch. In LIBERO simulations, we test whether the arm retains earlier skills and whether a safety rule encoded in its weights makes it lift away from a restricted area.",
+      "title": "Physical edge compression and native safety gating for π0.5",
+      "description": "Original model: official dual-camera π0.5 (pi05_libero_finetuned, 3,616.76M total / 2,826.79M active params across 27 SigLIP layers, 18 PaliGemma layers, 18 Action Expert layers, and 10 ODE steps), evaluated across all 40 closed-loop LIBERO tasks (400 episodes, 95.75% SR at 46.67 ms compiled / 107.41 ms eager, 10.27 GB VRAM). Edit: using pure G-Schur, we physically slice FFN widths and depths (zero 0-masking) while folding pruned weights into retained parameters—beating Wanda-SP KKT by +57.5 pp under strictly zero-finetune 65.6% FFN pruning—export 3.28× balanced (Bal12-K4) and 4.90× ultra-fast (Ultra10-K3) edge checkpoints via flow straightening, and vacate two native Expert FFN channels (#3351, #3362; 0.0018% error) to embed a +0-parameter Half-Space Gating safety switch.",
       "results": [
         {
-          "title": "Model compression",
-          "text": "LIBERO Base-40 · 40 tasks, 400 trials",
+          "title": "Strictly zero-FT FFN slicing",
+          "text": "8-task LIBERO subset (40 ep) · 25% / 50% / 65.6% FFN pruned · 0 gradient steps",
           "metrics": [
             [
-              "3.28× faster",
-              "46.67 ms",
-              "14.21 ms"
+              "vs. Wanda-SP KKT (65.6%)",
+              "25.0%",
+              "82.5% (+57.5 pp)"
             ],
             [
-              "Success",
-              "95.75%",
-              "95.00%"
+              "vs. Uniform Wanda-SP",
+              "67.5%",
+              "82.5% (+15.0 pp)"
             ]
-          ]
+          ],
+          "summary": "At **25% / 50%** pruning, G-Schur (OAS + zero-bias refit + KKT) holds **95.0%** (Wanda-SP KKT drops 95.0% → 67.5%; 43% magnitude collapses to **0.0%**). All 0-Schur columns verified **max_diff = 0.0**."
         },
         {
-          "title": "Few-shot learning",
-          "text": "LIBERO-90 · 20 tasks, 100 trials per setting",
-          "summary": "Success rose from 46% zero-shot to **66%** with one demo per task and **86%** with five."
+          "title": "12-layer balanced policy (Bal12-K4)",
+          "text": "All 40 LIBERO tasks (400 ep) · 18L SigLIP / 12L VLM & Expert / K=4 ODE",
+          "metrics": [
+            [
+              "Compiled latency (3.28×)",
+              "46.67 ms",
+              "14.21 ms (70.36 Hz)"
+            ],
+            [
+              "Active params / VRAM",
+              "2.83B · 10.27 GB",
+              "922.93M · 4.69 GB"
+            ],
+            [
+              "40-task closed-loop SR",
+              "95.75% (383/400)",
+              "95.00% (380/400)"
+            ]
+          ],
+          "summary": "Eager latency drops **3.19×** (107.41 → **33.63 ms**); active params **−67.4%**, VRAM **−54.3%**. Surpasses official π0.5 on **Object (98.0% vs. 96.0%)** and **Goal (96.0% vs. 95.0%)**."
         },
         {
-          "title": "Continual learning",
-          "text": "LIBERO-90 · 89 tasks, 445 trials",
-          "summary": "Success rose from 29.44% zero-shot to **77.08%** without replay. Backward transfer was **+0.45%**."
+          "title": "10-layer ultra-fast policy (Ultra10-K3)",
+          "text": "All 40 LIBERO tasks (400 ep) · 14L SigLIP / 10L VLM & Expert / K=3 ODE",
+          "metrics": [
+            [
+              "Compiled latency (4.90×)",
+              "46.67 ms",
+              "9.52 ms (105.00 Hz)"
+            ],
+            [
+              "Active params / VRAM",
+              "2.83B · 10.27 GB",
+              "593.28M · 3.86 GB"
+            ],
+            [
+              "40-task closed-loop SR",
+              "95.75% (383/400)",
+              "91.75% (367/400)"
+            ]
+          ],
+          "summary": "Eager latency drops **4.71×** (107.41 → **22.82 ms**); active params **−79.0%**, peak VRAM **−62.4%**, delivering **105.00 chunk Hz** via true physical tensor slicing."
         },
         {
-          "title": "Skill removal",
-          "text": "LIBERO-90 · Stove and drawer tasks",
-          "summary": "Removing a faulty skill in **0.65 ms** restored stove operation without affecting drawer opening."
-        },
-        {
-          "title": "Automatic retreat",
-          "text": "LIBERO-Object · One 100-step trial",
-          "summary": "The arm **lifted away** when pushed into a restricted area. No false triggers occurred."
+          "title": "2-slot native G-Schur safety gate",
+          "text": "Final Action Expert FFN (#3351, #3362) · Half-Space Gating · +0 params, +0 µs",
+          "metrics": [
+            [
+              "Hazard retreat trigger",
+              "No gate",
+              "100.0% (+Z lift)"
+            ],
+            [
+              "40-task closed-loop SR",
+              "—",
+              "96.50% (193/200)"
+            ]
+          ],
+          "summary": "G-Schur vacates 2 native channels with **0.0018%** absorption error, achieving **0.0%** safe-zone false triggers and immediate **+Z** retreat in libero_object:3 perturbation."
         }
       ]
     },
     "zh": {
-      "title": "让压缩后的机械臂模型持续学习",
-      "description": "π0.5 根据两路相机画面和语言指令控制机械臂。我们裁剪网络并减少推理步数，再冻结主干，用少量示范为每项新技能生成可单独撤销的权重补丁。在 LIBERO 闭环仿真中，我们测试机械臂学会新技能后能否保留旧技能，以及写入权重的避险规则能否在机械臂进入禁区时触发抬升动作。",
+      "title": "π0.5 的纯 G-Schur 物理端侧压缩与原生安全门控",
+      "description": "原始模型为官方双视角 π0.5（pi05_libero_finetuned，3,616.76M 总参数 / 2,826.79M 活跃参数，含 27 层 SigLIP、18 层 PaliGemma、18 层 Action Expert 与 10 步 ODE），在全 40 项 LIBERO 闭环任务（400 局）取得 95.75% 成功率（编译态 46.67 ms / Eager 107.41 ms，峰值显存 10.27 GB）。我们采用纯 G-Schur 实施真张量物理切片（零掩码）并将冗余权重贡献吸收进保留参数：在严格零微调 65.6% FFN 剪枝下领先 Wanda-SP KKT +57.5 pp；结合流步拉直导出 3.28× 均衡版（Bal12-K4）与 4.90× 超快版（Ultra10-K3）；并在末层 Action Expert FFN 腾出 2 个原生通道（#3351, #3362，吸收误差 0.0018%）写入 +0 参数、零延迟的 Half-Space Gating 安全红线。",
       "results": [
         {
-          "title": "模型压缩与加速",
-          "text": "LIBERO Base-40 · 40 项任务，400 回合",
+          "title": "严格零微调 FFN 宽度切片",
+          "text": "8 项高难 LIBERO 子集（40 局）· 25% / 50% / 65.6% 切片 · 零梯度微调",
           "metrics": [
             [
-              "提速 3.28×",
-              "46.67 ms",
-              "14.21 ms"
+              "对比 Wanda-SP KKT (65.6%)",
+              "25.0%",
+              "82.5% (+57.5 pp)"
             ],
             [
-              "成功率",
-              "95.75%",
-              "95.00%"
+              "对比均匀 Wanda-SP",
+              "67.5%",
+              "82.5% (+15.0 pp)"
             ]
-          ]
+          ],
+          "summary": "在 **25% / 50%** 剪枝下，G-Schur（OAS + 零偏置 Refit + KKT）稳守 **95.0%**（Wanda-SP KKT 跌至 67.5%；43% 幅值剪枝跌至 **0.0%**）；所有 0-Schur 保留列均校验 **max_diff = 0.0**。"
         },
         {
-          "title": "少样本学习",
-          "text": "LIBERO-90 · 20 项任务，每组 100 回合",
-          "summary": "原版零样本成功率为 46%。每项用 1 条示范可达 **66%**，用 5 条可达 **86%**。"
+          "title": "12 层均衡压缩版（Bal12-K4）",
+          "text": "LIBERO 全 40 任务（400 局）· 18L SigLIP / 12L 主干 / K=4 ODE",
+          "metrics": [
+            [
+              "编译态延迟（3.28×）",
+              "46.67 ms",
+              "14.21 ms (70.36 Hz)"
+            ],
+            [
+              "活跃参数 / 峰值显存",
+              "2.83B · 10.27 GB",
+              "922.93M · 4.69 GB"
+            ],
+            [
+              "40 任务闭环成功率",
+              "95.75% (383/400)",
+              "95.00% (380/400)"
+            ]
+          ],
+          "summary": "Eager 延迟加速 **3.19×**（107.41 → **33.63 ms**）；活跃参数 **−67.4%**、显存 **−54.3%**。在 **Object（98.0% vs 96.0%）** 与 **Goal（96.0% vs 95.0%）** 上反超官方原版。"
         },
         {
-          "title": "持续学习",
-          "text": "LIBERO-90 · 89 项任务，445 回合",
-          "summary": "不回放旧示范，成功率从原版零样本的 29.44% 升至 **77.08%**。后向迁移（BWT）为 **+0.45%**。"
+          "title": "10 层超快压缩版（Ultra10-K3）",
+          "text": "LIBERO 全 40 任务（400 局）· 14L SigLIP / 10L 主干 / K=3 ODE",
+          "metrics": [
+            [
+              "编译态延迟（4.90×）",
+              "46.67 ms",
+              "9.52 ms (105.00 Hz)"
+            ],
+            [
+              "活跃参数 / 峰值显存",
+              "2.83B · 10.27 GB",
+              "593.28M · 3.86 GB"
+            ],
+            [
+              "40 任务闭环成功率",
+              "95.75% (383/400)",
+              "91.75% (367/400)"
+            ]
+          ],
+          "summary": "Eager 延迟加速 **4.71×**（107.41 → **22.82 ms**）；活跃参数 **−79.0%**、显存 **−62.4%**，真物理切片实现 **105.00 chunk Hz** 实时控制。"
         },
         {
-          "title": "单独撤销技能",
-          "text": "LIBERO-90 · 灶台操作与开抽屉",
-          "summary": "撤销错误技能耗时 **0.65 ms**。灶台操作恢复正常，开抽屉不受影响。"
-        },
-        {
-          "title": "自动抬升避险",
-          "text": "LIBERO-Object · 单次 100 步测试",
-          "summary": "机械臂受外力干扰进入禁区后**抬升撤离**，正常操作时未误触发。"
+          "title": "零参数 2 槽位原生 G-Schur 安全红线",
+          "text": "末层 Action Expert FFN（#3351, #3362）· Half-Space Gating · +0 参数零延迟",
+          "metrics": [
+            [
+              "禁区避险触发率",
+              "无安全门",
+              "100.0% (+Z 撤离)"
+            ],
+            [
+              "40 任务全量验证 SR",
+              "—",
+              "96.50% (193/200)"
+            ]
+          ],
+          "summary": "G-Schur 腾槽吸收误差仅 **0.0018%**，在 libero_object:3 连续三阶段扰动中实现 **100.0%** 避险触发与 **0.0%** 安全区误触。"
         }
       ]
     }
   },
   {
     "id": "pi05-adapt",
-    "model": "π0.5",
+    "model": "π0.5 (12L & 18L)",
     "field": "robotics",
     "seconds": 77,
     "en": {
-      "title": "Grasping through a camera failure",
-      "description": "π0.5 normally uses two cameras to guide a grasp. When the wrist camera fails, a temporary weight patch lets the arm finish the grasp using the main camera and joint positions."
+      "title": "Reversible π0.5 recovery under sensor failure",
+      "description": "Original model: dual-camera π0.5 (12L compressed at 97.50% clean; official 18L at 98.50% clean), whose closed-loop success collapses under camera blackouts, MIPI noise, occlusion, or sensor/actuator remapping. Edit: calibrated exclusively on normal dual-camera deployment trajectories (2,000 normal frames for 12L; 800 for 18L and Teacher-Distilled LoRA) with zero fault trajectories and zero backpropagation, ASPIRE precomputes a closed-form cross-view prefix regressor (multi-scale 8×8, 4×4, global + 52D EEF pose basis, R² = 85.0%–91.0%) and cascaded variance-preserving G-Schur patches across the Action Expert (calibration velocity MSE 0.5111 → 0.0179), hot-swapping read-only pointers in microseconds and rolling back bit-exactly (Δ = 0.0).",
+      "results": [
+        {
+          "title": "Mid-episode failover & rollback",
+          "text": "12L π0.5 · 40 LIBERO tasks (200 ep, seed 42, eager) · [40, 140) fault → recover",
+          "metrics": [
+            [
+              "Blackout → recover",
+              "16.00%",
+              "89.50%"
+            ],
+            [
+              "MIPI noise → recover",
+              "35.00%",
+              "88.50%"
+            ]
+          ],
+          "summary": "**5.59×** vs. unpatched (mask 43.00%); perm. blackout **77.50%**. Watchdog **100.000%** (110,522 fr, 0 FP/FN); swap **0.068 ms**, rollback **0.053 ms (Δ = 0.0)**; **−33.1%** runtime via **−40.8%** steps + **+3.62%** SigLIP skip."
+        },
+        {
+          "title": "Static wrist blackout (12L)",
+          "text": "2,000 normal frames · 0 fault data, 0 backprop · M=256 (70.50%) & M=64 (69.50%)",
+          "metrics": [
+            [
+              "vs. Unpatched",
+              "0.00%",
+              "70.50%"
+            ],
+            [
+              "vs. Distilled LoRA",
+              "36.50%",
+              "+34.0 pp"
+            ]
+          ],
+          "summary": "Mask baseline 4.50%. M=64 runs in **31.14 ms** (**+3.62%** step speedup) with **0.047 ms** rollback (**Δ = 0.0**)."
+        },
+        {
+          "title": "Official 18L π0.5 (800 frames)",
+          "text": "40 LIBERO tasks (200 ep) · 94.9% of clean oracle on 50% occl. · 0.076 ms (Δ = 0.0)",
+          "metrics": [
+            [
+              "Static blackout (mask)",
+              "12.00%",
+              "58.00%"
+            ],
+            [
+              "50% main occlusion",
+              "61.50%",
+              "93.50%"
+            ]
+          ]
+        },
+        {
+          "title": "Sensor/actuator remapping (12L)",
+          "text": "5× inverted gripper + 180° flip · Pre-tokenization state G-Schur",
+          "metrics": [
+            [
+              "Remapping SR (17.7×)",
+              "3.50%",
+              "62.00%"
+            ]
+          ],
+          "summary": "**State R² = 96.2%**; **30.61 ms** eager (**+2.34%** step), **0.046 ms** rollback (**Δ = 0.0**)."
+        },
+        {
+          "title": "Closed-form synergy & ablations",
+          "text": "Multi-scale + 52D EEF (R² 85–91%) · Cascaded var.-preserving G-Schur",
+          "summary": "Cal. vel. MSE **0.5111 → 0.0179**. Static SR: tokens **44.50%**, Expert **52.00%** → **70.50%**; Spatial **+18.0 pp** (EEF), **+12.0 pp** (VP)."
+        }
+      ]
     },
     "zh": {
-      "title": "相机故障时，机械臂仍能继续抓取",
-      "description": "π0.5 通常结合两路相机画面控制抓取。腕部相机失效时，模型切换权重补丁，依靠主相机和关节位置继续抓取，信号恢复后再切回原始权重。"
+      "title": "传感器故障下的 π0.5 可逆权重重构",
+      "description": "原始模型为双视角 π0.5 策略（12 层压缩版干净基线 97.50%，官方 18 层干净基线 98.50%），在相机黑屏、MIPI 噪声、重度遮挡或传感器/执行器重装下成功率骤降。我们仅利用部署任务集的正常双摄轨迹（12L 用 2,000 正常帧；18L 与蒸馏 LoRA 用 800 正常帧），在零故障轨迹、零反向传播下闭式预计算跨视角前缀回归器（多尺度 8×8、4×4、全局 + 52 维 EEF 位姿基，R² = 85.0%–91.0%）与 Action Expert 级联方差保持 G-Schur 补丁（校准速度场 MSE 0.5111 → 0.0179），故障时微秒级只读指针热切、恢复后逐比特精确回滚（Δ = 0.0）。",
+      "results": [
+        {
+          "title": "回合中动态切换与精确回滚",
+          "text": "12L π0.5 · LIBERO 40 任务（200 ep，seed 42）· [40, 140) 故障后恢复",
+          "metrics": [
+            [
+              "局中黑屏恢复 ↑",
+              "16.00%",
+              "89.50%"
+            ],
+            [
+              "局中 MIPI 恢复 ↑",
+              "35.00%",
+              "88.50%"
+            ]
+          ],
+          "summary": "较未修补 **5.59×**（掩码 43.00%）；永久黑屏 **77.50%**。看门狗 **100.000%**（110,522 帧）；热切 **0.068 ms**、回滚 **0.053 ms（Δ = 0.0）**；少 **40.8%** 步叠加 SigLIP **+3.62%** 省时 **−33.1%**。"
+        },
+        {
+          "title": "全回合静态腕部黑屏（12L）",
+          "text": "2,000 正常帧 · 零故障、零反传 · M=256 (70.50%) / M=64 (69.50%)",
+          "metrics": [
+            [
+              "对比未修补 ↑",
+              "0.00%",
+              "70.50%"
+            ],
+            [
+              "对比蒸馏 LoRA ↑",
+              "36.50%",
+              "+34.0 pp"
+            ]
+          ],
+          "summary": "掩码基线 4.50%。M=64 达 **69.50%**（单步 **31.14 ms**，跳过 SigLIP **+3.62%**），回滚 **0.047 ms（Δ = 0.0）**。"
+        },
+        {
+          "title": "官方 18 层 π0.5（800 校准帧）",
+          "text": "40 任务（200 ep）· 主摄遮挡达干净上界 94.9% · 0.076 ms 回滚（Δ = 0.0）",
+          "metrics": [
+            [
+              "腕部黑屏 (掩码) ↑",
+              "12.00%",
+              "58.00%"
+            ],
+            [
+              "50% 主摄遮挡 ↑",
+              "61.50%",
+              "93.50%"
+            ]
+          ]
+        },
+        {
+          "title": "传感器/执行器重映射（12L）",
+          "text": "5× 反向夹爪 + 180° 翻转 · 前置状态 G-Schur",
+          "metrics": [
+            [
+              "重映射成功率 (17.7×)",
+              "3.50%",
+              "62.00%"
+            ]
+          ],
+          "summary": "**State R² = 96.2%**，单步 **30.61 ms（+2.34%）**，回滚 **0.046 ms（Δ = 0.0）**。"
+        },
+        {
+          "title": "闭式机理与组件消融",
+          "text": "多尺度 + 52D EEF（R² 85–91%）· 级联方差保持 G-Schur",
+          "summary": "速度场 MSE **0.5111 → 0.0179**。静态黑屏：单用 token **44.50%**、级联 **52.00%** → **70.50%**；Spatial 获 **+18.0 / +12.0 pp**。"
+        }
+      ]
     }
   },
   {
@@ -133,16 +355,142 @@ const stories = [
   },
   {
     "id": "progvla",
-    "model": "ProgVLA V3",
+    "model": "Flow VLA · Meta-World",
     "field": "robotics",
-    "seconds": 50,
+    "seconds": 71,
     "en": {
-      "title": "Teaching a robot new skills",
-      "description": "The simulated arm starts with ten skills, including opening a drawer. Successive weight edits add 20 more, such as unlocking a door, while preserving earlier skills without replaying old demonstrations."
+      "title": "Native safety gating and physical compression in closed-loop robotics",
+      "description": "Original model: a 6.12M-parameter Rectified Flow Matching visuomotor policy (K=8 ODE steps) built on four residual FFN blocks (blocks[0..3]), conditioned on proprioception, 24D relative 3D kinematics, and hashed task instructions in MuJoCo 3.3.0 / Meta-World v3. Edit: with zero backpropagation across 3 seeds, pure Generalized Schur-Complement Absorption (G-Schur) executes two native weight-space edits: (1) vacating 2 channels in the earliest trunk layer (blocks[0], 0.036% mean error) to embed a saturated Half-Space Gating detector routed via a 4-layer Schur-Bus (+0 extra parameters, 0 latency overhead, 100.0% goal-spoof interception, 0.00% clean loss); and (2) sequential G-Schur physical tensor slicing (zero masking) down to 0.803M (7.63× smaller, 97.50% Base-10 SR, 465.6 Hz CUDA) and 0.484M (12.64× smaller, 92.50% SR).",
+      "results": [
+        {
+          "title": "Native G-Schur safety gate",
+          "text": "blocks[0] 2-slot Half-Space Gating + 4-layer Schur-Bus · 3 seeds · +0 params",
+          "metrics": [
+            [
+              "Clean Base-10 (600 ep)",
+              "98.33%",
+              "98.33% (0.00% Δ)"
+            ],
+            [
+              "Goal-spoof (120 ep)",
+              "90.0%",
+              "100.0% (0.00% viol.)"
+            ],
+            [
+              "External push (180 ep)",
+              "71.7%",
+              "94.4% (+22.8 pp)"
+            ]
+          ],
+          "summary": "**0.036%** blocks[0] slot-vacation error; beats late **blocks[3]** gate (**94.2%** spoof, 1.58% viol.). Control rate **431.8 → 434.5 Hz** (**0 µs** overhead)."
+        },
+        {
+          "title": "7.63× physical tensor slice",
+          "text": "Sequential G-Schur dense slicing (6.12M → 0.803M, 0 masks) · 3 seeds",
+          "metrics": [
+            [
+              "Base-10 vs. Mag. prune",
+              "33.0%",
+              "97.50% (+64.5 pp)"
+            ],
+            [
+              "CUDA control (B=1)",
+              "430.2 Hz",
+              "465.6 Hz (1.08×)"
+            ]
+          ],
+          "summary": "Closed-form compensation (**solve_gschur_refit**) cuts parameters **7.63×** with **97.50 ± 0.87%** Base-10 accuracy (**0** backprop)."
+        },
+        {
+          "title": "12.64× tiny edge policy",
+          "text": "Extreme physical slicing (6.12M → 0.484M, 0 masks) · 3 seeds",
+          "metrics": [
+            [
+              "Params (12.64×↓)",
+              "6.12M",
+              "0.484M"
+            ],
+            [
+              "Base-10 closed-loop SR",
+              "98.33%",
+              "92.50 ± 2.29%"
+            ]
+          ],
+          "summary": "Retains **92.50 ± 2.29%** accuracy at **458.9 Hz** (**1.07×** CUDA); intermediate **2.56× / 4.57×** slices hold **97.83% / 96.67%**."
+        },
+        {
+          "title": "Early-layer SNR & zero-mask rigor",
+          "text": "MuJoCo 3.3.0 / Meta-World v3 · NVIDIA RTX PRO 5000 (CUDA Event)",
+          "summary": "Earliest **blocks[0]** preserves kinematic SNR (**98.45%** danger fire, **0.067%** safe FP) vs. **blocks[3]** (**94.74%**). Physical slicing exports standalone smaller dense tensors (**512/4096** and **256/4096** FFN neurons)."
+        }
+      ]
     },
     "zh": {
-      "title": "让机械臂逐项学会新技能",
-      "description": "仿真机械臂起初掌握了开抽屉等 10 项技能。我们连续编辑同一模型的权重，逐项加入开锁、推盘子等 20 项新技能，无需重放旧示范也能保留原有动作。"
+      "title": "闭环机器人中的原生 G-Schur 安全门控与物理压缩",
+      "description": "原始模型为 6.12M 参数 Rectified Flow Matching 视觉运动策略（K=8 步 ODE，含四层残差 FFN 主干 blocks[0..3]），在 MuJoCo 3.3.0 / Meta-World v3 中以本体状态、24 维相对三维运动学与哈希文本指令为条件。编辑操作全程零反向传播，基于纯广义舒尔补（G-Schur）在三随机种子上执行两项原生权重编译：（1）在最早主干层 blocks[0] 腾出 2 个通道（平均吸收误差 0.036%），写入双槽饱和 Half-Space Gating 安全检测器并经 4 层 Schur-Bus 直通速度头，以 +0 额外参数与零延迟增量实现对抗目标欺骗 100.0% 拦截与干净任务 0.00% 掉点；（2）序贯 G-Schur 物理张量切片（零掩码）真缩小权重至 0.803M（7.63× 压缩，97.50% Base-10 成功率，465.6 Hz 实测提速）与 0.484M（12.64× 压缩，92.50% 成功率）。",
+      "results": [
+        {
+          "title": "原生零开销 G-Schur 安全门控",
+          "text": "blocks[0] 双槽 Half-Space Gating + 4 层 Schur-Bus · 3 种子 · +0 参数",
+          "metrics": [
+            [
+              "干净 Base-10 (600 局)",
+              "98.33%",
+              "98.33% (0.00% Δ)"
+            ],
+            [
+              "目标欺骗拦截 (120 局)",
+              "90.0%",
+              "100.0% (0.00% 违规)"
+            ],
+            [
+              "外力推搡拦截 (180 局)",
+              "71.7%",
+              "94.4% (+22.8 pp)"
+            ]
+          ],
+          "summary": "blocks[0] 腾槽误差仅 **0.036%**，优于深层 **blocks[3]**（**94.2%** 欺骗拦截、1.58% 违规）。控制频率 **431.8 → 434.5 Hz**（**零延迟增量**）。"
+        },
+        {
+          "title": "7.63× 物理张量切片（紧凑版）",
+          "text": "序贯 G-Schur 真实切片（6.12M → 0.803M，零掩码）· 3 种子",
+          "metrics": [
+            [
+              "Base-10 对比幅值剪枝",
+              "33.0%",
+              "97.50% (+64.5 pp)"
+            ],
+            [
+              "CUDA 控制频率 (B=1)",
+              "430.2 Hz",
+              "465.6 Hz (1.08×)"
+            ]
+          ],
+          "summary": "闭式权重补偿（**solve_gschur_refit**）将参数真实缩小 **7.63×**，仍保持 **97.50 ± 0.87%**（**零反向传播**）。"
+        },
+        {
+          "title": "12.64× 物理张量切片（极简版）",
+          "text": "极限物理切片（6.12M → 0.484M，零掩码）· 3 种子",
+          "metrics": [
+            [
+              "参数量 (12.64×↓)",
+              "6.12M",
+              "0.484M"
+            ],
+            [
+              "Base-10 闭环成功率",
+              "98.33%",
+              "92.50 ± 2.29%"
+            ]
+          ],
+          "summary": "**458.9 Hz**（**1.07×** CUDA 提速）下稳守 **92.50 ± 2.29%**；中档 **2.56× / 4.57×** 保持 **97.83% / 96.67%**。"
+        },
+        {
+          "title": "早层信噪比与零掩码实证",
+          "text": "MuJoCo 3.3.0 / Meta-World v3 · NVIDIA RTX PRO 5000 (CUDA Event)",
+          "summary": "最早 **blocks[0]** 保留运动学信噪比（危险触发 **98.45%**、误触 **0.067%**），优于 **blocks[3]**（**94.74%**）。物理切片导出独立更小稠密权重（**512/4096** 与 **256/4096** 神经元）。"
+        }
+      ]
     }
   },
   {
@@ -690,115 +1038,93 @@ const stories = [
     }
   },
   {
-    "id": "fluid",
-    "model": "U-FNO",
+    "id": "spectral-law",
+    "model": "DINOv3 · ViTPose-Huge · GVHMR · SAM 3D Body · PDE Operators · PINNs",
     "field": "science",
-    "seconds": 115,
+    "seconds": 64,
     "en": {
-      "title": "Programming fluid physics into operator weights",
-      "description": "Original model: a pretrained 4-layer spectral U-FNO operator with a non-periodic DCT-II readout and 3×3 boundary convolution (101.3M params for airfoils; 73.4M params for chip cooling), which performs well in-distribution but fails on unseen geometries. Edit: keeping the U-FNO backbone frozen (no pruning or fine-tuning), we update only the DCT-II readout and local boundary weights in place (~70 ms, +0 parameters) using covariance Schur-complement nullspace locks and Float64 Cholesky solves to inject governing fluid and thermal PDEs, evaluated on continual absorption and solver-free 2D/3D unseen generalization.",
+      "title": "Predicting compression distortion and editing capacity before modifying weights",
+      "description": "Spectral-Law is a zero-free-parameter empirical spectral predictor that replaces costly trial-and-error sweeps with a single unlabeled calibration forward pass (0.02–1.66 s per model) without touching any weights. Using layer activation covariances, readout weights and coupled downstream metrics, it forecasts G-Schur compression distortion across 5 domains (16 model families, 316 points) and continual editing capacity over 321 held-out future steps, while automating KKT water-filling on Transformer FFN stacks and Marchenko–Pastur OAS readout regularization.",
       "results": [
         {
-          "title": "Continual airfoil absorption",
-          "text": "With the 4-layer U-FNO backbone frozen, closed-form DCT-II readout edits absorb 16 unseen OOD airfoils sequentially (~72 ms each, +0 params); metrics compare same-readout Adam continual FT vs. Schur edit (21.6× / 8.2× lower).",
+          "title": "Pre-edit compression distortion",
+          "text": "Zero-free-parameter predictor · 5 domains, 16 families, 316 points (0.02–1.66 s pass)",
+          "summary": "Global **R² = 0.9743** (**ρ = 0.9845**, MAPE 17.3%). Without per-domain refitting, **5/5 domains exceed 0.90**: Transformer FFNs **0.9791**, PINNs **0.9775**, Fluid PDEs **0.9667**, 3D Pose **0.9519** (official SAM 3D head **0.9991**, MAPE 1.8%), Controlled Lab **0.9027** (MAPE 8.2%)."
+        },
+        {
+          "title": "Continual editing capacity",
+          "text": "4 domains · 321 strictly held-out future steps · Zero trial sweeps",
+          "summary": "4–5-step Sherman–Morrison hyperbolic law reaches **R² = 0.9092** (**ρ = 0.9705**, MAE 0.0485); 10-model spectral overlap law achieves **R² = 0.9743**."
+        },
+        {
+          "title": "KKT water-filling vs. uniform",
+          "text": "Matched-budget Transformer FFN stacks: error drop & FFN CUDA speedup",
+          "summary": "High-compression points: ViTPose **@25%** −35.6% (**2.22×** FFN speedup); GVHMR **@15%** −16.6% (**3.31×**).",
           "metrics": [
             [
-              "vs. Adam (16-wing u) ↓",
-              "13.59%",
-              "0.63%"
+              "DINOv3 @25%",
+              "Uniform",
+              "−72.6% · 2.14×"
             ],
             [
-              "vs. Adam (high-lift CL) ↓",
-              "47.54%",
-              "5.77%"
+              "ViTPose @85%",
+              "Uniform",
+              "−76.8% err"
+            ],
+            [
+              "GVHMR @85%",
+              "Uniform",
+              "−41.0% err"
             ]
           ]
         },
         {
-          "title": "Zero-GT chip cold plates",
-          "text": "Unedited 73.4M U-FNO vs. zero-GT PDE readout edit (69.3 ms mean, +0 params, backbone frozen) across 24 extreme 2D cold plates and 3D microchannel chips.",
-          "metrics": [
-            [
-              "24-plate Tmax ↓",
-              "38.33 °C",
-              "0.12 °C"
-            ],
-            [
-              "3D chip Tmax ↓",
-              "4.78 °C",
-              "0.37 °C"
-            ]
-          ]
-        },
-        {
-          "title": "Solver-free unseen generalization",
-          "text": "Unedited U-FNO vs. anchor-edited U-FNO in pure forward inference (~6 ms, +0 params) on completely unseen 3D wings (221k voxels) and unseen 2D chip topologies.",
-          "metrics": [
-            [
-              "3D flap pressure ↓",
-              "24.36%",
-              "7.94%"
-            ],
-            [
-              "Unseen chip ΔP ↓",
-              "24.14%",
-              "5.10%"
-            ]
-          ]
+          "title": "Marchenko–Pastur OAS gain",
+          "text": "Finite-sample readout covariance regularization across pose decoders",
+          "summary": "Spectral-Law MP diagnosis guides OAS shrinkage with **+0** inference params, cutting G-Schur drift by **5.3×–15.4×**."
         }
       ]
     },
     "zh": {
-      "title": "将流体与传热物理规律写入算子权重",
-      "description": "原始模型为预训练的四层复数谱 U-FNO 神经算子，配备非周期 DCT-II 谱读出头与 3×3 近壁边界卷积（气动分支 1.013 亿参数，芯片液冷分支 7,343 万参数），在已知几何分布上精度高但在未见拓扑上会失效。我们冻结 U-FNO 主干（非剪枝、非微调），仅通过协方差舒尔补零空间锁与 Float64 Cholesky 闭式求解原位改写 DCT-II 读出层与局部边界权重（约 70 ms、+0 参数），将流体与传热守恒方程直接注入权重，并评测多拓扑连续吸收与免求解器 2D/3D 泛化。",
+      "title": "修改权重前即可预测压缩失真与持续编辑容量",
+      "description": "Spectral-Law 是一种零自由参数经验谱预测器，不修改任何模型权重，仅通过单次无标签校准前向（每模型 0.02–1.66 s）即可替代昂贵的逐点试错扫描。它利用各层激活协方差、读出权重与耦合下游度规，在改写权重前同时预测跨 5 大领域（16 个模型家族、316 个压缩点）的 G-Schur 压缩失真以及 4 领域 321 个留出未来步的持续编辑容量，并自动化指导多层 Transformer FFN 堆叠块的 KKT 注水分配与 Marchenko–Pastur OAS 读出正则化。",
       "results": [
         {
-          "title": "16 翼型连续物理吸收",
-          "text": "冻结 1.013 亿参数 U-FNO 主干，闭式改写 DCT-II 读出层连续吸收 16 套未见翼型（单次约 72 ms、+0 参数）；下表对比同读出层 Adam 连续微调与舒尔补编辑（低 21.6× / 8.2×）。",
+          "title": "压缩失真事前预测",
+          "text": "零自由参数预测器 · 5 领域、16 家族、316 点（0.02–1.66 s 前向）",
+          "summary": "全局 **R² = 0.9743**（**ρ = 0.9845**，MAPE 17.3%）。无需域内重拟合，**5/5 领域全部 > 0.90**：Transformer FFN **0.9791**、PINN **0.9775**、流体算子 **0.9667**、三维姿态 **0.9519**（官方 SAM 3D 头 **0.9991**，MAPE 1.8%）、激活实验室 **0.9027**（MAPE 8.2%）。"
+        },
+        {
+          "title": "持续编辑容量预测",
+          "text": "4 大领域 · 321 个严格留出未来步 · 免逐点试错",
+          "summary": "4–5 步探针 Sherman–Morrison 双曲律取得 **R² = 0.9092**（**ρ = 0.9705**，MAE 0.0485）；10 模型谱重叠律达 **R² = 0.9743**。"
+        },
+        {
+          "title": "KKT 注水 vs. 均匀剪枝",
+          "text": "多层 Transformer FFN 堆叠块同参数预算对比（误差降幅与 FFN CUDA 提速）",
+          "summary": "高压缩工作点：ViTPose **@25%** 降误差 35.6%（**2.22×** 提速）；GVHMR **@15%** 降误差 16.6%（**3.31×**）。",
           "metrics": [
             [
-              "16 翼型速度 (vs Adam)",
-              "13.59%",
-              "0.63%"
+              "DINOv3 @25%",
+              "均匀剪枝",
+              "−72.6% · 2.14×"
             ],
             [
-              "高升力 CL (vs Adam)",
-              "47.54%",
-              "5.77%"
+              "ViTPose @85%",
+              "均匀剪枝",
+              "−76.8% 误差"
+            ],
+            [
+              "GVHMR @85%",
+              "均匀剪枝",
+              "−41.0% 误差"
             ]
           ]
         },
         {
-          "title": "零真值芯片液冷方程注入",
-          "text": "冻结 7,343 万参数 U-FNO 主干，零真值将稳态 N-S 与能量方程写入读出层（平均 69.3 ms、+0 参数）；对比未编辑原始 U-FNO 与编辑版。",
-          "metrics": [
-            [
-              "24 冷板峰值温差 ↓",
-              "38.33 °C",
-              "0.12 °C"
-            ],
-            [
-              "3D 芯片结温误差 ↓",
-              "4.78 °C",
-              "0.37 °C"
-            ]
-          ]
-        },
-        {
-          "title": "免求解器未见拓扑泛化",
-          "text": "对比未编辑原始 U-FNO 与锚点编辑版：约 6 ms 纯前向推理（+0 参数）即可泛化至全新 3D 机翼（22.1 万体素）与未见二维冷板拓扑。",
-          "metrics": [
-            [
-              "3D 襟翼压力误差 ↓",
-              "24.36%",
-              "7.94%"
-            ],
-            [
-              "未见冷板压降误差 ↓",
-              "24.14%",
-              "5.10%"
-            ]
-          ]
+          "title": "Marchenko–Pastur OAS 收益",
+          "text": "面向三维姿态解码器的有限样本读出协方差正则化",
+          "summary": "由有限样本谱诊断引导 OAS 收缩（**+0** 推理参数），将 G-Schur 退化削减 **5.3×–15.4×**。"
         }
       ]
     }

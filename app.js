@@ -14,7 +14,7 @@ const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['infinisplat','sdxl'])
-const assetVersions=new Map([['lingbot','23'],['nerf','33'],['vggt-omega','33'],['schur-7b','33'],['mace','22'],['fluid','35'],['pi05-prog','20'],['driving','aspire1']])
+const assetVersions=new Map([['lingbot','23'],['nerf','33'],['vggt-omega','33'],['schur-7b','33'],['mace','22'],['pi05-prog','rework1'],['driving','aspire1'],['pi05-adapt','rework1'],['spectral-law','rework1'],['progvla','rework2']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -70,8 +70,8 @@ function updateSelection(){
 const moments={
  nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
  'vggt-omega':[[19,'Keep the surfboard','移除人物，保留冲浪板'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
- 'pi05-prog':[[33,'Learn a skill','少样本学习'],[66,'Remove a skill','单独撤销技能'],[77,'Avoid the restricted zone','抬升避险']],
- 'pi05-adapt':[[28,'Wrist camera blackout','腕部相机黑屏'],[48,'Switch patches','切换权重补丁'],[60,'New gripper','更换夹爪']],
+ 'pi05-prog':[[25, 'Zero-FT FFN slicing', '零微调 FFN 切片对比'], [39, '3.28×–4.90× edge speedup', '3.28×–4.90× 端侧提速'], [60, '2-slot native safety gate', '零参数原生安全红线']],
+ 'pi05-adapt':[[28, 'Wrist camera blackout', '腕部相机黑屏'], [45, 'Failover & rollback', '局中切换与回滚'], [58, 'Sensor/actuator remap', '传感器与夹爪重映射']],
  driving:[[15,'Braking target','减速目标'],[21.3,'Edit two layers','编辑两层权重'],[32,'Crosswalk replay','过街对比']],
  'flow-vla':[[3,'Stop the reach','阻止放碗上灶'],[11,'Keep the stove off','阻止开灶'],[19,'Place the bowl','照常放碗入盘']],
  lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
@@ -79,7 +79,8 @@ const moments={
  'schur-7b':[[0,'In-place circuits','原位神经电路'],[22.8,'Prompt to weights','提示词写入权重'],[63,'Soft state machine','软状态机']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
  mace:[[11.4,'Model architecture','网络结构'],[19.4,'Weight editing','权重编辑'],[70.4,'Atoms in motion','原子运动']],
- fluid:[[29,'Airfoil rewrite','气动翼型重写'],[60,'Zero-GT chip cooling','零真值芯片液冷'],[100,'Full-track summary','全赛道基准总结']]
+ 'spectral-law':[[0, 'Single-pass predictor', '单次前向预测'], [12, '316-point accuracy', '316 点跨界精度'], [28, 'KKT budget allocation', 'KKT 异构预算分配'], [46, 'Capacity & OAS gain', '编辑容量与 OAS 增益']],
+ progvla:[[15.0, 'Native safety gate', '原生安全门控'], [25.0, 'Spoof & push defense', '欺骗与推搡拦截'], [39.0, '7.6×–12.6× physical slice', '7.6×–12.6× 物理压缩'], [49.0, '7.63× vs. magnitude', '7.63× 对决幅值剪枝']]
 }
 const cover=id=>'covers/'+id+'-'+lang+'.webp'+assetQuery(id)
 const cueBox=$('#cinemaCues')
