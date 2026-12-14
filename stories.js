@@ -10,7 +10,6 @@ const stories = [
       "results": [
         {
           "title": "Model compression",
-          "start": 23,
           "text": "LIBERO Base-40 · 40 tasks, 400 trials",
           "metrics": [
             [
@@ -27,25 +26,21 @@ const stories = [
         },
         {
           "title": "Few-shot learning",
-          "start": 33,
           "text": "LIBERO-90 · 20 tasks, 100 trials per setting",
           "summary": "Success rose from 46% zero-shot to **66%** with one demo per task and **86%** with five."
         },
         {
           "title": "Continual learning",
-          "start": 48,
           "text": "LIBERO-90 · 89 tasks, 445 trials",
           "summary": "Success rose from 29.44% zero-shot to **77.08%** without replay. Backward transfer was **+0.45%**."
         },
         {
           "title": "Skill removal",
-          "start": 63,
           "text": "LIBERO-90 · Stove and drawer tasks",
           "summary": "Removing a faulty skill in **0.65 ms** restored stove operation without affecting drawer opening."
         },
         {
           "title": "Automatic retreat",
-          "start": 76,
           "text": "LIBERO-Object · One 100-step trial",
           "summary": "The arm **lifted away** when pushed into a restricted area. No false triggers occurred."
         }
@@ -57,7 +52,6 @@ const stories = [
       "results": [
         {
           "title": "模型压缩与加速",
-          "start": 23,
           "text": "LIBERO Base-40 · 40 项任务，400 回合",
           "metrics": [
             [
@@ -74,25 +68,21 @@ const stories = [
         },
         {
           "title": "少样本学习",
-          "start": 33,
           "text": "LIBERO-90 · 20 项任务，每组 100 回合",
           "summary": "原版零样本成功率为 46%。每项用 1 条示范可达 **66%**，用 5 条可达 **86%**。"
         },
         {
           "title": "持续学习",
-          "start": 48,
           "text": "LIBERO-90 · 89 项任务，445 回合",
           "summary": "不回放旧示范，成功率从原版零样本的 29.44% 升至 **77.08%**。后向迁移（BWT）为 **+0.45%**。"
         },
         {
           "title": "单独撤销技能",
-          "start": 63,
           "text": "LIBERO-90 · 灶台操作与开抽屉",
           "summary": "撤销错误技能耗时 **0.65 ms**。灶台操作恢复正常，开抽屉不受影响。"
         },
         {
           "title": "自动抬升避险",
-          "start": 76,
           "text": "LIBERO-Object · 单次 100 步测试",
           "summary": "机械臂受外力干扰进入禁区后**抬升撤离**，正常操作时未误触发。"
         }
