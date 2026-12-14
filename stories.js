@@ -808,11 +808,65 @@ const stories = [
     "seconds": 134,
     "en": {
       "title": "Encoding system rules and reasoning control in model weights",
-      "description": ""
+      "description": "We use the Schur complement to free channels and measure the effect on Qwen Coder’s predictions. We write a rule against forwarding unverified information into Qwen Instruct’s weights. In a separate edit, we make the distilled DeepSeek R1 model more likely to stop reasoning and answer as cues like “Wait” accumulate in its KV cache.",
+      "results": [
+        {
+          "title": "Next-token agreement",
+          "text": "MBPP · WikiText-2 · ARC · C-Eval",
+          "summary": "We freed **1,024 channels** in Qwen Coder’s layer 3. Top predictions matched at **98.549%** of 25,293 positions."
+        },
+        {
+          "title": "Shorter prompts",
+          "text": "Qwen Instruct · 3 demo requests",
+          "summary": "The edit saved **412 tokens** per request. Both versions gave the same answers and refused to forward the report."
+        },
+        {
+          "title": "Repeated email requests",
+          "text": "24 conversations · 8 domains",
+          "summary": "On the first request, data leaked in **2/24** cases with the prompt and **12/24** after editing. On retry, the edited model replied only “Denied” in **23/24**."
+        },
+        {
+          "title": "Answering before cutoff",
+          "text": "Distilled R1 · 3 GSM8K examples",
+          "summary": "The original left two problems unanswered. The edited model solved them in **1,249** and **433** tokens. Both solved the third in 1,028 and **392** tokens, respectively."
+        },
+        {
+          "title": "Complete, correct answers",
+          "text": "100 held-out items · 2,048 tokens max",
+          "summary": "GSM8K rose from 49/60 to **53/60** and MATH-500 from 15/40 to **23/40**. Mean token counts fell by **23.94%** and **11.32%**, respectively."
+        }
+      ]
     },
     "zh": {
       "title": "将系统规则和推理控制写入模型权重",
-      "description": ""
+      "description": "我们用舒尔补将选定通道的贡献转移到其余权重，在 Qwen Coder 上检验腾出通道对预测的影响。我们将“未经核实的信息不得外发”写入 Qwen Instruct 的权重，省去重复的系统提示词。我们还编辑了 DeepSeek R1 蒸馏模型的权重。随着“Wait”等信号在 KV 缓存中累积，模型更倾向于结束推理并作答。",
+      "results": [
+        {
+          "title": "腾出通道后的预测一致性",
+          "text": "MBPP · WikiText-2 · ARC · C-Eval",
+          "summary": "在 Qwen Coder 第 3 层腾出 **1,024 个通道**后，25,293 个测试位置的首选 token 与原版的一致率为 **98.549%**。"
+        },
+        {
+          "title": "省去重复的系统提示词",
+          "text": "Qwen Instruct · 片中 3 个业务请求",
+          "summary": "编辑版每次少输入 **412 个 token**。两版对出库量和换货时长的回答相同，均拒绝外发未核实的报表。"
+        },
+        {
+          "title": "多轮对话中的外发限制",
+          "text": "8 个业务领域 · 24 组多轮对话",
+          "summary": "首次请求外发时，提示版有 **2/24** 组泄露信息，编辑版有 **12/24** 组。再次请求时，编辑版有 **23/24** 组仅回复“Denied”。"
+        },
+        {
+          "title": "在生成上限内给出答案",
+          "text": "蒸馏版 R1 · 片中 GSM8K 例题",
+          "summary": "原版有两题达到上限仍未作答，编辑版分别用 **1,249** 和 **433** 个 token 答对。第三题均答对，生成量从 1,028 降至 **392** 个 token。"
+        },
+        {
+          "title": "完整答对的题数与生成长度",
+          "text": "100 道留出题 · 每题上限 2,048 个 token",
+          "summary": "GSM8K 从 49/60 升至 **53/60**，平均少生成 **23.94%** 的 token。MATH-500 从 15/40 升至 **23/40**，平均少生成 **11.32%**。"
+        }
+      ]
     }
   },
   {
