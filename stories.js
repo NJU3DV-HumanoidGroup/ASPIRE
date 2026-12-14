@@ -6,11 +6,97 @@ const stories = [
     "seconds": 107,
     "en": {
       "title": "Teaching a smaller robot model new skills",
-      "description": "π0.5 turns camera images and instructions into robot actions. We prune weights and reduce inference steps for a 3.28× speedup, then add 89 skills through individually removable weight patches."
+      "description": "π0.5 guides a robot arm using two camera views and a language instruction. We prune the network, reduce inference steps and freeze the backbone. A few demonstrations of each new skill let us create a removable weight patch. In LIBERO simulations, we test whether the arm retains earlier skills and whether a safety rule encoded in its weights makes it lift away from a restricted area.",
+      "results": [
+        {
+          "title": "Model compression",
+          "start": 23,
+          "text": "LIBERO Base-40 · 40 tasks, 400 trials",
+          "metrics": [
+            [
+              "3.28× faster",
+              "46.67 ms",
+              "14.21 ms"
+            ],
+            [
+              "Success",
+              "95.75%",
+              "95.00%"
+            ]
+          ]
+        },
+        {
+          "title": "Few-shot learning",
+          "start": 33,
+          "text": "LIBERO-90 · 20 tasks, 100 trials per setting",
+          "summary": "Success rose from 46% zero-shot to **66%** with one demo per task and **86%** with five."
+        },
+        {
+          "title": "Continual learning",
+          "start": 48,
+          "text": "LIBERO-90 · 89 tasks, 445 trials",
+          "summary": "Success rose from 29.44% zero-shot to **77.08%** without replay. Backward transfer was **+0.45%**."
+        },
+        {
+          "title": "Skill removal",
+          "start": 63,
+          "text": "LIBERO-90 · Stove and drawer tasks",
+          "summary": "Removing a faulty skill in **0.65 ms** restored stove operation without affecting drawer opening."
+        },
+        {
+          "title": "Automatic retreat",
+          "start": 76,
+          "text": "LIBERO-Object · One 100-step trial",
+          "summary": "The arm **lifted away** when pushed into a restricted area. No false triggers occurred."
+        }
+      ]
     },
     "zh": {
       "title": "让压缩后的机械臂模型持续学习",
-      "description": "π0.5 根据画面和指令控制机械臂。我们裁剪权重并减少推理步数，使推理速度达到原来的 3.28 倍，再用独立的权重补丁添加 89 项技能，每项都可单独撤销。"
+      "description": "π0.5 根据两路相机画面和语言指令控制机械臂。我们裁剪网络并减少推理步数，再冻结主干，用少量示范为每项新技能生成可单独撤销的权重补丁。在 LIBERO 闭环仿真中，我们测试机械臂学会新技能后能否保留旧技能，以及写入权重的避险规则能否在机械臂进入禁区时触发抬升动作。",
+      "results": [
+        {
+          "title": "模型压缩与加速",
+          "start": 23,
+          "text": "LIBERO Base-40 · 40 项任务，400 回合",
+          "metrics": [
+            [
+              "提速 3.28×",
+              "46.67 ms",
+              "14.21 ms"
+            ],
+            [
+              "成功率",
+              "95.75%",
+              "95.00%"
+            ]
+          ]
+        },
+        {
+          "title": "少样本学习",
+          "start": 33,
+          "text": "LIBERO-90 · 20 项任务，每组 100 回合",
+          "summary": "原版零样本成功率为 46%。每项用 1 条示范可达 **66%**，用 5 条可达 **86%**。"
+        },
+        {
+          "title": "持续学习",
+          "start": 48,
+          "text": "LIBERO-90 · 89 项任务，445 回合",
+          "summary": "不回放旧示范，成功率从原版零样本的 29.44% 升至 **77.08%**。后向迁移（BWT）为 **+0.45%**。"
+        },
+        {
+          "title": "单独撤销技能",
+          "start": 63,
+          "text": "LIBERO-90 · 灶台操作与开抽屉",
+          "summary": "撤销错误技能耗时 **0.65 ms**。灶台操作恢复正常，开抽屉不受影响。"
+        },
+        {
+          "title": "自动抬升避险",
+          "start": 76,
+          "text": "LIBERO-Object · 单次 100 步测试",
+          "summary": "机械臂受外力干扰进入禁区后**抬升撤离**，正常操作时未误触发。"
+        }
+      ]
     }
   },
   {
@@ -104,7 +190,7 @@ const stories = [
     "seconds": 58,
     "en": {
       "title": "3D reconstruction with a smaller model",
-      "description": "LingBot-Map V1 maps a scene and tracks the camera from video. We prune channels and attention heads, then adjust the remaining weights to cut parameters by 30% with slightly lower mean trajectory error on seven VBR sequences.",
+      "description": "LingBot-Map V1 reconstructs 3D scenes and tracks the camera from monocular video. We prune redundant channels and attention heads, then adjust the remaining weights to compensate. We compare the original and compressed models on camera tracking in VBR and indoor 3D reconstruction in 7-Scenes.",
       "results": [
         {
           "title": "Model compression",
@@ -148,7 +234,7 @@ const stories = [
     },
     "zh": {
       "title": "用更小的模型做三维重建",
-      "description": "LingBot-Map V1 从单目视频重建三维场景并跟踪相机。我们裁剪冗余通道和注意力头并调整保留的权重，使参数量减少 30%，在 7 条 VBR 序列上的平均轨迹误差也略有下降。",
+      "description": "LingBot-Map V1 从单目视频重建三维场景并跟踪相机。我们通过裁剪冗余通道和注意力头、调整保留的权重来压缩模型。为评估压缩的影响，我们在 VBR 上比较相机轨迹精度，在 7-Scenes 上比较室内场景的点云重建质量。",
       "results": [
         {
           "title": "模型压缩",

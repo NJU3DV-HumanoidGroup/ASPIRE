@@ -83,6 +83,24 @@ const moments={
 }
 const cover=id=>'covers/'+id+'-'+lang+'.webp'+assetQuery(id)
 const cueBox=$('#cinemaCues')
+function playFrom(el,pos){
+ if(!el.media)loadVideo(el,true,pos)
+ else{
+   const v=$('.full',el.player)
+   if(v.readyState>=1)v.currentTime=pos
+   el.media.pos=pos
+   el.media.auto=true
+   if(v.hasAttribute('src'))v.play().catch(()=>{})
+ }
+ if(!cinema.open){
+   const menu=$('.chapters',el)
+   if(menu?.open){
+     menu.open=false
+     $('summary',menu).focus({preventScroll:true})
+   }
+   centerStage(el)
+ }
+}
 function renderCues(el,box){
  const cues=moments[el.dataset.id]
  box.hidden=!cues
@@ -95,24 +113,7 @@ function renderCues(el,box){
    button.dataset.at=pos
    button.innerHTML='<time>'+time(Math.floor(pos))+'</time><span>'+t(en,zh)+'</span>'
    actionLabel(button,t('Play from ','从这里播放 ')+time(Math.floor(pos))+' · '+t(en,zh))
-   button.onclick=()=>{
-     if(!el.media)loadVideo(el,true,pos)
-     else{
-       const v=$('.full',el.player)
-       if(v.readyState>=1)v.currentTime=pos
-       el.media.pos=pos
-       el.media.auto=true
-       if(v.hasAttribute('src'))v.play().catch(()=>{})
-     }
-     if(!cinema.open){
-       const menu=$('.chapters',el)
-       if(menu?.open){
-         menu.open=false
-         $('summary',menu).focus({preventScroll:true})
-       }
-       centerStage(el)
-     }
-   }
+   button.onclick=()=>playFrom(el,pos)
    box.append(button)
  })
  highlight(el)
@@ -132,15 +133,33 @@ function highlight(el){
    })
  }
 }
-function renderResults(panel,results){
+function renderResults(el,results){
+ const panel=$('.details',el)
+ panel.classList.toggle('compact',results.length>3)
  const node=(tag,text)=>{
    const element=document.createElement(tag)
    element.textContent=text
    return element
  }
- panel.replaceChildren(...results.map(({title,text,metrics})=>{
+ panel.replaceChildren(...results.map(({title,text,metrics,summary,start})=>{
    const section=document.createElement('section')
-   section.append(node('h3',title),node('p',text))
+   const heading=node('h3',title)
+   if(start!=null){
+     const jump=document.createElement('button')
+     jump.className='result-time'
+     jump.innerHTML=icon('play')
+     jump.append(node('time',time(start)))
+     actionLabel(jump,t('Play from ','从这里播放 ')+time(start)+' · '+title)
+     jump.onclick=()=>playFrom(el,start)
+     heading.append(jump)
+   }
+   section.append(heading,node('p',text))
+   if(summary){
+     const line=document.createElement('p')
+     summary.split('**').forEach((part,i)=>line.append(i%2?node('strong',part):part))
+     section.append(line)
+   }
+   if(!metrics)return section
    const list=document.createElement('dl')
    for(const [label,original,compressed] of metrics){
      const values=document.createElement('dd')
@@ -159,7 +178,7 @@ function renderCaption(el,f){
  $('.model',el).textContent=f.model
  $('h2',el).textContent=f[lang].title
  $('.explanation',el).textContent=f[lang].description
- if(f[lang].results)renderResults($('.details',el),f[lang].results)
+ if(f[lang].results)renderResults(el,f[lang].results)
  const menu=$('.chapters',el)
  if(menu){
    const summary=$('summary',menu)
