@@ -448,6 +448,156 @@ const stories = [
     }
   },
   {
+    "id": "supermimic-g1",
+    "model": "SuperMimic · Unitree G1",
+    "field": "robotics",
+    "seconds": 60,
+    "en": {
+      "title": "Data-free 30% compression of a humanoid motion policy",
+      "description": "SuperMimic drives a 29-joint Unitree G1 humanoid through dances, crawling, and floor recoveries at 50 Hz, where even small joint errors compound in closed loop. Using only synthetic Gaussian probes—with zero motion clips, simulator rollouts, or fine-tuning—we apply generalized Schur-complement absorption to remove 30% of its weights and fold their contribution into the remaining channels. The physically smaller model runs 1.18× faster on a single CPU thread and finishes 307 of 328 closed-loop trials, 60 more than equal-size magnitude pruning.",
+      "results": [
+        {
+          "title": "30% fewer weights, 1.18× faster on CPU",
+          "text": "Data-free compression · Zero motion data or fine-tuning · Single CPU thread",
+          "metrics": [
+            [
+              "Parameters −30.2%",
+              "9.17M",
+              "6.40M"
+            ],
+            [
+              "CPU latency",
+              "2.216 ms",
+              "1.875 ms"
+            ],
+            [
+              "ONNX size",
+              "35.3 MiB",
+              "24.8 MiB"
+            ]
+          ],
+          "summary": "Physically narrower dense layers cut per-decision time by **15.4%** (**1.18× speedup**) with zero extra parameters or runtime overhead."
+        },
+        {
+          "title": "328 closed-loop rollouts vs. magnitude pruning",
+          "text": "MuJoCo Warp @ 50 Hz · 96 standard + 232 randomized physics & noise runs",
+          "metrics": [
+            [
+              "All 328 trials",
+              "75.3%",
+              "93.6%"
+            ],
+            [
+              "LAFAN1 (rand.)",
+              "55.0%",
+              "85.8%"
+            ],
+            [
+              "Action L2 error ↓",
+              "28.94%",
+              "12.00%"
+            ]
+          ],
+          "summary": "At equal size, finishes **307/328** runs (**+60** over magnitude pruning, vs. **320/328** original), including **103/120** randomized LAFAN1 runs (**+37**)."
+        },
+        {
+          "title": "Matching original agility without motion data",
+          "text": "56 kneeling/crawling clips & 40 retargeted LAFAN1 sequences",
+          "metrics": [
+            [
+              "Kneel & crawl (nom.)",
+              "55 / 56",
+              "56 / 56"
+            ],
+            [
+              "Kneel & crawl (all)",
+              "166 / 168",
+              "166 / 168"
+            ],
+            [
+              "LAFAN1 (nom.)",
+              "40 / 40",
+              "38 / 40"
+            ]
+          ],
+          "summary": "Calibrated solely on synthetic Gaussian probes with **zero** real clips or rollouts, preserving dance tracking, crawling, and getting back up after a fall."
+        }
+      ]
+    },
+    "zh": {
+      "title": "零动作数据压缩人形机器人控制策略 30% 权重",
+      "description": "SuperMimic 以 50 Hz 驱动 29 自由度的宇树 G1 人形机器人完成舞蹈、爬行和跌倒起身等全身动作，闭环控制中极小的关节误差都会迅速累积。我们不使用任何真实动作数据、仿真轨迹或微调，仅用合成高斯探针结合广义舒尔补吸收，物理裁掉 30% 权重并把被删通道的贡献吸收到保留参数中。压缩后的模型在 CPU 单线程上提速 1.18 倍，并在 328 次闭环仿真中完成 307 次，比同等大小的直接剪枝多完成 60 次。",
+      "results": [
+        {
+          "title": "权重减少 30%，单线程 CPU 提速 1.18 倍",
+          "text": "零真实动作数据、零微调 · CPU 单线程 1,200 次交替实测",
+          "metrics": [
+            [
+              "参数量 −30.2%",
+              "917 万",
+              "640 万"
+            ],
+            [
+              "CPU 推理耗时",
+              "2.216 ms",
+              "1.875 ms"
+            ],
+            [
+              "ONNX 体积",
+              "35.3 MiB",
+              "24.8 MiB"
+            ]
+          ],
+          "summary": "物理裁窄全连接层，单步决策用时缩短 **15.4%**（**1.18× 提速**），不增加任何额外参数或运行时开销。"
+        },
+        {
+          "title": "328 次闭环仿真，大幅胜过同等大小直接剪枝",
+          "text": "MuJoCo Warp 50 Hz · 96 次标准测试 + 232 次物理扰动与噪声测试",
+          "metrics": [
+            [
+              "全部 328 次测试",
+              "75.3%",
+              "93.6%"
+            ],
+            [
+              "LAFAN1 扰动测试",
+              "55.0%",
+              "85.8%"
+            ],
+            [
+              "动作 L2 误差 ↓",
+              "28.94%",
+              "12.00%"
+            ]
+          ],
+          "summary": "同等大小下完成 **307/328 次**（比直接剪枝**多完成 60 次**，原模型为 **320/328**），其中 LAFAN1 扰动测试完成 **103/120 次**（**+37 次**）。"
+        },
+        {
+          "title": "零动作数据校准，稳住全身动态敏捷度",
+          "text": "56 段跪爬序列与 40 段 LAFAN1 高难重定向序列",
+          "metrics": [
+            [
+              "跪爬（标准条件）",
+              "55 / 56",
+              "56 / 56"
+            ],
+            [
+              "跪爬（全部 168 次）",
+              "166 / 168",
+              "166 / 168"
+            ],
+            [
+              "LAFAN1（标准条件）",
+              "40 / 40",
+              "38 / 40"
+            ]
+          ],
+          "summary": "全程仅依赖合成高斯探针，**零**真实动作片段或仿真微调，依然保持与原模型相当的舞蹈、跪爬及跌倒起身能力。"
+        }
+      ]
+    }
+  },
+  {
     "id": "sam3",
     "model": "Meta SAM 3",
     "field": "vision",
