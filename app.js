@@ -14,7 +14,7 @@ const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['hmr','infinisplat','sam3d','sdxl'])
-const assetVersions=new Map([['lingbot','23'],['nerf','33'],['vggt-omega','33'],['schur-7b','33'],['mace','22'],['pi05-prog','20'],['driving','aspire1']])
+const assetVersions=new Map([['lingbot','23'],['nerf','33'],['vggt-omega','33'],['schur-7b','33'],['mace','22'],['fluid','35'],['pi05-prog','20'],['driving','aspire1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -78,7 +78,8 @@ const moments={
  infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
  'schur-7b':[[0,'In-place circuits','原位神经电路'],[22.8,'Prompt to weights','提示词写入权重'],[63,'Soft state machine','软状态机']],
  tts:[[2.4,'Original voice A','编辑前的声音 A'],[8.5,'Voice A muted','声音 A 静音'],[13.8,'Voice B preserved','声音 B 正常朗读']],
- mace:[[11.4,'Model architecture','网络结构'],[19.4,'Weight editing','权重编辑'],[70.4,'Atoms in motion','原子运动']]
+ mace:[[11.4,'Model architecture','网络结构'],[19.4,'Weight editing','权重编辑'],[70.4,'Atoms in motion','原子运动']],
+ fluid:[[29,'Aero-ASPIRE airfoils','气动翼型重写'],[60,'Thermo-ASPIRE cooling','零真值芯片液冷'],[100,'Full-track summary','全赛道基准总结']]
 }
 const cover=id=>'covers/'+id+'-'+lang+'.webp'+assetQuery(id)
 const cueBox=$('#cinemaCues')
