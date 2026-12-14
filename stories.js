@@ -104,11 +104,91 @@ const stories = [
     "seconds": 58,
     "en": {
       "title": "3D reconstruction with a smaller model",
-      "description": "LingBot-Map V1 maps a scene and tracks the camera from video. We prune channels and attention heads, then adjust the remaining weights to cut parameters by 30% with slightly lower mean trajectory error on seven VBR sequences."
+      "description": "LingBot-Map V1 maps a scene and tracks the camera from video. We prune channels and attention heads, then adjust the remaining weights to cut parameters by 30% with slightly lower mean trajectory error on seven VBR sequences.",
+      "results": [
+        {
+          "title": "Model compression",
+          "text": "We use the Schur complement to fold redundant channels into retained weights before pruning, without calibration images or retraining.",
+          "metrics": [
+            [
+              "Parameters −30.0%",
+              "1.158B",
+              "810.5M"
+            ]
+          ]
+        },
+        {
+          "title": "Camera tracking · VBR",
+          "text": "We test 7 sequences (86,678 frames). The video shows the point cloud growing over 11,671 frames on campus.",
+          "metrics": [
+            [
+              "Mean ATE ↓",
+              "31.15 m",
+              "30.86 m"
+            ]
+          ]
+        },
+        {
+          "title": "3D accuracy · 7-Scenes",
+          "text": "We compare point clouds with ground-truth geometry across 7 indoor scenes (6,500 frames).",
+          "metrics": [
+            [
+              "Chamfer distance ↓",
+              "5 cm",
+              "4.41 cm"
+            ],
+            [
+              "F1 @ 25 cm ↑",
+              "96.01%",
+              "96.50%"
+            ]
+          ]
+        }
+      ]
     },
     "zh": {
       "title": "用更小的模型做三维重建",
-      "description": "LingBot-Map V1 从单目视频重建三维场景并跟踪相机。我们裁剪冗余通道和注意力头并调整保留的权重，使参数量减少 30%，在 7 条 VBR 序列上的平均轨迹误差也略有下降。"
+      "description": "LingBot-Map V1 从单目视频重建三维场景并跟踪相机。我们裁剪冗余通道和注意力头并调整保留的权重，使参数量减少 30%，在 7 条 VBR 序列上的平均轨迹误差也略有下降。",
+      "results": [
+        {
+          "title": "模型压缩",
+          "text": "用舒尔补将冗余通道的贡献转移到保留的权重中，再移除冗余参数。无需校准图像或重新训练。",
+          "metrics": [
+            [
+              "参数量 −30.0%",
+              "11.58 亿",
+              "8.10 亿"
+            ]
+          ]
+        },
+        {
+          "title": "相机轨迹精度 · VBR",
+          "text": "用 7 条视频序列（共 86,678 帧）评估相机轨迹。视频展示校园场景的点云如何随 11,671 帧影像逐步形成。",
+          "metrics": [
+            [
+              "平均 ATE ↓",
+              "31.15 m",
+              "30.86 m"
+            ]
+          ]
+        },
+        {
+          "title": "三维重建质量 · 7-Scenes",
+          "text": "用 7 个室内场景的 6,500 帧影像重建点云，并与真实几何结构对比。",
+          "metrics": [
+            [
+              "Chamfer 距离 ↓",
+              "5 cm",
+              "4.41 cm"
+            ],
+            [
+              "F1 @ 25 cm ↑",
+              "96.01%",
+              "96.50%"
+            ]
+          ]
+        }
+      ]
     }
   },
   {

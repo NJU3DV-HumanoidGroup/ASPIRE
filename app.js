@@ -132,10 +132,34 @@ function highlight(el){
    })
  }
 }
+function renderResults(panel,results){
+ const node=(tag,text)=>{
+   const element=document.createElement(tag)
+   element.textContent=text
+   return element
+ }
+ panel.replaceChildren(...results.map(({title,text,metrics})=>{
+   const section=document.createElement('section')
+   section.append(node('h3',title),node('p',text))
+   const list=document.createElement('dl')
+   for(const [label,original,compressed] of metrics){
+     const values=document.createElement('dd')
+     const before=node('span',original)
+     const after=node('strong',compressed)
+     before.title=t('Original','原版')
+     after.title=t('Compressed','压缩版')
+     values.append(before,node('span','→'),after)
+     list.append(node('dt',label),values)
+   }
+   section.append(list)
+   return section
+ }))
+}
 function renderCaption(el,f){
  $('.model',el).textContent=f.model
  $('h2',el).textContent=f[lang].title
  $('.explanation',el).textContent=f[lang].description
+ if(f[lang].results)renderResults($('.details',el),f[lang].results)
  const menu=$('.chapters',el)
  if(menu){
    const summary=$('summary',menu)
