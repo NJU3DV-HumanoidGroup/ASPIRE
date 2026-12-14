@@ -328,11 +328,111 @@ const stories = [
     "seconds": 32,
     "en": {
       "title": "Cleaning up and styling 3D scenes",
-      "description": "InfiniSplat V3 can leave floating artifacts around objects reconstructed against a white background. We edit its weights to remove artifacts, retain white details and optionally apply a gold finish."
+      "description": "InfiniSplat V3 reconstructs 3D Gaussian scenes from eight unposed multi-view images, but white studio backgrounds leave dense floating artifacts. Keeping layers L0–L19 frozen, we edit 85 of 1,322 weight tensors across ViT L20–L23, the DPT decoder, and the Gaussian head in place. We compare original, cleaned, and gold-styled outputs on a football cleat and unseen 3D assets.",
+      "results": [
+        {
+          "title": "In-place weight editing",
+          "text": "Only 85 of 1,322 weight tensors are updated in place with zero added parameters; architecture and model size stay unchanged.",
+          "metrics": [
+            [
+              "Parameters",
+              "942M",
+              "942M (+0)"
+            ],
+            [
+              "Edited tensors",
+              "0 / 1,322",
+              "85 / 1,322"
+            ]
+          ]
+        },
+        {
+          "title": "Floater removal · Football cleat",
+          "text": "White stripes on the cleat remain intact while background floaters vanish and gold styling applies in one pass.",
+          "metrics": [
+            [
+              "Exported Gaussians ↓",
+              "789k",
+              "89k"
+            ],
+            [
+              "Floaters removed ↑",
+              "0%",
+              "99.92%"
+            ]
+          ]
+        },
+        {
+          "title": "Zero-shot generalization",
+          "text": "The same weight edit transfers without retraining to unseen 3D assets, leaving 0% core floaters.",
+          "metrics": [
+            [
+              "LEGO loader ↑",
+              "0%",
+              "99.59%"
+            ],
+            [
+              "Mini refrigerator ↑",
+              "0%",
+              "99.94%"
+            ]
+          ]
+        }
+      ]
     },
     "zh": {
       "title": "在权重中去除浮渣并一键点金",
-      "description": "InfiniSplat V3 重建白底物体时，周围有时会出现悬浮伪影。我们编辑模型权重，让它能清除伪影、保留真实的白色细节，还能按需将物体表面改为金色。"
+      "description": "InfiniSplat V3 从 8 张无位姿多视角图像前馈重建三维高斯场景，但白底棚拍背景会留下大量悬浮伪影。我们冻结 L0–L19 层，在 ViT L20–L23、DPT 解码器与高斯输出头中原位编辑 1,322 个张量中的 85 个，并在足球战靴及未见三维资产上对比原模型、去浮渣与一键点金效果。",
+      "results": [
+        {
+          "title": "原位权重编辑",
+          "text": "仅原位修改 1,322 个张量中的 85 个，不改网络结构，也不增加参数。",
+          "metrics": [
+            [
+              "总参数量",
+              "9.42 亿",
+              "9.42 亿 (+0)"
+            ],
+            [
+              "编辑张量",
+              "0 / 1,322",
+              "85 / 1,322"
+            ]
+          ]
+        },
+        {
+          "title": "去浮渣效果 · 足球战靴",
+          "text": "球鞋白色三条纹完整保留，白底浮渣几乎全部消除，并支持原位一键点金。",
+          "metrics": [
+            [
+              "导出高斯数 ↓",
+              "789k",
+              "89k"
+            ],
+            [
+              "浮渣消除率 ↑",
+              "0%",
+              "99.92%"
+            ]
+          ]
+        },
+        {
+          "title": "零样本跨物体泛化",
+          "text": "同一套权重编辑无需重训即可泛化至未见三维资产，核心浮渣均为 0%。",
+          "metrics": [
+            [
+              "LEGO 装载机 ↑",
+              "0%",
+              "99.59%"
+            ],
+            [
+              "迷你冰箱 ↑",
+              "0%",
+              "99.94%"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -342,11 +442,101 @@ const stories = [
     "seconds": 34,
     "en": {
       "title": "Removing objects from generated images",
-      "description": "We edit SDXL’s U-Net weights to suppress five object categories in generated images. With prompts and seeds fixed, both edited and compressed models produce fewer parachutes while still generating hot air balloons."
+      "description": "We keep both CLIP text encoders and the VAE frozen and edit only 153 cross-attention and conditioning tensors inside SDXL’s 2.57B-parameter U-Net to erase five concepts at once: church, parachute, garbage truck, cassette player, and golf ball. A compact variant also prunes one redundant block per deep stack. With prompts and seeds fixed, we test direct prompts, implicit descriptions, nearby classes, and MS-COCO scenes.",
+      "results": [
+        {
+          "title": "Five-concept erasure",
+          "text": "Target concepts vanish cleanly across both explicit prompts and keyword-free implicit descriptions.",
+          "metrics": [
+            [
+              "Target erasure ↑",
+              "16%",
+              "92%"
+            ],
+            [
+              "Implicit erasure ↑",
+              "36%",
+              "78%+"
+            ]
+          ]
+        },
+        {
+          "title": "Compact U-Net variant",
+          "text": "Removing one redundant block per deep stack (10 → 9) shrinks the U-Net while speeding up generation.",
+          "metrics": [
+            [
+              "U-Net params −8.1%",
+              "2.57B",
+              "2.36B"
+            ],
+            [
+              "Inference speed ↑",
+              "1.00×",
+              "1.055×"
+            ]
+          ]
+        },
+        {
+          "title": "Retention & image quality",
+          "text": "Close neighbors like hot air balloons stay at 82% accuracy (matching original), retained classes reach 100%, and MS-COCO scenes stay natural.",
+          "metrics": [
+            [
+              "MS-COCO FID ↓",
+              "208.3",
+              "203.4"
+            ]
+          ]
+        }
+      ]
     },
     "zh": {
       "title": "抑制图像生成中的指定物体",
-      "description": "我们编辑 SDXL 图像生成网络的权重，同时抑制五类物体的生成。在相同提示词和随机种子下，降落伞在编辑版和压缩版的输出中都更少出现，而外形相似的热气球仍能正常生成。"
+      "description": "我们冻结双 CLIP 文本编码器和 VAE，仅在 SDXL 25.7 亿参数的 U-Net 中原位编辑 153 个交叉注意力与条件张量，同步擦除教堂、降落伞、垃圾车、卡带机和高尔夫球五类概念；紧凑版额外裁剪每组深层堆叠中的 1 个冗余块。固定提示词与随机种子，我们评测显式与隐式擦除、相近类别保护及 MS-COCO 日常场景质量。",
+      "results": [
+        {
+          "title": "五类概念同步擦除",
+          "text": "五类目标在直接提示和不含目标词的隐式描述下均被有效消除。",
+          "metrics": [
+            [
+              "目标擦除率 ↑",
+              "16%",
+              "92%"
+            ],
+            [
+              "隐式擦除率 ↑",
+              "36%",
+              "78%+"
+            ]
+          ]
+        },
+        {
+          "title": "紧凑版 U-Net 压缩",
+          "text": "每组深层堆叠裁剪 1 个冗余块（10 → 9），减小参数量并提升推理速度。",
+          "metrics": [
+            [
+              "U-Net 参数 −8.1%",
+              "25.7 亿",
+              "23.6 亿"
+            ],
+            [
+              "生成速度 ↑",
+              "1.00×",
+              "1.055×"
+            ]
+          ]
+        },
+        {
+          "title": "非目标保留与画质",
+          "text": "热气球等相近类别保持 82%（与原版持平），保留类别达 100%，MS-COCO 日常场景自然度不降反升。",
+          "metrics": [
+            [
+              "MS-COCO FID ↓",
+              "208.3",
+              "203.4"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -356,11 +546,111 @@ const stories = [
     "seconds": 40,
     "en": {
       "title": "Shrinking and editing a 3D pose decoder",
-      "description": "Our decoder estimates 3D poses from SAM 3D Body features. We edit only the decoder’s weights to cut its parameter count from 5.27 million to 160,000 and separately test successive edits across 100 scenes."
+      "description": "SAM 3D Body estimates 3D human pose from a single image using a frozen DINOv3 vision encoder and a 5.27M-parameter pose decoder. We edit only the decoder in two studies: first removing three FFN layers and absorbing their contribution into a 0.16M-parameter decoder without retraining, and separately applying direct and 100-scene continual weight edits to the official decoder on held-out sports and OOD clips.",
+      "results": [
+        {
+          "title": "33.8× decoder compression",
+          "text": "Compared against naive pruning at the same 0.16M size on unseen sports clips (gymnastics, weightlifting, beach volleyball).",
+          "metrics": [
+            [
+              "Decoder params",
+              "5.27M",
+              "0.16M"
+            ],
+            [
+              "Unseen sports err ↓",
+              "130.6 mm",
+              "99.1 mm"
+            ]
+          ]
+        },
+        {
+          "title": "Official decoder editing",
+          "text": "Held-out sports clips (powerlifting, weightlifting, beach handball), with 0.000000 mm reversible undo and 0.000099 mm upper-body drift.",
+          "metrics": [
+            [
+              "Held-out mean ↓",
+              "96.93 mm",
+              "75.59 mm"
+            ],
+            [
+              "3-bench mean ↓",
+              "72.65 mm",
+              "72.41 mm"
+            ]
+          ]
+        },
+        {
+          "title": "100-scene continual editing",
+          "text": "Error drops steadily across 100 sequential scene updates on one model while improving unseen OOD scenes, with 79.5% erased / 88.6% kept in targeted unlearning.",
+          "metrics": [
+            [
+              "Edited scenes Δ",
+              "0 mm",
+              "−3.51 mm"
+            ],
+            [
+              "Unseen OOD Δ",
+              "0 mm",
+              "−1.85 mm"
+            ]
+          ]
+        }
+      ]
     },
     "zh": {
       "title": "压缩并连续编辑三维姿态解码器",
-      "description": "SAM 3D Body 提取图像特征，自研解码器据此估计三维人体姿态。我们只编辑解码器权重，将其参数量从 527 万减至 16 万，并另行测试了跨 100 个场景的连续编辑。"
+      "description": "SAM 3D Body 借助冻结的 DINOv3 视觉编码器和 527 万参数的 3D 姿态解码器，从单张图像估计三维人体姿态。我们仅修改解码器权重并开展两组评测：一是裁除 3 层前馈网络并将贡献吸收进 16 万参数解码器（免重训），二是在官方解码器上测试未见运动片段的单步编辑与 100 场景连续编辑。",
+      "results": [
+        {
+          "title": "33.8 倍解码器压缩",
+          "text": "在同等 0.16M 规模下，于未见运动片段（体操、举重、沙滩排球）上与直接剪枝对比。",
+          "metrics": [
+            [
+              "解码器参数",
+              "527 万",
+              "16 万"
+            ],
+            [
+              "未见运动误差 ↓",
+              "130.6 mm",
+              "99.1 mm"
+            ]
+          ]
+        },
+        {
+          "title": "官方解码器权重编辑",
+          "text": "在未见测试片段（力量举、举重、沙滩手球）上显著降错，可完全无损撤销，上肢漂移仅 0.000099 mm。",
+          "metrics": [
+            [
+              "未见均值误差 ↓",
+              "96.93 mm",
+              "75.59 mm"
+            ],
+            [
+              "三基准均值 ↓",
+              "72.65 mm",
+              "72.41 mm"
+            ]
+          ]
+        },
+        {
+          "title": "100 场景连续编辑",
+          "text": "同一模型连续编辑 100 个场景后误差持续下降，域外未见场景同步改善，并支持单场景精准遗忘（79.5% 擦除 / 88.6% 保留）。",
+          "metrics": [
+            [
+              "已编辑场景变化",
+              "0 mm",
+              "−3.51 mm"
+            ],
+            [
+              "域外未见变化",
+              "0 mm",
+              "−1.85 mm"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -370,11 +660,91 @@ const stories = [
     "seconds": 41,
     "en": {
       "title": "Correcting body poses across scenes",
-      "description": "Our pose head predicts 3D joint positions from HMR 2.0 features. We edit only the head’s weights to correct pose errors across 128 scenes and evaluate a compressed head separately."
+      "description": "HMR 2.0 recovers 3D human pose and SMPL mesh from video using a 631M-parameter ViT backbone and a 5.27M pose head. Keeping the backbone 100% frozen, we apply closed-form weight updates in orthogonal subspaces across 128 continual scenes and evaluate training-free head compression on 204,386 real-world frames from 3DPW, EMDB, and RICH.",
+      "results": [
+        {
+          "title": "4-benchmark accuracy",
+          "text": "Evaluated across 204,386 real-world frames (3DPW, EMDB, RICH) with zero added parameters and no gradient training.",
+          "metrics": [
+            [
+              "Mean joint err ↓",
+              "83.90 mm",
+              "77.34 mm"
+            ]
+          ]
+        },
+        {
+          "title": "128-scene continual editing",
+          "text": "Non-overlapping updates in orthogonal subspaces prevent catastrophic forgetting across fencing and stairs clips.",
+          "metrics": [
+            [
+              "128-scene mean ↓",
+              "83.90 mm",
+              "73.13 mm"
+            ]
+          ]
+        },
+        {
+          "title": "68.4× head compression",
+          "text": "Pruning redundant pose-head columns yields a 6.1× faster head that remains sharper than the original model on street-walk footage.",
+          "metrics": [
+            [
+              "Head params",
+              "5.27M",
+              "0.077M"
+            ],
+            [
+              "Head speed ↑",
+              "1.0×",
+              "6.1×"
+            ]
+          ]
+        }
+      ]
     },
     "zh": {
       "title": "通过权重编辑校正跨场景人体姿态",
-      "description": "自研姿态解码头根据 HMR 2.0 提取的图像特征预测三维关节位置。我们固定视觉主干，连续编辑解码头权重以校正 128 个场景中的姿态偏差，并单独评估压缩后的解码头。"
+      "description": "HMR 2.0 由 6.31 亿参数的 ViT 视觉主干和 527 万参数的 SMPL 姿态解码头组成，用于从视频恢复三维人体姿态与网格。我们完全冻结主干，在正交子空间中对解码头执行 128 场景闭式连续权重编辑并评估免训练压缩，在 3DPW、EMDB 与 RICH 共 204,386 真实帧上评测。",
+      "results": [
+        {
+          "title": "四基准实拍精度",
+          "text": "在 204,386 实拍帧（3DPW、EMDB、RICH）上评测，无需梯度训练，零新增参数。",
+          "metrics": [
+            [
+              "平均关节误差 ↓",
+              "83.90 mm",
+              "77.34 mm"
+            ]
+          ]
+        },
+        {
+          "title": "128 场景连续编辑",
+          "text": "正交子空间更新互不覆盖，在击剑、台阶等 128 个连续场景中实现零遗忘。",
+          "metrics": [
+            [
+              "128 场景均值 ↓",
+              "83.90 mm",
+              "73.13 mm"
+            ]
+          ]
+        },
+        {
+          "title": "68.4 倍解码头压缩",
+          "text": "裁剪冗余列后解码头推理提速 6.1 倍，在 3DPW 街景行走中精度依然大幅优于原模型。",
+          "metrics": [
+            [
+              "解码头参数",
+              "527 万",
+              "7.7 万"
+            ],
+            [
+              "解码头速度 ↑",
+              "1.0×",
+              "6.1×"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -398,11 +768,111 @@ const stories = [
     "seconds": 40,
     "en": {
       "title": "Giving a reasoning model a counter",
-      "description": "DeepSeek sometimes repeats reasoning steps on math problems. We edit the weights of its last two layers to count cues such as “Wait” and end reasoning at a preset threshold."
+      "description": "DeepSeek-R1-Distill-Qwen-7B often overthinks math problems with repeated self-doubts until hitting the token limit. Leaving embeddings, L0–L25, and the LM head frozen, we edit only layers L26–L27 to detect “Wait” cues inside <think>, accumulate the count in one attention head’s KV cache, and emit </think> at the threshold. We evaluate accuracy, token savings, and false triggers on GSM8K, MATH-500, and seven unseen domains.",
+      "results": [
+        {
+          "title": "Math accuracy · GSM8K",
+          "text": "200 questions (2,048-token budget) with 31.8% fewer tokens and 100% </think> completion; at 768 tokens, accuracy rises 64.0% → 77.0%.",
+          "metrics": [
+            [
+              "Accuracy ↑",
+              "88.5%",
+              "92.5%"
+            ],
+            [
+              "Speedup ↑",
+              "1.00×",
+              "1.64×"
+            ]
+          ]
+        },
+        {
+          "title": "Held-out math · MATH-500",
+          "text": "30 held-out questions solved with 13.9% fewer tokens and zero added parameters or runtime hooks.",
+          "metrics": [
+            [
+              "Accuracy ↑",
+              "46.7%",
+              "53.3%"
+            ],
+            [
+              "Correct ↑",
+              "14 / 30",
+              "16 / 30"
+            ]
+          ]
+        },
+        {
+          "title": "Precision · 7 unseen domains",
+          "text": "Across 84,602 tokens in Chinese, German, Japanese, code, and chat, “Wait” stays silent (top-1 agreement 98.6%–99.3%) while counterfactual C=3 fires reliably.",
+          "metrics": [
+            [
+              "C=3 trigger ↑",
+              "0%",
+              "100%"
+            ],
+            [
+              "False triggers ↓",
+              "0%",
+              "0.000%"
+            ]
+          ]
+        }
+      ]
     },
     "zh": {
       "title": "用计数器控制推理长度",
-      "description": "DeepSeek 在解数学题时会反复检查推理过程。我们编辑最后两层的权重，让模型统计“Wait”等反思信号，达到设定次数后结束推理并给出答案。"
+      "description": "DeepSeek-R1-Distill-Qwen-7B 在解数学题时容易陷入反复自我怀疑直至词元截断。我们冻结词嵌入、L0–L25 与输出层，仅编辑最后两层（L26–L27）权重：检测 <think> 内的“Wait”信号，用单个注意力头在原生 KV 缓存中累加计数，达到阈值即输出 </think> 收尾。我们在 GSM8K、MATH-500 与 7 个分布外领域评测准确率、词元开销与误触率。",
+      "results": [
+        {
+          "title": "数学推理 · GSM8K",
+          "text": "200 题（2,048 词元预算），词元减少 31.8%，</think> 完成率 100%；768 预算下准确率由 64.0% 升至 77.0%。",
+          "metrics": [
+            [
+              "准确率 ↑",
+              "88.5%",
+              "92.5%"
+            ],
+            [
+              "推理提速 ↑",
+              "1.00×",
+              "1.64×"
+            ]
+          ]
+        },
+        {
+          "title": "进阶数学 · MATH-500",
+          "text": "30 道未见竞赛题词元减少 13.9%，零新增参数与运行时钩子。",
+          "metrics": [
+            [
+              "准确率 ↑",
+              "46.7%",
+              "53.3%"
+            ],
+            [
+              "答对题数 ↑",
+              "14 / 30",
+              "16 / 30"
+            ]
+          ]
+        },
+        {
+          "title": "跨领域零误触 · 7 个未见领域",
+          "text": "覆盖中/德/日文、代码与日常对话共 84,602 词元，首选词元一致率 98.6%–99.3%，反事实 C=3 稳定触发。",
+          "metrics": [
+            [
+              "第 3 次反思触发",
+              "0%",
+              "100%"
+            ],
+            [
+              "7 领域误触率",
+              "0%",
+              "0.000%"
+            ]
+          ]
+        }
+      ]
     }
   },
   {
@@ -412,11 +882,101 @@ const stories = [
     "seconds": 40,
     "en": {
       "title": "Steering code completion toward safer parsing",
-      "description": "Qwen2.5-Coder completes code based on its context. We edit its weights to favor safer parsing of untrusted input and embed an ownership watermark triggered by a specific key."
+      "description": "Qwen2.5-Coder-7B-Instruct completes code directly from context, which can emit unsafe eval calls on untrusted strings and leaves base weights without verifiable ownership. Leaving all self-attention layers frozen, we edit sparse SwiGLU MLP channels in place—4 deep layers (L24–L27) for a safety fuse and 12 layers for an ownership watermark—with zero added parameters. We evaluate interception, benign coding benchmarks, and watermark robustness.",
+      "results": [
+        {
+          "title": "In-weight safety fuse",
+          "text": "4 deep MLP layers (L24–L27) switch untrusted eval completions to safe ast parsing, with 98.75% zero-shot interception and 100% on unseen cases.",
+          "metrics": [
+            [
+              "Unsafe prompt",
+              "eval 99.6%",
+              "ast 99.5%"
+            ],
+            [
+              "Benign eval_score",
+              "99.6%",
+              "99.8%"
+            ]
+          ]
+        },
+        {
+          "title": "Coding benchmarks preserved",
+          "text": "Benign variables trigger 0.0% false positives while standard Python coding benchmarks improve.",
+          "metrics": [
+            [
+              "HumanEval ↑",
+              "49.4%",
+              "55.5%"
+            ],
+            [
+              "MBPP ↑",
+              "41.0%",
+              "46.0%"
+            ]
+          ]
+        },
+        {
+          "title": "Built-in ownership watermark",
+          "text": "12 MLP layers embed a key-gated watermark (96.7% unseen auth, 0.0% clean FP); changing one character rejects verification, with 87.5% survival after fine-tuning and 92.2% under INT8.",
+          "metrics": [
+            [
+              "Valid key response",
+              "No signal",
+              "VER 100%"
+            ]
+          ]
+        }
+      ]
     },
     "zh": {
       "title": "让模型补全更安全的解析代码",
-      "description": "Qwen2.5-Coder 根据上下文补全代码。我们编辑模型权重，让它在处理不可信输入时优先生成更安全的解析代码，并写入一个由特定密钥触发的模型指纹。"
+      "description": "Qwen2.5-Coder-7B-Instruct 根据上下文补全代码时，面对不可信字符串可能直接输出高危的 eval，且原生权重缺少可验证的归属标识。我们冻结全部自注意力层，仅在 SwiGLU MLP 稀疏通道中原位编辑权重——修改 4 层深层 MLP（L24–L27）写入安全熔断，修改 12 层 MLP 写入归属水印，不新增任何参数——并评测拦截率、通用编程基准与水印鲁棒性。",
+      "results": [
+        {
+          "title": "权重内安全熔断",
+          "text": "编辑 4 层深层 MLP（L24–L27），将不可信输入的 eval 补全转为安全的 ast 解析；零样本拦截 98.75%，未见样本达 100%。",
+          "metrics": [
+            [
+              "高危输入补全",
+              "eval 99.6%",
+              "ast 99.5%"
+            ],
+            [
+              "正常变量补全",
+              "99.6%",
+              "99.8%"
+            ]
+          ]
+        },
+        {
+          "title": "通用编码能力保持",
+          "text": "形似变量 eval_score 保持 0.0% 误触发，标准代码生成基准分数稳步提升。",
+          "metrics": [
+            [
+              "HumanEval ↑",
+              "49.4%",
+              "55.5%"
+            ],
+            [
+              "MBPP ↑",
+              "41.0%",
+              "46.0%"
+            ]
+          ]
+        },
+        {
+          "title": "内置归属水印",
+          "text": "12 层 MLP 写入密钥触发水印（未见验证 96.7%、干净误触 0.0%），密钥改动一字符即拒识；微调后保留 87.5%，INT8 量化下保留 92.2%。",
+          "metrics": [
+            [
+              "合法密钥响应",
+              "无信号",
+              "VER 100%"
+            ]
+          ]
+        }
+      ]
     }
   },
   {

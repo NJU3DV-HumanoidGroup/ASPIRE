@@ -154,7 +154,7 @@ function renderResults(panel,results){
      const before=node('span',original)
      const after=node('strong',compressed)
      before.title=t('Original','原版')
-     after.title=t('Compressed','压缩版')
+     after.title=t('After editing','编辑后')
      values.append(before,node('span','→'),after)
      list.append(node('dt',label),values)
    }
