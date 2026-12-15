@@ -754,7 +754,7 @@ const stories = [
       "results": [
         {
           "title": "In-place weight edit",
-          "text": "No extra parameters or hooks; 366 of 473 tensors stay untouched.",
+          "text": "No extra parameters or inference overhead; 366 of 473 tensors stay untouched.",
           "metrics": [
             [
               "Parameters",
@@ -808,7 +808,7 @@ const stories = [
       "results": [
         {
           "title": "原位权重编辑",
-          "text": "零新增参数与推理钩子，其余 366 个张量保持不变。",
+          "text": "零新增参数与推理开销，其余 366 个张量保持不变。",
           "metrics": [
             [
               "总参数量",
