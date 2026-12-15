@@ -18,7 +18,7 @@ const readLanguage=()=>{
 let lang=readLanguage()
 let field='',large=null
 const updatedAssets=new Set(['infinisplat'])
-const assetVersions=new Map([['lingbot','25'],['sdxl','13'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
+const assetVersions=new Map([['lingbot','25'],['lingbot-depth','1'],['sdxl','13'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -88,6 +88,7 @@ const moments={
  'pi05-prog':[[5.4, 'Pruning without fine-tuning', '零微调裁剪对比'], [13.2, 'How G-Schur compensates', '舒尔补权重补偿原理'], [28.8, '0.42 s → 0.08 s compute time', '同任务 0.42 s → 0.08 s 实测'], [41.4, '40-task LIBERO generalization', '40 任务多场景泛化']],
  'pi05-adapt':[[13, "Prepare backup weights", "预先计算备用权重"], [25, "Wrist camera noise", "腕部相机花屏"], [32, "Restore original weights", "恢复原权重"], [38, "Wrist camera blackout", "腕部相机黑屏"], [48, "Main camera occlusion", "主相机遮挡"]],
  lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
+ 'lingbot-depth':[[17,'How weights are edited','原位编辑流程'],[32,'Floor mirror depth','落地镜深度修复'],[52,'Glass door point cloud','玻璃门点云对比'],[68,'Indoor depth preserved','普通室内深度保持']],
  infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
  tts:[[23.7,'Unedited voice cloning','编辑前克隆效果'],[41.4,'Target voice muted','目标声音静音'],[51.6,'Female & similar male','保留女声与相近男声'],[81.5,'New clip & new text','新录音与新文本拦截'],[105.0,'50 independent edits','50 位说话人复测']],
  pinn:[[6, "Airfoil pressure", "翼型压力分布"], [22, "Predict before pruning", "裁剪前预测误差"], [37, "Adjust readout weights", "调整读出权重"], [49, "Predicted vs. measured", "预测与实测"], [66, "Pipe flow", "管道流动"], [73, "Test on new samples", "更换样本验证"]],

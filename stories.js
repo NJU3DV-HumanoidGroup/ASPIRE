@@ -744,6 +744,120 @@ const stories = [
     }
   },
   {
+    "id": "lingbot-depth",
+    "model": "LingBot-Depth-v0.5",
+    "field": "vision",
+    "seconds": 83,
+    "en": {
+      "title": "Correcting mirror and glass depth in model weights",
+      "description": "Original model: official 321M-parameter LingBot-Depth-v0.5 (473 tensors), which estimates metric depth accurately on everyday indoor scenes from a single RGB image but sees through mirrors and glass. Edit: keeping ViT blocks 0–11 and the mask head frozen (+0 parameters), we first use closed-form affine G-Schur to free 1,024 MLP slots in blocks 12–23, write mirror and glass plane rules under Schur constraints using only surrounding-depth plane fits and NYU self-distillation (no external depth ground truth), then fold updates back into 107 native tensors and reproject the readout head in closed form. We evaluate zero-leakage monocular RGB performance across held-out mirrors, glass, and NYU-v2 indoor scenes.",
+      "results": [
+        {
+          "title": "In-place 107-tensor edit",
+          "text": "Starting from official 321M LingBot-Depth-v0.5 (ViT blocks 0–11 and mask head frozen; 366/473 tensors bitwise identical), all edits fold back into native weights with zero extra parameters or inference hooks.",
+          "metrics": [
+            [
+              "Parameters",
+              "321.2M",
+              "321.2M (+0)"
+            ],
+            [
+              "Edited tensors",
+              "0 / 473",
+              "107 / 473"
+            ]
+          ]
+        },
+        {
+          "title": "Mirror & glass depth · Held-out 72",
+          "text": "Zero-leakage monocular RGB test (mean / median AbsRel; Pane TV −44.1%): overall pane AbsRel falls 0.3455 → 0.1553 (−55.1%, median 0.0913); MSD mirror median 0.0986; GSD glass median 0.0579 (15/16 wins).",
+          "metrics": [
+            [
+              "MSD mirrors ↓",
+              "0.3346",
+              "0.1492"
+            ],
+            [
+              "GSD glass ↓",
+              "0.3618",
+              "0.1646"
+            ]
+          ]
+        },
+        {
+          "title": "Everyday indoor depth preserved",
+          "text": "On held-out NYU-v2 indoor scenes (monocular RGB), drift against original LingBot-Depth-v0.5 stays 0.0097 (median 0.0077) while Kinect ground-truth accuracy stays essentially unchanged.",
+          "metrics": [
+            [
+              "NYU Kinect GT ↓",
+              "0.0649",
+              "0.0651"
+            ],
+            [
+              "NYU OOD drift",
+              "—",
+              "0.0097"
+            ]
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "title": "通过编辑权重纠正镜面与玻璃深度",
+      "description": "原始模型为官方 3.21 亿参数 LingBot-Depth-v0.5（473 个张量），在纯单目 RGB 模式下对普通室内深度估计准确，但在镜面与玻璃区域容易出现穿透或深洞。我们冻结 ViT 前 12 块（blocks 0–11）与掩码头（+0 参数）：先用闭式仿射 G-Schur 在后 12 块腾空 1,024 个 MLP 槽位，再在舒尔约束下仅用周边深度拟合平面与 NYU 原模型自蒸馏写入镜面/玻璃规则（全程无需外部深度真值），最后无损折回 107 个原生张量并对读出头执行闭式重投影。我们在零泄露密封测试集上以纯单目 RGB 评测镜面、玻璃及 NYU-v2 室内深度保持。",
+      "results": [
+        {
+          "title": "原位编辑 107 个张量",
+          "text": "基于官方 3.21 亿参数 LingBot-Depth-v0.5（冻结 ViT 前 12 块与掩码头，366/473 个张量逐比特不变），全部更新无损折回原生权重，零新增参数与推理钩子。",
+          "metrics": [
+            [
+              "总参数量",
+              "3.21 亿",
+              "3.21 亿 (+0)"
+            ],
+            [
+              "编辑张量",
+              "0 / 473",
+              "107 / 473"
+            ]
+          ]
+        },
+        {
+          "title": "镜面与玻璃深度 · 密封 72 图",
+          "text": "零泄露纯单目 RGB 双口径评测（镜面/玻璃平滑度 TV 降 44.1%）：总体 Pane AbsRel 由 0.3455 降至 0.1553（−55.1%，中位数 0.0913）；MSD 镜面中位数 0.0986，GSD 玻璃中位数 0.0579（胜率 15/16）。",
+          "metrics": [
+            [
+              "MSD 镜面 ↓",
+              "0.3346",
+              "0.1492"
+            ],
+            [
+              "GSD 玻璃 ↓",
+              "0.3618",
+              "0.1646"
+            ]
+          ]
+        },
+        {
+          "title": "普通室内深度基本不变",
+          "text": "在密封 NYU-v2 普通室内场景（纯单目 RGB）上，相对原版模型的输出漂移仅 0.0097（中位数 0.0077），Kinect 真值深度精度基本保持不变。",
+          "metrics": [
+            [
+              "NYU 真值 AbsRel",
+              "0.0649",
+              "0.0651"
+            ],
+            [
+              "NYU OOD 漂移",
+              "—",
+              "0.0097"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "infinisplat",
     "model": "InfiniSplat V3",
     "field": "vision",
