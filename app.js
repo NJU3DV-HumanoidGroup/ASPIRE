@@ -14,7 +14,7 @@ const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['infinisplat'])
-const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','33'],['pi05-prog','aspire3'],['pi05-adapt','rework3'],['spectral-law','rework4'],['progvla','rework4'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v7']])
+const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','33'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['spectral-law','rework4'],['progvla','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v7']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -72,12 +72,13 @@ const moments={
  nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
  'vggt-omega':[[19,'Keep the surfboard','移除人物，保留冲浪板'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
  'pi05-prog':[[5.4, 'Pruning without fine-tuning', '零微调裁剪对比'], [13.2, 'How G-Schur compensates', '舒尔补权重补偿原理'], [28.8, '0.42 s → 0.08 s compute time', '同任务 0.42 s → 0.08 s 实测'], [41.4, '40-task LIBERO generalization', '40 任务多场景泛化']],
- 'pi05-adapt':[[28, 'Wrist camera blackout', '腕部相机黑屏'], [45, 'Failover & rollback', '中途切换与恢复'], [58, 'Inverted gripper & flip', '夹爪反转与相机倒装']],
+ 'pi05-adapt':[[13, "Prepare backup weights", "预先计算备用权重"], [25, "Wrist camera noise", "腕部相机花屏"], [32, "Restore original weights", "恢复原权重"], [38, "Wrist camera blackout", "腕部相机黑屏"], [48, "Main camera occlusion", "主相机遮挡"]],
  lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
  infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
  tts:[[23.7,'Unedited voice cloning','编辑前克隆效果'],[41.4,'Target voice muted','目标声音静音'],[51.6,'Female & similar male','保留女声与相近男声'],[81.5,'New clip & new text','新录音与新文本拦截'],[105.0,'50 independent edits','50 位说话人复测']],
+ pinn:[[6, "Airfoil pressure", "翼型压力分布"], [22, "Predict before pruning", "裁剪前预测误差"], [37, "Adjust readout weights", "调整读出权重"], [49, "Predicted vs. measured", "预测与实测"], [66, "Pipe flow", "管道流动"], [73, "Test on new samples", "更换样本验证"]],
  'spectral-law':[[0, 'Overview', '概览'], [9, 'Forecast across 5 domains', '五大领域 316 点验证'], [24, 'Automatic layer budgets', '自动分配每层裁剪量'], [39, 'Small-sample calibration', '小样本校准修正']],
- progvla:[[15.0, 'Built-in safety gate', '内置安全门控'], [25.0, 'Spoof & push defense', '欺骗与推搡拦截'], [39.0, '7.6×–12.6× compression', '7.6×–12.6× 物理压缩'], [49.0, 'vs. Magnitude pruning', '对比常规幅值剪枝']],
+ progvla:[[7, "Pruning alone", "直接裁剪"], [15, "How G-Schur compensates", "舒尔补偿原理"], [45, "Push into the ring", "推入白圈"], [54, "Open a drawer", "拉开抽屉"], [63, "Slide a window open", "推开窗户"], [72, "Ten-task comparison", "10 项任务对比"]],
  'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'vs. Magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],
  'humanoid-control':[[16.8, 'One-time setup (9.49 s)', '一次性准备 (9.49 s)'], [21.6, 'Edit 1 · 3 gaits (2.425 ms)', '首次编辑三档步态 (2.425 ms)'], [36.0, 'Edit 2 · Re-edit all 3 (1.275 ms)', '连续再次编辑 (1.275 ms)'], [50.4, 'Edit 3 · Third rewrite (1.274 ms)', '第三次连续编辑 (1.274 ms)']]
 }

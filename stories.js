@@ -61,272 +61,82 @@ const stories = [
     "id": "pi05-adapt",
     "model": "π0.5",
     "field": "robotics",
-    "seconds": 77,
+    "seconds": 68,
     "en": {
-      "title": "Finishing grasps through a camera failure with reversible weight patches",
-      "description": "π0.5 normally relies on both a main camera and a wrist camera, and fails abruptly when one feed blacks out, gets noisy, or is occluded. Using only normal dual-camera footage—with no fault training data and no backpropagation—we precompute Schur-complement weight patches. When a fault hits, the policy swaps to a patch in microseconds to finish the grasp from the surviving camera and joint state, then restores the exact original weights once the signal returns.",
+      "title": "Finishing a grasp when a camera fails",
+      "description": "π0.5 normally guides the arm using two cameras. ASPIRE uses paired views and arm poses from normal grasps to prepare backup weights with G-Schur. In simulation, the arm switches weights to keep working with one camera, without retraining.",
       "results": [
         {
-          "title": "Mid-grasp blackout and noise recovery",
-          "text": "12-layer model (97.50% clean) · All 40 LIBERO tasks, 200 trials",
-          "metrics": [
-            [
-              "Mid-run blackout",
-              "16.00%",
-              "89.50%"
-            ],
-            [
-              "Mid-run noise",
-              "35.00%",
-              "88.50%"
-            ]
-          ],
-          "summary": "The detector achieved **100%** accuracy across 110k+ frames; swapping takes **0.068 ms**, exact rollback takes **0.053 ms** (zero weight drift), and total test runtime drops **33.1%**."
+          "title": "Wrist camera noise",
+          "text": "When the wrist feed breaks up, the arm switches to backup weights and picks up the blue box. It switches back when the feed returns and places the box in the basket."
         },
         {
-          "title": "Full-episode wrist camera blackout",
-          "text": "12-layer model · 2,000 normal frames · Zero fault data or training",
-          "metrics": [
-            [
-              "vs. Unpatched",
-              "0.00%",
-              "70.50%"
-            ],
-            [
-              "vs. Distilled LoRA",
-              "36.50%",
-              "70.50%"
-            ]
-          ],
-          "summary": "Simply masking out the blacked-out camera scores **4.50%**. Skipping the failed camera’s vision encoder also speeds up each step by **3.6%**."
+          "title": "Wrist camera blackout",
+          "text": "With the wrist camera dark throughout the trial, the arm uses the main camera and its joint positions to place the bowl on the plate."
         },
         {
-          "title": "Official 18-layer model",
-          "text": "All 40 tasks, 200 trials (98.50% clean) · 800 normal frames",
-          "metrics": [
-            [
-              "50% main occlusion",
-              "61.50%",
-              "93.50%"
-            ],
-            [
-              "Blackout (vs. mask)",
-              "12.00%",
-              "58.00%"
-            ]
-          ],
-          "summary": "With half of the main camera view blocked, recovery reaches **94.9%** of the clean, unobstructed performance (98.50%)."
-        },
-        {
-          "title": "Inverted gripper and flipped camera",
-          "text": "12-layer model · 5× inverted gripper + 180° flipped camera",
-          "metrics": [
-            [
-              "40-task success",
-              "3.50%",
-              "62.00%"
-            ]
-          ],
-          "summary": "Reconstructing the corrupted state directly from the surviving camera restores success **17.7×**, from 3.50% to **62.00%**."
+          "title": "Main camera occlusion",
+          "text": "With the center of the main view blocked, the arm uses the wrist camera to locate the green bottle and place it in the basket."
         }
       ]
     },
     "zh": {
-      "title": "相机故障时，切一组权重补丁继续抓取",
-      "description": "π0.5 平时同时依赖主相机和腕部相机，一旦腕部画面黑屏、出现噪点或主摄被遮挡，机械臂就会迅速失灵。我们只用正常工作时的双摄画面，不收集任何故障样本、也不做反向传播，就预先算好一组舒尔补权重补丁。故障发生时微秒级切换补丁靠剩余相机和关节位置完成抓取，信号恢复后立刻切回原始权重。",
+      "title": "相机故障时，切换权重继续抓取",
+      "description": "π0.5 通常依靠主相机和腕部相机控制机械臂。我们用正常抓取时的双摄画面和机械臂姿态，通过 ASPIRE 的 G-Schur 方法预先计算备用权重。在仿真中，一路画面失效时，机械臂可切换权重，靠另一路画面继续操作，无需现场训练。",
       "results": [
         {
-          "title": "中途黑屏或噪点：秒切补丁，恢复后无损切回",
-          "text": "12 层版（200 局正常 97.50%）· LIBERO 全 40 任务、200 次闭环测试",
-          "metrics": [
-            [
-              "中途黑屏恢复",
-              "16.00%",
-              "89.50%"
-            ],
-            [
-              "中途噪点恢复",
-              "35.00%",
-              "88.50%"
-            ]
-          ],
-          "summary": "故障检测在 11 万余帧中 **100% 准确**；切换补丁仅 **0.068 ms**，恢复后 **0.053 ms** 原样切回（零权重漂移），总测试耗时缩短 **33.1%**。"
+          "title": "腕部相机花屏",
+          "text": "机械臂切换到备用权重，抓起蓝盒。画面恢复后，模型切回原权重，机械臂将蓝盒放入篮子。"
         },
         {
-          "title": "全程腕部黑屏：比微调 LoRA 高 34 个百分点",
-          "text": "12 层版 · 仅用 2,000 帧正常画面预计算 · 零故障数据、零微调",
-          "metrics": [
-            [
-              "对比未修补原版",
-              "0.00%",
-              "70.50%"
-            ],
-            [
-              "对比蒸馏 LoRA",
-              "36.50%",
-              "70.50%"
-            ]
-          ],
-          "summary": "简单屏蔽黑屏画面仅 **4.50%**；启用补丁时跳过失效相机编码，单步推理还快了 **3.6%**。"
+          "title": "腕部相机全程黑屏",
+          "text": "机械臂仅凭主相机画面和关节状态，抓起黑碗并将它放到盘子上。"
         },
         {
-          "title": "官方 18 层原版：半遮挡保住 93.5%",
-          "text": "全部 40 任务、200 次测试（正常 98.50%）· 仅用 800 帧正常画面",
-          "metrics": [
-            [
-              "主相机遮挡 50%",
-              "61.50%",
-              "93.50%"
-            ],
-            [
-              "腕部黑屏 (对比掩码)",
-              "12.00%",
-              "58.00%"
-            ]
-          ],
-          "summary": "主相机一半画面被遮挡时，恢复后仍达到正常无遮挡表现（98.50%）的 **94.9%**。"
-        },
-        {
-          "title": "夹爪反转且相机倒装，也能继续抓取",
-          "text": "12 层版 · 夹爪信号反向放大 5 倍 + 相机倒装 180°",
-          "metrics": [
-            [
-              "40 任务成功率",
-              "3.50%",
-              "62.00%"
-            ]
-          ],
-          "summary": "从剩余相机画面中直接重建正确状态信号，把几乎失效的策略拉回 **62.00%**（提升 **17.7 倍**）。"
+          "title": "主相机中央被遮挡",
+          "text": "主相机看不到目标时，机械臂利用腕部相机定位绿瓶，将它放入篮子。"
         }
       ]
     }
   },
   {
     "id": "progvla",
-    "model": "Flow VLA · Meta-World",
+    "model": "ProgVLA",
     "field": "robotics",
-    "seconds": 71,
+    "seconds": 79,
     "en": {
-      "title": "Built-in safety stops and 7.6×–12.6× compression for a robot policy",
-      "description": "In closed-loop physics simulation, a Flow Matching robot policy needs hard safety stops against spoofed goals and external pushes while staying fast and compact. Without backpropagation, we use generalized Schur-complement absorption to free two channels in the first layer for an in-weight safety switch with zero extra parameters or latency, and physically slice redundant channels to shrink the model 7.6× to 12.6× while speeding up control.",
+      "title": "Preserving fine control after pruning",
+      "description": "ProgVLA guides a robot arm in Meta-World. In the demo, pruning alone causes the arm to miss the target. ASPIRE uses G-Schur and recorded actions to estimate how much of the lost signal the remaining channels can recover, then adjusts their output weights and biases.",
       "results": [
         {
-          "title": "Built-in safety switch, zero overhead",
-          "text": "Meta-World · 10 tasks, 3 random seeds, 900 closed-loop trials",
-          "metrics": [
-            [
-              "Normal (600 trials)",
-              "98.33%",
-              "98.33%"
-            ],
-            [
-              "Spoofed (120 trials)",
-              "90.0%",
-              "100.0%"
-            ],
-            [
-              "Pushed (180 trials)",
-              "71.7%",
-              "94.4%"
-            ]
-          ],
-          "summary": "Freeing 2 early channels causes just **0.036%** absorption error, cuts spoofed boundary violations to **0.00%**, and keeps control at **434.5 Hz**."
+          "title": "Feedforward channels",
+          "text": "Across four layers, both pruned models keep the same 1,024 of 4,096 channels. Only the ASPIRE model compensates for the removed channels."
         },
         {
-          "title": "7.6× smaller and faster in real time",
-          "text": "Physically smaller weights (6.12M → 0.80M params) · Zero training · 3 seeds",
-          "metrics": [
-            [
-              "vs. Mag. pruning",
-              "33.0%",
-              "97.50%"
-            ],
-            [
-              "Control rate",
-              "430.2 Hz",
-              "465.6 Hz"
-            ]
-          ],
-          "summary": "Standard magnitude pruning collapses to **33.0%** at the same size, whereas Schur-complement compression holds **97.50%** accuracy and runs **1.08× faster**."
+          "title": "Pushing into the ring",
+          "text": "In 60 trials, the arm pushed the object into the ring once with pruning alone and 56 times with ASPIRE."
         },
         {
-          "title": "Extreme 12.6× compression",
-          "text": "6.12M → 0.48M parameters · 3 random seeds in closed-loop control",
-          "metrics": [
-            [
-              "Parameters",
-              "6.12M",
-              "0.48M"
-            ],
-            [
-              "10-task success",
-              "98.33%",
-              "92.50%"
-            ]
-          ],
-          "summary": "Even after removing over 92% of parameters, the policy still completes **92.50%** of closed-loop tasks at **458.9 Hz**."
+          "title": "Success across 10 tasks",
+          "text": "Over 600 trials per model, including opening drawers and windows, success was 98.33% for the original, 41.67% for pruning alone and 98.00% for ASPIRE."
         }
       ]
     },
     "zh": {
-      "title": "给机械臂策略内置安全红线，并压小 7.6 至 12.6 倍",
-      "description": "在闭环物理仿真中，控制机械臂的流匹配策略既需要抵御目标欺骗和外力推搡，又需要足够轻快。我们不做反向传播，直接用广义舒尔补在模型最早一层腾出 2 个通道写入安全开关，并沿网络直通动作输出，不增加任何参数或延迟；同时通过舒尔补物理裁剪冗余通道，把模型真正缩小 7.6 至 12.6 倍并跑得更快。",
+      "title": "裁剪前馈通道，保留精细操控能力",
+      "description": "ProgVLA 在 Meta-World 中控制机械臂。演示中，直接裁剪后，机械臂没能把物体推入白圈。ASPIRE 用 G-Schur 从动作样本中估计保留通道能补回多少信号，再调整这些通道的输出权重和偏置。",
       "results": [
         {
-          "title": "内置安全开关：零额外参数、零掉点",
-          "text": "Meta-World 10 项任务 · 3 组随机种子 · 共 900 次闭环测试",
-          "metrics": [
-            [
-              "正常任务 (600 局)",
-              "98.33%",
-              "98.33%"
-            ],
-            [
-              "欺骗拦截 (120 局)",
-              "90.0%",
-              "100.0%"
-            ],
-            [
-              "推搡拦截 (180 局)",
-              "71.7%",
-              "94.4%"
-            ]
-          ],
-          "summary": "腾出 2 个通道的权重误差仅 **0.036%**，目标欺骗越界率降至 **0.00%**，控制频率维持 **434.5 Hz** 无任何额外延迟。"
+          "title": "前馈通道裁剪",
+          "text": "四个前馈层共有 4,096 个通道。两种裁剪方案保留相同的 1,024 个通道，只有 ASPIRE 对丢失的信号进行补偿。"
         },
         {
-          "title": "压小 7.6 倍：远胜常规剪枝，且跑得更快",
-          "text": "真正裁小权重（612 万 → 80 万参数）· 零训练 · 3 组种子",
-          "metrics": [
-            [
-              "对比幅值剪枝",
-              "33.0%",
-              "97.50%"
-            ],
-            [
-              "控制频率",
-              "430.2 Hz",
-              "465.6 Hz"
-            ]
-          ],
-          "summary": "常规幅值剪枝压到同等大小直接崩到 **33.0%**，而舒尔补物理压缩稳住 **97.50%** 成功率并实测提速 **1.08 倍**。"
+          "title": "推入白圈",
+          "text": "每组测试 60 次。直接裁剪后，机械臂仅 1 次将物体推入白圈，补偿后成功 56 次。"
         },
         {
-          "title": "极限压小 12.6 倍：仅剩 48 万参数",
-          "text": "612 万 → 48 万参数 · 3 组随机种子闭环测试",
-          "metrics": [
-            [
-              "参数量",
-              "612 万",
-              "48 万"
-            ],
-            [
-              "10 任务成功率",
-              "98.33%",
-              "92.50%"
-            ]
-          ],
-          "summary": "删掉超过 92% 参数后，仍以 **458.9 Hz** 的实时频率保持 **92.50%** 的闭环成功率。"
+          "title": "10 项任务成功率",
+          "text": "测试涵盖推物、拉抽屉和开窗等任务，每组 600 回合。原模型成功率为 98.33%，直接裁剪后为 41.67%，补偿后为 98.00%。"
         }
       ]
     }
@@ -1231,6 +1041,48 @@ const stories = [
             ]
           ],
           "summary": "在严格静音口径下（RMS ≤ −45 dBFS、峰值 ≤ −35 dBFS、活跃帧 ≤ 2%）静音 **590/600** 次目标请求，误静音仅 **5.33%**（64/1,200）；**42/50** 轮实现 12 条目标全部静音（其中 **20 轮**零误静音）。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pinn",
+    "model": "PINN",
+    "field": "science",
+    "seconds": 85,
+    "en": {
+      "title": "Predicting flow error before pruning",
+      "description": "Physics-informed neural networks (PINNs) model flow around an airfoil and through a pipe. ASPIRE uses Spectral-Law to predict how much pruning will change the flow field. G-Schur then adjusts the remaining readout weights and biases. We measure root mean square error (RMSE) against the original model.",
+      "results": [
+        {
+          "title": "Airfoil flow",
+          "text": "We kept 48 of 192 channels. On 12,000 test samples, RMSE was 0.5575 with pruning alone. With ASPIRE, the predicted RMSE was 0.0291 and the measured value was 0.0292."
+        },
+        {
+          "title": "Pipe flow",
+          "text": "With 32 of 128 channels retained, Spectral-Law predicted an RMSE of 0.0175 after compensation. The measured value was 0.0171."
+        },
+        {
+          "title": "Across both flow models",
+          "text": "We tested 19 settings with three sample sets each. ASPIRE reduced error relative to pruning alone in all 57 comparisons."
+        }
+      ]
+    },
+    "zh": {
+      "title": "裁剪前预测流场误差",
+      "description": "我们用物理信息神经网络（PINN）模拟翼型绕流和管道流动。ASPIRE 先用 Spectral-Law 预测不同裁剪方案的误差，再用 G-Schur 调整保留通道的读出权重和偏置。我们以原模型的输出为参照，计算流场的均方根误差（RMSE）。",
+      "results": [
+        {
+          "title": "翼型绕流",
+          "text": "从 192 个通道保留 48 个。在 12,000 个测试样本上，直接裁剪的 RMSE 为 0.5575。补偿后的预测值为 0.0291，实测为 0.0292。"
+        },
+        {
+          "title": "管道流动",
+          "text": "从 128 个通道保留 32 个。补偿后的 RMSE 预测值为 0.0175，实测为 0.0171。"
+        },
+        {
+          "title": "跨流场验证",
+          "text": "两种流场共测试 19 种设置，每种设置采用 3 组样本。全部 57 组对照中，补偿后的误差均低于直接裁剪。"
         }
       ]
     }
