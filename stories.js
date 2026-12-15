@@ -100,48 +100,6 @@ const stories = [
     }
   },
   {
-    "id": "progvla",
-    "model": "ProgVLA",
-    "field": "robotics",
-    "seconds": 79,
-    "en": {
-      "title": "Preserving fine control after pruning",
-      "description": "ProgVLA guides a robot arm in Meta-World. In the demo, pruning alone causes the arm to miss the target. ASPIRE uses G-Schur and recorded actions to estimate how much of the lost signal the remaining channels can recover, then adjusts their output weights and biases.",
-      "results": [
-        {
-          "title": "Feedforward channels",
-          "text": "Across four layers, both pruned models keep the same 1,024 of 4,096 channels. Only the ASPIRE model compensates for the removed channels."
-        },
-        {
-          "title": "Pushing into the ring",
-          "text": "In 60 trials, the arm pushed the object into the ring once with pruning alone and 56 times with ASPIRE."
-        },
-        {
-          "title": "Success across 10 tasks",
-          "text": "Over 600 trials per model, including opening drawers and windows, success was 98.33% for the original, 41.67% for pruning alone and 98.00% for ASPIRE."
-        }
-      ]
-    },
-    "zh": {
-      "title": "裁剪前馈通道，保留精细操控能力",
-      "description": "ProgVLA 在 Meta-World 中控制机械臂。演示中，直接裁剪后，机械臂没能把物体推入白圈。ASPIRE 用 G-Schur 从动作样本中估计保留通道能补回多少信号，再调整这些通道的输出权重和偏置。",
-      "results": [
-        {
-          "title": "前馈通道裁剪",
-          "text": "四个前馈层共有 4,096 个通道。两种裁剪方案保留相同的 1,024 个通道，只有 ASPIRE 对丢失的信号进行补偿。"
-        },
-        {
-          "title": "推入白圈",
-          "text": "每组测试 60 次。直接裁剪后，机械臂仅 1 次将物体推入白圈，补偿后成功 56 次。"
-        },
-        {
-          "title": "10 项任务成功率",
-          "text": "测试涵盖推物、拉抽屉和开窗等任务，每组 600 回合。原模型成功率为 98.33%，直接裁剪后为 41.67%，补偿后为 98.00%。"
-        }
-      ]
-    }
-  },
-  {
     "id": "jepa",
     "model": "LeWM-Cube · JEPA",
     "field": "robotics",
