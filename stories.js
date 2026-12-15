@@ -142,6 +142,62 @@ const stories = [
     }
   },
   {
+    "id": "jepa",
+    "model": "LeWM-Cube · JEPA",
+    "field": "robotics",
+    "seconds": 80,
+    "en": {
+      "title": "Rerouting a robot arm around a fixed no-go zone",
+      "description": "LeWM-Cube predicts where each candidate action sequence will take the arm. We use ASPIRE to write a fixed-zone avoidance rule into its prediction head. The same planner then favors routes that go around the zone.",
+      "results": [
+        {
+          "title": "Encoding the rule",
+          "text": "Schur compensation frees space in the prediction head. The edited weights detect when a candidate route enters the zone and carry that signal forward."
+        },
+        {
+          "title": "Choosing a detour",
+          "text": "A crossing shifts the predicted outcome farther from the goal. The video compares the original and edited models from four starting positions with the same target."
+        },
+        {
+          "title": "24 matched starts in MuJoCo",
+          "text": "We reused one set of edited weights in a fixed workspace. A trial counted as successful only if the arm reached the goal without entering the zone.",
+          "metrics": [
+            [
+              "Success rate",
+              "12.5%",
+              "62.5%"
+            ]
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "title": "让机械臂绕开固定禁区",
+      "description": "JEPA 世界模型 LeWM-Cube 根据候选动作预测机械臂的未来状态。我们用 ASPIRE 将避让规则写入预测头，让原有规划器更倾向于选择绕开禁区的路线。",
+      "results": [
+        {
+          "title": "写入避让规则",
+          "text": "我们用舒尔补偿在预测头中腾出空间，写入风险检测和记忆功能。模型能识别候选路线是否进入禁区，并在后续预测中保留这一信号。"
+        },
+        {
+          "title": "比较两条路线",
+          "text": "一旦候选路线越界，模型就让预测结果偏离目标。视频展示了四个不同起点下，编辑前后的机械臂如何选择路线前往同一目标。"
+        },
+        {
+          "title": "MuJoCo 仿真对照",
+          "text": "在同一固定工位的 24 个配对起点上，编辑版始终使用同一套权重。机械臂全程避开禁区并抵达目标才算成功。",
+          "metrics": [
+            [
+              "成功率",
+              "12.5%",
+              "62.5%"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "supermimic-g1",
     "model": "SuperMimic · Unitree G1",
     "field": "robotics",

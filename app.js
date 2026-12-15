@@ -14,7 +14,7 @@ const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['infinisplat'])
-const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','33'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['spectral-law','rework4'],['progvla','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v7']])
+const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','33'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['spectral-law','rework4'],['progvla','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v7'],['jepa','1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -68,6 +68,7 @@ function updateSelection(){
  $('#nextField').innerHTML='<span>'+t('Next field','下一个领域')+'</span><strong>'+group(next)+'</strong><img loading="lazy" alt="" src="'+cover(storiesFor(next)[0].id)+'">'
 }
 const moments={
+ jepa:[[6.7,"Encode the avoidance rule","写入避让规则"],[20,"How the planner chooses a route","规划器如何选路"],[30,"Start A · Compare routes","起点 A · 路线对比"],[38.3,"Start B · Move left","起点 B · 向左移动"],[50.2,"Start C · Move right","起点 C · 向右移动"],[62.2,"Start D · Near the center","起点 D · 靠近中心"],[74.3,"Results across 24 starts","24 个起点的结果"]],
  sam3:[[0,'Overview','概览'],[6.8,'Weight cartridge','腾空与写入原理'],[15.2,'Same-image privacy','同图隐私区分'],[20.6,'Word, box & click','换词、同框与点击'],[27.2,'Video & instant undo','视频隐身与还原'],[34.4,'New word & Chinese','零图新词与中文']],
  nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
  'vggt-omega':[[19,'Keep the surfboard','移除人物，保留冲浪板'],[43,'Remove cats','移除猫'],[59,'Keep the balloons','移除汽车，保留气球']],
@@ -81,7 +82,7 @@ const moments={
  'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'vs. Magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],
  'humanoid-control':[[16.8, 'One-time setup (9.49 s)', '一次性准备 (9.49 s)'], [21.6, 'Edit 1 · 3 gaits (2.425 ms)', '首次编辑三档步态 (2.425 ms)'], [36.0, 'Edit 2 · Re-edit all 3 (1.275 ms)', '连续再次编辑 (1.275 ms)'], [50.4, 'Edit 3 · Third rewrite (1.274 ms)', '第三次连续编辑 (1.274 ms)']]
 }
-const alignedCovers=new Set(['nerf','sam3','lingbot','sdxl','pi05-prog','pi05-adapt','progvla','humanoid-control','tts'])
+const alignedCovers=new Set(['jepa','nerf','sam3','lingbot','sdxl','pi05-prog','pi05-adapt','progvla','humanoid-control','tts'])
 const cover=id=>{
  const version=assetQuery(id)
  const layout=alignedCovers.has(id)?(version?'&':'?')+'layout=nerf1':''
