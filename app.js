@@ -18,7 +18,7 @@ const readLanguage=()=>{
 let lang=readLanguage()
 let field='',large=null
 const updatedAssets=new Set(['infinisplat'])
-const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v7'],['jepa','1']])
+const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
