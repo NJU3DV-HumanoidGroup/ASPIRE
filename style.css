@@ -288,7 +288,7 @@ html:has(dialog[open]){overflow:hidden}
 
 /* Project header and paper title */
 :root {
-  --measure: 62rem;
+  --measure: 72rem;
   --text: #25272d;
   --line: #e2e4e9;
   --margin: clamp(1.25rem, 5.55vw, 8rem);
@@ -348,11 +348,9 @@ body#top, main, footer {background: #fff; color: var(--ink)}
 }
 .intro p:lang(zh) {max-width:37em; line-height:1.65; letter-spacing:.002em}
 
-/* Set the article on a reading measure and give the diagram a wider canvas. */
-.research {max-width: 1136px}
+/* Keep the abstract, explanation and diagram on the same measure. */
+.research {max-width: var(--measure)}
 .research-row {
-  width: min(100%, var(--measure));
-  margin-inline:auto;
   padding-top: clamp(34px, 3vw, 50px);
 }
 #abstract {border-top: 1px solid var(--line)}
@@ -378,7 +376,6 @@ body#top, main, footer {background: #fff; color: var(--ink)}
 .equation {white-space:nowrap}
 .equation i {font-size:1em}
 .idea-graphic {
-  width: min(100%, 1080px);
   padding: clamp(28px,2.75vw,42px) 0 clamp(42px,4.3vw,74px);
   margin-inline:auto;
 }
