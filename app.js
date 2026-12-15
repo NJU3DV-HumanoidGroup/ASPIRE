@@ -82,7 +82,7 @@ const moments={
  'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'vs. Magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],
  'humanoid-control':[[16.8, 'One-time setup (9.49 s)', '一次性准备 (9.49 s)'], [21.6, 'Edit 1 · 3 gaits (2.425 ms)', '首次编辑三档步态 (2.425 ms)'], [36.0, 'Edit 2 · Re-edit all 3 (1.275 ms)', '连续再次编辑 (1.275 ms)'], [50.4, 'Edit 3 · Third rewrite (1.274 ms)', '第三次连续编辑 (1.274 ms)']]
 }
-const alignedCovers=new Set(['jepa','nerf','vggt-omega','sam3','lingbot','sdxl','pi05-prog','pi05-adapt','progvla','humanoid-control','tts'])
+const alignedCovers=new Set(['supermimic-g1','jepa','nerf','vggt-omega','sam3','lingbot','sdxl','pi05-prog','pi05-adapt','progvla','humanoid-control','tts'])
 const cover=id=>{
  const version=assetQuery(id)
  const layout=alignedCovers.has(id)?(version?'&':'?')+(id==='vggt-omega'?'layout=nerf2':'layout=nerf1'):''
