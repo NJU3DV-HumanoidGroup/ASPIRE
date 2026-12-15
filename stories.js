@@ -1102,6 +1102,54 @@ const stories = [
     }
   },
   {
+    "id": "pinn",
+    "model": "PINN",
+    "field": "science",
+    "seconds": 85,
+    "en": {
+      "title": "Predicting flow error before pruning",
+      "description": "Physics-informed neural networks (PINNs) simulate flow around an airfoil and through a pipe. ASPIRE uses Spectral-Law to predict how much pruning the readout layer will change the flow field. G-Schur then adjusts the remaining weights and biases to reduce that error. We measure root mean square error (RMSE) relative to the original model.",
+      "results": [
+        {
+          "title": "Airfoil pressure",
+          "text": "192 → 48 channels · 12,000 test samples",
+          "summary": "Pruning alone gave an RMSE of 0.5575. With compensation, we predicted **0.0291** and measured **0.0292**."
+        },
+        {
+          "title": "Pipe flow",
+          "text": "128 → 32 channels",
+          "summary": "For the same fraction of channels retained, the predicted RMSE after compensation was **0.0175**. We measured **0.0171**."
+        },
+        {
+          "title": "Across both flow models",
+          "text": "19 pruning settings · 3 sample sets per setting",
+          "summary": "Compensation reduced the error compared with pruning alone in **all 57 comparisons**."
+        }
+      ]
+    },
+    "zh": {
+      "title": "裁剪前预测流场误差",
+      "description": "物理信息神经网络（PINN）模拟翼型绕流和管道流动。ASPIRE 先用 Spectral-Law 预测裁剪读出层会让流场偏离原模型多少，再用 G-Schur 调整保留通道的权重和偏置，减小偏差。我们以原模型的输出为参照，计算均方根误差（RMSE）。",
+      "results": [
+        {
+          "title": "翼型绕流",
+          "text": "192 → 48 个通道 · 12,000 个测试样本",
+          "summary": "直接裁剪的 RMSE 为 0.5575。采用补偿后，RMSE 预测值为 **0.0291**，实测值为 **0.0292**。"
+        },
+        {
+          "title": "管道流动",
+          "text": "128 → 32 个通道",
+          "summary": "同样保留四分之一的通道，补偿后的 RMSE 预测值为 **0.0175**，实测值为 **0.0171**。"
+        },
+        {
+          "title": "两种流场的重复测试",
+          "text": "19 种裁剪设置 · 每种设置采样 3 次",
+          "summary": "在全部 **57 组对照**中，补偿后的误差均低于直接裁剪。"
+        }
+      ]
+    }
+  },
+  {
     "id": "spectral-law",
     "model": "Spectral-Law",
     "field": "science",

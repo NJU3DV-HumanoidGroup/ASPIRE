@@ -14,7 +14,7 @@ const fieldAtURL=()=>location.hash.split('/')[1]
 let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
 let field='',large=null
 const updatedAssets=new Set(['infinisplat'])
-const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['spectral-law','rework4'],['progvla','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v7'],['jepa','1']])
+const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['spectral-law','rework4'],['progvla','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v7'],['jepa','1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -77,12 +77,13 @@ const moments={
  lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
  infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
  tts:[[23.7,'Unedited voice cloning','编辑前克隆效果'],[41.4,'Target voice muted','目标声音静音'],[51.6,'Female & similar male','保留女声与相近男声'],[81.5,'New clip & new text','新录音与新文本拦截'],[105.0,'50 independent edits','50 位说话人复测']],
+ pinn:[[6, "Airfoil pressure", "翼型压力分布"], [22, "Predict before pruning", "裁剪前预测误差"], [37, "Adjust readout weights", "调整读出权重"], [49, "Predicted vs. measured", "预测与实测"], [66, "Pipe flow", "管道流动"], [73, "Test on new samples", "更换样本验证"]],
  'spectral-law':[[0, 'Overview', '概览'], [9, 'Forecast across 5 domains', '五大领域 316 点验证'], [24, 'Automatic layer budgets', '自动分配每层裁剪量'], [39, 'Small-sample calibration', '小样本校准修正']],
  progvla:[[7, "Pruning alone", "直接裁剪"], [15, "How G-Schur compensates", "舒尔补偿原理"], [45, "Push into the ring", "推入白圈"], [54, "Open a drawer", "拉开抽屉"], [63, "Slide a window open", "推开窗户"], [72, "Ten-task comparison", "10 项任务对比"]],
  'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'vs. Magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],
  'humanoid-control':[[16.8, 'One-time setup (9.49 s)', '一次性准备 (9.49 s)'], [21.6, 'Edit 1 · 3 gaits (2.425 ms)', '首次编辑三档步态 (2.425 ms)'], [36.0, 'Edit 2 · Re-edit all 3 (1.275 ms)', '连续再次编辑 (1.275 ms)'], [50.4, 'Edit 3 · Third rewrite (1.274 ms)', '第三次连续编辑 (1.274 ms)']]
 }
-const alignedCovers=new Set(['supermimic-g1','jepa','nerf','vggt-omega','sam3','lingbot','sdxl','pi05-prog','pi05-adapt','progvla','humanoid-control','tts'])
+const alignedCovers=new Set(['pinn','supermimic-g1','jepa','nerf','vggt-omega','sam3','lingbot','sdxl','pi05-prog','pi05-adapt','progvla','humanoid-control','tts'])
 const cover=id=>{
  const version=assetQuery(id)
  const layout=alignedCovers.has(id)?(version?'&':'?')+(id==='vggt-omega'?'layout=nerf3':'layout=nerf1'):''
