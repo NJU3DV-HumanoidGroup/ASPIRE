@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://weightspace-programming.github.io/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 <script defer src="stories.js?v=64"></script>
 <script defer src="app.js?v=73"></script>
 </head>
@@ -31,7 +31,13 @@
 </svg>
 <a class="skip" href="#demos" data-en="Skip to demos" data-zh="直接浏览演示">Skip to demos</a>
 <header class="topbar">
- <a href="#top" class="brand"><img alt="" width="39" height="30" src="mark.svg"><span data-en="Weight Space" data-zh="权重空间">Weight Space</span></a>
+ <div class="identity">
+  <a href="#top" class="brand"><img alt="" width="39" height="30" src="mark.svg"><span data-en="Weight Space" data-zh="权重空间">Weight Space</span></a>
+  <span class="identity-rule" aria-hidden="true"></span>
+  <img class="nju" src="images/nju.png" width="191" height="240" alt="Nanjing University · 南京大学">
+  <span class="identity-rule" aria-hidden="true"></span>
+  <img class="logicorigin" src="images/logicorigin.png" width="640" height="157" alt="LogicOrigin · 逻辑起源">
+ </div>
  <nav>
   <a class="research-link" href="#abstract" data-en="Abstract" data-zh="摘要">Abstract</a>
   <a class="research-link" href="#core-idea" data-en="Core idea" data-zh="核心思想">Core idea</a>
@@ -82,7 +88,25 @@
  <noscript>Enable JavaScript to explore all 14 films. <a href="media/nerf-en.mp4">Watch NeRF</a></noscript>
  <div class="frame shelf-end"><button data-index><svg><use href="#lines"/></svg><span data-en="All 14 demos" data-zh="全部 14 个演示">All 14 demos</span></button><button id="nextField"></button></div>
 </section>
-
+<section id="team" class="frame" aria-labelledby="team-heading">
+ <h2 id="team-heading" data-en="Project Team" data-zh="项目团队">Project Team</h2>
+ <div>
+  <h3 data-en="Project Leaders" data-zh="项目负责人">Project Leaders</h3>
+  <ul lang="en"><li>Xiao-Xiao Long</li><li>Xun Cao</li></ul>
+ </div>
+ <div>
+  <h3 data-en="Core Contributors" data-zh="核心贡献者">Core Contributors</h3>
+  <ul lang="en"><li>Ziyang Huang</li><li>Yubin Guo</li><li>Xuan Yang</li></ul>
+ </div>
+ <div>
+  <h3 data-en="Experimental Assistants" data-zh="实验助理">Experimental Assistants</h3>
+  <ul lang="en"><li>Jiachen Zeng</li><li>Yifei Tong</li><li>Kaiming Xu</li><li>Dinglong Fang</li></ul>
+ </div>
+ <div>
+  <h3 data-en="Resource Support" data-zh="资源支持">Resource Support</h3>
+  <ul lang="en"><li>Wei Yin</li></ul>
+ </div>
+</section>
 </main>
 <template id="other-idea">
   <figure data-idea="zh" lang="zh-CN">
