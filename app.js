@@ -85,7 +85,7 @@ const moments={
 const alignedCovers=new Set(['jepa','nerf','vggt-omega','sam3','lingbot','sdxl','pi05-prog','pi05-adapt','progvla','humanoid-control','tts'])
 const cover=id=>{
  const version=assetQuery(id)
- const layout=alignedCovers.has(id)?(version?'&':'?')+'layout=nerf1':''
+ const layout=alignedCovers.has(id)?(version?'&':'?')+(id==='vggt-omega'?'layout=nerf2':'layout=nerf1'):''
  return 'covers/'+id+'-'+lang+'.webp'+version+layout
 }
 const cueBox=$('#cinemaCues')
