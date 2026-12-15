@@ -498,64 +498,6 @@ const stories = [
     }
   },
   {
-    "id": "sam3",
-    "model": "SAM-aspire",
-    "field": "vision",
-    "seconds": 49,
-    "en": {
-      "title": "Editing segmentation rules through network weights",
-      "description": "Meta SAM 3 segments objects from text, boxes and clicks. We vacate a handful of native neurons and write closed-form rules directly into its weights, keeping the architecture and parameter count unchanged. The edited model blocks human segmentation across prompts, learns new words without training images, and rolls back in under a millisecond.",
-      "results": [
-        {
-          "title": "Privacy across every prompt",
-          "text": "14 native neurons · Unseen COCO-30",
-          "summary": "Compiling the privacy shield took **10.2 s**. Text queries for people drop to **0.0%**, bypass words (\"body\", \"clothes\") to **0.22% / 0.0%**, and direct boxes and clicks to **2.16% / 2.92%**."
-        },
-        {
-          "title": "Same-image separation",
-          "text": "COCO · Single box over person and surfboard",
-          "summary": "Non-human objects in the same frame stay at **0.9560** text IoU and **0.9314** box IoU. One box covering both a surfer and surfboard reduces the person to **0.7%** while keeping the board (**98.9%**)."
-        },
-        {
-          "title": "Video privacy and instant undo",
-          "text": "60-frame unseen street video · 0 video frames used",
-          "summary": "Pedestrians vanish across **60/60** frames while trees (**0.9738**) and benches (**0.8744**) stay visible. Clearing the edited slots restores original masks (**0.9996**) in **0.882 ms**."
-        },
-        {
-          "title": "New words without training images",
-          "text": "4 language neurons / word · 20 unseen dog images",
-          "summary": "Writing \"bobo\" and Chinese \"小狗\" took **0.50 s** with **0 training images**, reaching **0.9996** and **0.9868** IoU with **0.0%** false masks on non-dog scenes."
-        }
-      ]
-    },
-    "zh": {
-      "title": "通过改写网络权重控制视觉分割",
-      "description": "Meta SAM 3 能按文字、框选和点击分割任意物体。我们在保持网络结构和参数量不变的前提下，先腾出极少数原生神经元，再以闭式解把规则直接写进权重。改写后的模型能全方式屏蔽人类、无需图片学会新词，并在亚毫秒内恢复原样。",
-      "results": [
-        {
-          "title": "全方式隐私屏蔽",
-          "text": "14 个原生神经元 · 未见 COCO-30",
-          "summary": "屏蔽规则编译耗时 **10.2 秒**。文字直查与同义词检出降至 **0.0%**，绕过词（身体、衣服）降至 **0.22% / 0.0%**，直接框选和点击降至 **2.16% / 2.92%**。"
-        },
-        {
-          "title": "同图区分人与物体",
-          "text": "COCO · 同框框住冲浪者与冲浪板",
-          "summary": "同图非人物体文字保持 **0.9560**、框选保持 **0.9314**。同一个框同时框住人和冲浪板时，人物残留降至 **0.7%**，冲浪板仍完整保留（**98.9%**）。"
-        },
-        {
-          "title": "视频隐身与瞬间还原",
-          "text": "60 帧未见街景视频 · 零视频帧参与",
-          "summary": "全 **60/60** 帧行人零检出，背景树木（**0.9738**）和长椅（**0.8744**）照常保留。清空槽位仅需 **0.882 ms** 即可原样还原（**0.9996**）。"
-        },
-        {
-          "title": "无需图片学会新词与中文",
-          "text": "每词 4 个语言神经元 · 20 张未见小狗图",
-          "summary": "写入新词“bobo”和中文“小狗”耗时 **0.50 秒**、全程 **0 张训练图**，分割重合度分别达 **0.9996** 和 **0.9868**，无狗场景误报 **0.0%**。"
-        }
-      ]
-    }
-  },
-  {
     "id": "nerf",
     "model": "NeRF · NeRO · NeuS",
     "field": "vision",
@@ -619,6 +561,64 @@ const stories = [
           "title": "关节动画与背景保真度",
           "text": "NeRF、NeRO、NeuS · 共 30 组动作",
           "summary": "通过权重控制顶盖开合、吊桥升降和灯头转动。NeRF 的 10 组动作中，背景 PSNR 平均为 **32.52 dB**。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "sam3",
+    "model": "SAM-aspire",
+    "field": "vision",
+    "seconds": 49,
+    "en": {
+      "title": "Editing segmentation rules through network weights",
+      "description": "Meta SAM 3 segments objects from text, boxes and clicks. We vacate a handful of native neurons and write closed-form rules directly into its weights, keeping the architecture and parameter count unchanged. The edited model blocks human segmentation across prompts, learns new words without training images, and rolls back in under a millisecond.",
+      "results": [
+        {
+          "title": "Privacy across every prompt",
+          "text": "14 native neurons · Unseen COCO-30",
+          "summary": "Compiling the privacy shield took **10.2 s**. Text queries for people drop to **0.0%**, bypass words (\"body\", \"clothes\") to **0.22% / 0.0%**, and direct boxes and clicks to **2.16% / 2.92%**."
+        },
+        {
+          "title": "Same-image separation",
+          "text": "COCO · Single box over person and surfboard",
+          "summary": "Non-human objects in the same frame stay at **0.9560** text IoU and **0.9314** box IoU. One box covering both a surfer and surfboard reduces the person to **0.7%** while keeping the board (**98.9%**)."
+        },
+        {
+          "title": "Video privacy and instant undo",
+          "text": "60-frame unseen street video · 0 video frames used",
+          "summary": "Pedestrians vanish across **60/60** frames while trees (**0.9738**) and benches (**0.8744**) stay visible. Clearing the edited slots restores original masks (**0.9996**) in **0.882 ms**."
+        },
+        {
+          "title": "New words without training images",
+          "text": "4 language neurons / word · 20 unseen dog images",
+          "summary": "Writing \"bobo\" and Chinese \"小狗\" took **0.50 s** with **0 training images**, reaching **0.9996** and **0.9868** IoU with **0.0%** false masks on non-dog scenes."
+        }
+      ]
+    },
+    "zh": {
+      "title": "通过改写网络权重控制视觉分割",
+      "description": "Meta SAM 3 能按文字、框选和点击分割任意物体。我们在保持网络结构和参数量不变的前提下，先腾出极少数原生神经元，再以闭式解把规则直接写进权重。改写后的模型能全方式屏蔽人类、无需图片学会新词，并在亚毫秒内恢复原样。",
+      "results": [
+        {
+          "title": "全方式隐私屏蔽",
+          "text": "14 个原生神经元 · 未见 COCO-30",
+          "summary": "屏蔽规则编译耗时 **10.2 秒**。文字直查与同义词检出降至 **0.0%**，绕过词（身体、衣服）降至 **0.22% / 0.0%**，直接框选和点击降至 **2.16% / 2.92%**。"
+        },
+        {
+          "title": "同图区分人与物体",
+          "text": "COCO · 同框框住冲浪者与冲浪板",
+          "summary": "同图非人物体文字保持 **0.9560**、框选保持 **0.9314**。同一个框同时框住人和冲浪板时，人物残留降至 **0.7%**，冲浪板仍完整保留（**98.9%**）。"
+        },
+        {
+          "title": "视频隐身与瞬间还原",
+          "text": "60 帧未见街景视频 · 零视频帧参与",
+          "summary": "全 **60/60** 帧行人零检出，背景树木（**0.9738**）和长椅（**0.8744**）照常保留。清空槽位仅需 **0.882 ms** 即可原样还原（**0.9996**）。"
+        },
+        {
+          "title": "无需图片学会新词与中文",
+          "text": "每词 4 个语言神经元 · 20 张未见小狗图",
+          "summary": "写入新词“bobo”和中文“小狗”耗时 **0.50 秒**、全程 **0 张训练图**，分割重合度分别达 **0.9996** 和 **0.9868**，无狗场景误报 **0.0%**。"
         }
       ]
     }
