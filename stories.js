@@ -592,7 +592,7 @@ const stories = [
         {
           "title": "New words without training images",
           "text": "4 language neurons / word · 20 unseen dog images",
-          "summary": "Writing \"bobo\" and Chinese \"小狗\" took **0.50 s** with **0 training images**, reaching **0.9996** and **0.9868** IoU with **0.0%** false masks on non-dog scenes."
+          "summary": "Adding \"bobo\" and the Chinese word for \"puppy\" took **0.50 s** with **0 training images**, reaching **0.9996** and **0.9868** IoU with **0.0%** false masks on non-dog scenes."
         }
       ]
     },

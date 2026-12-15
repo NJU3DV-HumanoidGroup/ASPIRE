@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no" data-locale="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A Weight-Space Programming System via Generalized Schur-Complement Absorption</title>
 <meta name="description" content="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures. Explore 15 demonstrations across vision, robotics, audio and science.">
@@ -10,12 +11,11 @@
 <meta property="og:description" content="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://weightspace-programming.github.io/">
-<meta property="og:image" content="https://weightspace-programming.github.io/images/weight-matrix.webp">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=33">
-<script defer src="stories.js?v=57"></script>
-<script defer src="app.js?v=66"></script>
+<link rel="stylesheet" href="style.css?v=37">
+<script defer src="stories.js?v=58"></script>
+<script defer src="app.js?v=67"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -31,10 +31,12 @@
 </svg>
 <a class="skip" href="#demos" data-en="Skip to demos" data-zh="直接浏览演示">Skip to demos</a>
 <header class="topbar">
- <a href="#top" class="brand"><img alt="" width="39" height="30" src="mark.svg">Weight Space</a>
+ <a href="#top" class="brand"><img alt="" width="39" height="30" src="mark.svg"><span data-en="Weight Space" data-zh="权重空间">Weight Space</span></a>
  <nav>
+  <a class="research-link" href="#abstract" data-en="Abstract" data-zh="摘要">Abstract</a>
+  <a class="research-link" href="#core-idea" data-en="Core idea" data-zh="核心思想">Core idea</a>
   <button class="demos-link" data-index aria-controls="directory" aria-haspopup="dialog" data-en="Demo index" data-zh="演示目录">Demo index</button>
-  <button class="lang" data-lang><svg><use href="#globe"/></svg><span data-en="中文" data-zh="English">中文</span></button>
+  <button class="lang" data-lang><svg><use href="#globe"/></svg><span data-en="Chinese" data-zh="英文">Chinese</span></button>
  </nav>
 </header>
 <main>
@@ -44,6 +46,31 @@
   <p data-en="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures." data-zh="我们基于舒尔补理论，建立了一套适用于不同模型架构的统一权重编辑框架。">We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures.</p>
  </div>
 </section>
+<div class="research frame">
+ <section id="abstract" class="research-row" aria-labelledby="abstract-heading">
+  <h2 id="abstract-heading" data-en="Abstract" data-zh="摘要">Abstract</h2>
+  <div class="research-copy">
+    <p data-en="For decades, deep neural networks have been regarded as opaque black boxes. Because their capabilities are entangled across millions or billions of dense parameters, it has become a widespread consensus that pre-trained models lack interpretability and cannot be directly edited without costly retraining. In this work, we introduce ASPIRE, a weight-space programming framework, to challenge this consensus and show that neural networks are not uneditable black boxes, but structured systems that can be directly programmed in weight space." data-zh="几十年来，深度神经网络一直被视为不透明的黑箱。由于模型的各项能力交织在数百万乃至数十亿个稠密参数中，人们普遍认为，预训练模型缺乏可解释性，若不付出高昂的重新训练成本，就无法对其进行直接编辑。为挑战这一共识，我们提出了权重编辑框架 ASPIRE。研究表明，神经网络并非不可编辑的黑箱，而是可以直接在权重空间中编辑的结构化系统。">For decades, deep neural networks have been regarded as opaque black boxes. Because their capabilities are entangled across millions or billions of dense parameters, it has become a widespread consensus that pre-trained models lack interpretability and cannot be directly edited without costly retraining. In this work, we introduce ASPIRE, a weight-space programming framework, to challenge this consensus and show that neural networks are not uneditable black boxes, but structured systems that can be directly programmed in weight space.</p>
+    <p data-en="Through the mathematical lens of the Schur complement, we find that even fully active, dense neural layers can be algebraically reorganized to create localized, controllable editing capacity—without modifying the network architecture, adding parameters, or introducing inference overhead. This establishes a foundation for direct weight-space programming: deployed models can acquire new rules from zero, one, or a few examples, host multiple conflicting experts inside a single native checkpoint, recover from sensor failures without retraining, and support exact rollback, all while preserving unrelated out-of-distribution behavior." data-zh="从舒尔补的数学视角出发，我们发现，即使稠密神经层中的所有神经元都处于活跃状态，也可以通过代数重组，在网络内部腾出局部、可控的编辑空间，无需修改网络架构、增加参数或引入额外的推理开销。这为直接编辑模型权重奠定了基础。已部署的模型可以在零样本、单样本或少样本条件下获得新规则，在同一份原生模型权重中容纳多个行为相互冲突的专家，无需重新训练即可从传感器故障中恢复，还能精确回滚，同时保持模型在与编辑无关的分布外输入上的原有行为。">Through the mathematical lens of the Schur complement, we find that even fully active, dense neural layers can be algebraically reorganized to create localized, controllable editing capacity—without modifying the network architecture, adding parameters, or introducing inference overhead. This establishes a foundation for direct weight-space programming: deployed models can acquire new rules from zero, one, or a few examples, host multiple conflicting experts inside a single native checkpoint, recover from sensor failures without retraining, and support exact rollback, all while preserving unrelated out-of-distribution behavior.</p>
+  </div>
+ </section>
+ <section id="core-idea" aria-labelledby="idea-heading">
+  <figure data-idea="en" lang="en">
+   <figcaption class="research-row">
+    <h2 id="idea-heading">Core idea</h2>
+    <div class="research-copy">
+     <p class="copy-en">If two neurons produce the same response <i>h</i> for every input, assigning their combined weight <span class="equation"><i>v</i>₁ + <i>v</i>₂</span> to one neuron preserves the output <i>y</i>. ASPIRE can <strong>remove the other neuron to compress the model</strong> or <strong>reuse it to encode a rule</strong> with response <i>g</i> and weight <i>u</i>. In real networks, G-Schur adjusts the remaining weights to approximate this transfer.</p>
+    </div>
+   </figcaption>
+   <div class="idea-graphic">
+    <picture class="diagram-en">
+     <source media="(max-width: 700px)" srcset="images/core-en-mobile.svg" width="504" height="989">
+     <img src="images/core-en.svg" width="1310" height="328" alt="Two neurons with identical responses combine their outgoing weights. The freed neuron can be removed for compression or reused to encode a rule.">
+    </picture>
+   </div>
+  </figure>
+ </section>
+</div>
 <section id="demos" aria-label="Demos">
  <div class="sticky">
   <div class="frame categories">
@@ -52,18 +79,34 @@
   </div>
  </div>
  <div id="films" class="frame" role="tabpanel"></div>
- <noscript>Enable JavaScript to explore all 15 films. <a href="media/nerf-en.mp4">Watch NeRF</a> · <a href="media/nerf-zh.mp4">观看三维编辑演示</a></noscript>
+ <noscript>Enable JavaScript to explore all 15 films. <a href="media/nerf-en.mp4">Watch NeRF</a></noscript>
  <div class="frame shelf-end"><button data-index><svg><use href="#lines"/></svg><span data-en="All 15 demos" data-zh="全部 15 个演示">All 15 demos</span></button><button id="nextField"></button></div>
 </section>
 
 </main>
-<footer class="frame"><a href="#top" class="brand"><img alt="" width="39" height="30" src="mark.svg">Weight Space</a><a href="#top" data-en="Back to top" data-zh="回到顶部">Back to top</a></footer>
+<template id="other-idea">
+  <figure data-idea="zh" lang="zh-CN">
+   <figcaption class="research-row">
+    <h2 id="idea-heading">核心思想</h2>
+    <div class="research-copy">
+     <p class="copy-zh">如果两个神经元对任意输入都产生相同的响应 <i>h</i>，把它们的输出权重相加，将 <span class="equation"><i>v</i>₁ + <i>v</i>₂</span> 赋给其中一个，就能保持输出 <i>y</i> 不变。此时可以<strong>移除另一个神经元来压缩模型</strong>，也可以<strong>用它写入新规则</strong>，让新响应 <i>g</i> 以权重 <i>u</i> 影响输出。在实际网络中，广义舒尔补吸收通过调整其余通道的权重，近似完成这种转移。</p>
+    </div>
+   </figcaption>
+   <div class="idea-graphic">
+    <picture class="diagram-zh">
+     <source media="(max-width: 700px)" srcset="images/core-zh-mobile.svg" width="504" height="989">
+     <img src="images/core-zh.svg" width="1310" height="328" alt="两个响应相同的神经元可以合并输出权重。腾出的神经元可以删去以压缩模型，也可以用来写入新规则。">
+    </picture>
+   </div>
+  </figure>
+</template>
+<footer class="frame"><a href="#top" class="brand"><img alt="" width="39" height="30" src="mark.svg"><span data-en="Weight Space" data-zh="权重空间">Weight Space</span></a><a href="#top" data-en="Back to top" data-zh="回到顶部">Back to top</a></footer>
 <dialog id="directory" aria-labelledby="indexHeading">
  <div class="dialogbar"><h2 id="indexHeading" data-en="Demo index" data-zh="演示目录">Demo index</h2><button class="close" aria-label="Close"><svg><use href="#x"/></svg></button></div>
  <div id="toc"></div>
 </dialog>
 <dialog id="cinema" aria-labelledby="cinemaTitle">
- <div class="dialogbar"><strong id="cinemaTitle"></strong><button class="lang" data-lang><svg><use href="#globe"/></svg><span data-en="中文" data-zh="English">中文</span></button><button class="close" aria-label="Close"><svg><use href="#x"/></svg></button></div>
+ <div class="dialogbar"><strong id="cinemaTitle"></strong><button class="lang" data-lang><svg><use href="#globe"/></svg><span data-en="Chinese" data-zh="英文">Chinese</span></button><button class="close" aria-label="Close"><svg><use href="#x"/></svg></button></div>
  <div id="screen"></div><div class="segmentbar" id="cinemaCues" hidden></div>
 </dialog>
 </body></html>

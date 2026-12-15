@@ -8,17 +8,21 @@ const t = (en,zh)=>lang==='zh'?zh:en
 const group = field=>t(...fields[field])
 const time = s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 const tabs=$('#tabs'),films=$('#films'),cinema=$('#cinema'),directory=$('#directory')
-const initial=new URL(location.href)
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const fieldAtURL=()=>location.hash.split('/')[1]
-let lang=initial.searchParams.get('lang')==='zh'?'zh':'en'
+const defaultLang=document.documentElement.dataset.locale
+const readLanguage=()=>{
+ const query=new URL(location.href).searchParams.get('lang')
+ return query==='zh'||query==='en'?query:defaultLang
+}
+let lang=readLanguage()
 let field='',large=null
 const updatedAssets=new Set(['infinisplat'])
 const assetVersions=new Map([['lingbot','25'],['sdxl','12'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['spectral-law','rework4'],['progvla','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v7'],['jepa','1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
-const initialTitle=()=>t('Weight-Space Programming','权重编辑 · Weight Space')
+const initialTitle=()=>t('Weight-Space Programming','权重编辑')
 const fieldHash=k=>'#demos/'+k
 const filmHash=id=>'#demo/'+id
 const storiesFor=k=>stories.filter(f=>f.field===k)
@@ -26,13 +30,16 @@ function actionLabel(el,str){el.title=str;el.setAttribute('aria-label',str)}
 function urlFor(hash){
  const u=new URL(location.href)
  u.hash=hash
- if(lang==='zh')u.searchParams.set('lang','zh')
+ if(lang!==defaultLang)u.searchParams.set('lang',lang)
  else u.searchParams.delete('lang')
  return u
 }
 function changeURL(hash,push=false){
  const u=urlFor(hash)
- if(location.href!==u.href)history[push?'pushState':'replaceState']({},'',u)
+ if(location.href!==u.href){
+  try{ history[push?'pushState':'replaceState']({},'',u) }
+  catch{ if(location.hash!==hash)location.hash=hash }
+ }
  title()
 }
 function title(){
@@ -40,9 +47,15 @@ function title(){
  document.title=item?item.model+' — '+initialTitle():$('#heading').textContent
 }
 function updateText(){
+ const currentIdea=$('#core-idea figure')
+ if(currentIdea.dataset.idea!==lang){
+  const other=$('#other-idea').content
+  currentIdea.replaceWith(other.firstElementChild)
+  other.append(currentIdea)
+ }
  document.documentElement.lang=t('en','zh-CN')
  $$('[data-en]').forEach(x=>x.textContent=x.dataset[lang])
- $$('[data-lang]').forEach(el=>actionLabel(el,t('切换至中文','Switch to English')))
+ $$('[data-lang]').forEach(el=>actionLabel(el,t('Switch to Chinese','切换至英文')))
  $$('.close').forEach(el=>actionLabel(el,t('Close','关闭')))
  actionLabel($('#indexButton'),t('Demo index','演示目录'))
  tabs.setAttribute('aria-label',t('Demos by field','按领域浏览演示'))
@@ -479,8 +492,8 @@ function toggleLanguage(){
  const el=large||$$('.film').find(e=>e.getBoundingClientRect().bottom>90)
  const y=el?.getBoundingClientRect().top
  lang=t('zh','en')
- changeURL(location.hash)
  updateText()
+ changeURL(location.hash)
  $$('.film',films).forEach(el=>{
   const v=$('.full',el.player)
   if(el.media){
@@ -521,7 +534,7 @@ function route(){
    scrollToEl($(location.hash))
   }
  }
- if((new URL(location.href).searchParams.get('lang')||'en')!==lang)changeURL(location.hash)
+ if(readLanguage()!==lang)changeURL(location.hash)
  title()
 }
 window.addEventListener('hashchange',route)
