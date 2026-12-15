@@ -17,8 +17,8 @@ const readLanguage=()=>{
 }
 let lang=readLanguage()
 let field='',large=null
-const updatedAssets=new Set(['infinisplat'])
-const assetVersions=new Map([['lingbot','25'],['lingbot-depth','1'],['sdxl','13'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
+const updatedAssets=new Set()
+const assetVersions=new Map([['lingbot','25'],['lingbot-depth','1'],['infinisplat','11'],['sdxl','13'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -89,7 +89,7 @@ const moments={
  'pi05-adapt':[[13, "Prepare backup weights", "预先计算备用权重"], [25, "Wrist camera noise", "腕部相机花屏"], [32, "Restore original weights", "恢复原权重"], [38, "Wrist camera blackout", "腕部相机黑屏"], [48, "Main camera occlusion", "主相机遮挡"]],
  lingbot:[[13.5,'Compress a layer','压缩前馈层'],[28,'Compare point clouds','点云重建对比'],[48,'Camera trajectory error','相机轨迹误差']],
  'lingbot-depth':[[17,'How weights are edited','原位编辑流程'],[32,'Floor mirror depth','落地镜深度修复'],[52,'Glass door point cloud','玻璃门点云对比'],[68,'Indoor depth preserved','普通室内深度保持']],
- infinisplat:[[15.7,'Football cleat','足球战靴'],[21.4,'LEGO loader','LEGO 装载机'],[26.7,'Mini refrigerator','迷你冰箱']],
+ infinisplat:[[29,'How weights are edited','原位编辑流程'],[43.5,'Football boot','足球战靴'],[52,'LEGO loader','LEGO 装载机'],[60,'Mini refrigerator','迷你冰箱']],
  tts:[[23.7,'Unedited voice cloning','编辑前克隆效果'],[41.4,'Target voice muted','目标声音静音'],[51.6,'Female & similar male','保留女声与相近男声'],[81.5,'New clip & new text','新录音与新文本拦截'],[105.0,'50 independent edits','50 位说话人复测']],
  pinn:[[6, "Airfoil pressure", "翼型压力分布"], [22, "Predict before pruning", "裁剪前预测误差"], [37, "Adjust readout weights", "调整读出权重"], [49, "Predicted vs. measured", "预测与实测"], [66, "Pipe flow", "管道流动"], [73, "Test on new samples", "更换样本验证"]],
  'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'vs. Magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],

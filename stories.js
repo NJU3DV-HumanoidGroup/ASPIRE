@@ -861,14 +861,14 @@ const stories = [
     "id": "infinisplat",
     "model": "InfiniSplat V3",
     "field": "vision",
-    "seconds": 32,
+    "seconds": 68,
     "en": {
       "title": "Cleaning up and styling 3D scenes",
-      "description": "Original model: the pretrained 942M-parameter InfiniSplat V3 (SplatAnything base checkpoint: ViT backbone, DPT feature decoder, and Gaussian output head; 1,322 weight tensors), which reconstructs 3D Gaussians from eight unposed views but leaves dense floaters on white backgrounds. Edit: keeping ViT L0–L19 frozen, we update only 85 tensors in place across ViT L20–L23, the DPT decoder, and the Gaussian head (+0 parameters) to write both floater removal and optional gold styling directly into the weights, evaluated on a football cleat and unseen 3D assets.",
+      "description": "InfiniSplat V3 reconstructs 3D Gaussians from unposed multi-view images, but white studio backgrounds leave dense floating artifacts. We edit part of its native weights without adding parameters or fine-tuning to erase floaters and add an optional gold finish, then test unseen 3D assets.",
       "results": [
         {
-          "title": "In-place 85-tensor edit",
-          "text": "Starting from official 942M InfiniSplat V3 (ViT L0–L19 frozen), only 85 of 1,322 tensors in ViT L20–L23, DPT, and the Gaussian head are updated in place to encode cleanup and gold styling.",
+          "title": "In-place weight edit",
+          "text": "No extra parameters or fine-tuning; 1,237 of 1,322 tensors stay untouched.",
           "metrics": [
             [
               "Parameters",
@@ -883,8 +883,8 @@ const stories = [
           ]
         },
         {
-          "title": "Floater removal · Football cleat",
-          "text": "Original InfiniSplat V3 vs. edited model: white stripes stay intact, 99.92% of background floaters vanish (0% core floaters), and gold styling applies in one pass.",
+          "title": "Floater removal · Football boot",
+          "text": "White stripes stay intact with 0% core floater survival and optional gold styling.",
           "metrics": [
             [
               "Exported Gaussians ↓",
@@ -900,7 +900,7 @@ const stories = [
         },
         {
           "title": "Zero-shot generalization",
-          "text": "The same 85-tensor edit transfers without retraining to unseen 3D assets, leaving 0% core floaters.",
+          "text": "Unseen assets (LEGO: 593k → 254k; fridge: 504k → 201k Gaussians), 0% core floaters.",
           "metrics": [
             [
               "LEGO removal ↑",
@@ -918,11 +918,11 @@ const stories = [
     },
     "zh": {
       "title": "在权重中去除浮渣并一键点金",
-      "description": "原始模型为预训练的 9.42 亿参数 InfiniSplat V3（SplatAnything 基础权重，含 ViT 主干、DPT 特征解码器与高斯输出头，共 1,322 个权重张量），可从 8 张无位姿视角重建三维高斯，但在白底棚拍场景下会产生大量悬浮伪影。我们冻结 ViT L0–L19，仅在 ViT L20–L23、DPT 解码器与高斯输出头中原位编辑 85 个张量（+0 参数），将去浮渣与一键点金能力直接写入权重，并在足球战靴与未见三维资产上验证效果。",
+      "description": "InfiniSplat V3 从无位姿多视角图像重建三维高斯，但在白底棚拍背景下容易产生大量悬浮伪影。我们在不新增参数、无需微调的前提下编辑部分原生权重，同时实现去浮渣与一键点金，并在未见三维资产上验证泛化效果。",
       "results": [
         {
-          "title": "原位编辑 85 个张量",
-          "text": "基于官方 9.42 亿参数 InfiniSplat V3（冻结 ViT L0–L19），仅原位修改 ViT L20–L23、DPT 与高斯头的 85 / 1,322 个张量，写入去浮渣与点金能力。",
+          "title": "原位权重编辑",
+          "text": "零新增参数、无需微调，其余 1,237 个张量保持不变。",
           "metrics": [
             [
               "总参数量",
@@ -938,7 +938,7 @@ const stories = [
         },
         {
           "title": "去浮渣与点金 · 足球战靴",
-          "text": "对比官方原版与编辑版：白色三条纹完整保留，背景浮渣消除 99.92%（核心浮渣 0%），并支持原位一键点金。",
+          "text": "白色三条纹完整保留，核心浮渣残留 0%，并支持一键点金。",
           "metrics": [
             [
               "导出高斯数 ↓",
@@ -954,7 +954,7 @@ const stories = [
         },
         {
           "title": "零样本跨物体泛化",
-          "text": "同一套 85 张量编辑无需重训即可泛化至未见三维资产，核心浮渣均为 0%。",
+          "text": "未见三维资产（LEGO 593k→254k、冰箱 504k→201k 高斯），核心浮渣均为 0%。",
           "metrics": [
             [
               "LEGO 浮渣消除 ↑",
