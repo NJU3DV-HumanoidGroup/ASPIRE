@@ -1037,7 +1037,7 @@ const stories = [
     "id": "qwen",
     "model": "Qwen2.5-7B-Instruct",
     "field": "language",
-    "seconds": 93,
+    "seconds": 97,
     "en": {
       "title": "Following an email policy without a system prompt",
       "description": "We use ASPIRE to write an email rule into Qwen’s weights so it declines to forward information from untrusted sources. The original model receives the full system prompt. The edited model receives only the same user request and supporting data.",
