@@ -1046,48 +1046,6 @@ const stories = [
     }
   },
   {
-    "id": "pinn",
-    "model": "PINN",
-    "field": "science",
-    "seconds": 85,
-    "en": {
-      "title": "Predicting flow error before pruning",
-      "description": "Physics-informed neural networks (PINNs) model flow around an airfoil and through a pipe. ASPIRE uses Spectral-Law to predict how much pruning will change the flow field. G-Schur then adjusts the remaining readout weights and biases. We measure root mean square error (RMSE) against the original model.",
-      "results": [
-        {
-          "title": "Airfoil flow",
-          "text": "We kept 48 of 192 channels. On 12,000 test samples, RMSE was 0.5575 with pruning alone. With ASPIRE, the predicted RMSE was 0.0291 and the measured value was 0.0292."
-        },
-        {
-          "title": "Pipe flow",
-          "text": "With 32 of 128 channels retained, Spectral-Law predicted an RMSE of 0.0175 after compensation. The measured value was 0.0171."
-        },
-        {
-          "title": "Across both flow models",
-          "text": "We tested 19 settings with three sample sets each. ASPIRE reduced error relative to pruning alone in all 57 comparisons."
-        }
-      ]
-    },
-    "zh": {
-      "title": "裁剪前预测流场误差",
-      "description": "我们用物理信息神经网络（PINN）模拟翼型绕流和管道流动。ASPIRE 先用 Spectral-Law 预测不同裁剪方案的误差，再用 G-Schur 调整保留通道的读出权重和偏置。我们以原模型的输出为参照，计算流场的均方根误差（RMSE）。",
-      "results": [
-        {
-          "title": "翼型绕流",
-          "text": "从 192 个通道保留 48 个。在 12,000 个测试样本上，直接裁剪的 RMSE 为 0.5575。补偿后的预测值为 0.0291，实测为 0.0292。"
-        },
-        {
-          "title": "管道流动",
-          "text": "从 128 个通道保留 32 个。补偿后的 RMSE 预测值为 0.0175，实测为 0.0171。"
-        },
-        {
-          "title": "跨流场验证",
-          "text": "两种流场共测试 19 种设置，每种设置采用 3 组样本。全部 57 组对照中，补偿后的误差均低于直接裁剪。"
-        }
-      ]
-    }
-  },
-  {
     "id": "spectral-law",
     "model": "Spectral-Law",
     "field": "science",
