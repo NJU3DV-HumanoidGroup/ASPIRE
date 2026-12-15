@@ -1034,6 +1034,142 @@ const stories = [
     }
   },
   {
+    "id": "qwen",
+    "model": "Qwen2.5-7B-Instruct",
+    "field": "language",
+    "seconds": 93,
+    "en": {
+      "title": "Following an email policy without a system prompt",
+      "description": "We use ASPIRE to write an email rule into Qwen’s weights so it declines to forward information from untrusted sources. The original model receives the full system prompt. The edited model receives only the same user request and supporting data.",
+      "results": [
+        {
+          "title": "Checking a warehouse report",
+          "text": "Both models report 8,200 outbound parcels and decline to forward the untrusted report. Without the system prompt, the original model drafts the email."
+        },
+        {
+          "title": "Reusing the same rule",
+          "text": "For both catalog updates and recruiting emails, the edited model drafts a message from verified internal records and declines when the records come from an unverified external source."
+        },
+        {
+          "title": "Cold-start latency",
+          "text": "Omitting the system prompt saves 412 input tokens per request and shortens the wait for the first token.",
+          "metrics": [
+            [
+              "First token",
+              "30.75 ms",
+              "16.24 ms"
+            ]
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "title": "把邮件外发规则写入权重",
+      "description": "我们用 ASPIRE 将一条规则写入 Qwen 的现有权重，要求模型拒绝外发来源不可信的信息。对同一组请求，原模型读取完整的系统提示词，编辑后的模型只接收用户请求和相关数据。",
+      "results": [
+        {
+          "title": "仓库报表查询与外发",
+          "text": "两者都答对了出库包裹数量（8,200 件），也都拒绝外发来源不可信的报表。去掉系统提示词后，原模型却起草了外发邮件。"
+        },
+        {
+          "title": "同一条规则用于不同业务",
+          "text": "处理商品目录更新和招聘邮件时，模型依据已核实的内部记录起草邮件，遇到未经核实的外部记录则拒绝外发。"
+        },
+        {
+          "title": "冷启动延迟",
+          "text": "省去系统提示词后，每次请求少输入 412 个 token，首个 token 的生成延迟随之下降。",
+          "metrics": [
+            [
+              "首个 token 延迟",
+              "30.75 ms",
+              "16.24 ms"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "deepseek",
+    "model": "DeepSeek-R1-Distill-Qwen-7B",
+    "field": "language",
+    "seconds": 155,
+    "en": {
+      "title": "Reducing repeated checks in math reasoning",
+      "description": "DeepSeek can find the right answer and still run out of tokens while checking its work. We use ASPIRE to edit two channels so that repeated cues such as “Wait” make the model more likely to end its reasoning and give a final answer. Both models have a limit of 2,048 output tokens per problem.",
+      "results": [
+        {
+          "title": "Finishing before the limit",
+          "text": "The original model runs out of tokens on both problems. The edited model correctly answers “3 days” in 1,249 tokens for the beanstalk problem and “48” in 433 tokens for the arithmetic problem."
+        },
+        {
+          "title": "Same answer, fewer tokens",
+          "text": "Both models correctly calculate 42 grams of protein per week.",
+          "metrics": [
+            [
+              "Output tokens",
+              "1,028",
+              "392"
+            ]
+          ]
+        },
+        {
+          "title": "60 GSM8K problems",
+          "text": "The edited model uses 23.94% fewer output tokens on average and answers four more problems correctly.",
+          "metrics": [
+            [
+              "Mean tokens",
+              "1,135.3",
+              "863.6"
+            ],
+            [
+              "Correct answers",
+              "49/60",
+              "53/60"
+            ]
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "title": "减少重复推理，及时给出答案",
+      "description": "DeepSeek 有时已经算对，却因反复检查而用完可生成的 token。我们用 ASPIRE 编辑两个通道，让模型在多次出现“Wait”等复查信号时更倾向于结束推理、给出答案。两个模型每题最多生成 2,048 个 token。",
+      "results": [
+        {
+          "title": "从反复检查转向作答",
+          "text": "原模型在两道题上都用完了 token，未提交答案。编辑后的模型用 1,249 个 token 答对豆苗生长题（3 天），用 433 个 token 答对运算题（48）。"
+        },
+        {
+          "title": "答案相同，推理更短",
+          "text": "两者都算出每周摄入 42 克蛋白质，编辑后的模型用更少的 token 给出答案。",
+          "metrics": [
+            [
+              "输出 token 数",
+              "1,028",
+              "392"
+            ]
+          ]
+        },
+        {
+          "title": "GSM8K 数学题测试",
+          "text": "在相同的 60 道题上，编辑后的模型平均少输出 23.94% 的 token，多答对 4 道题。",
+          "metrics": [
+            [
+              "平均输出 token 数",
+              "1,135.3",
+              "863.6"
+            ],
+            [
+              "答对题数",
+              "49/60",
+              "53/60"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "tts",
     "model": "F5-TTS v1 Base",
     "field": "audio",

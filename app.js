@@ -1,7 +1,7 @@
 'use strict'
 const $ = (q,base=document)=>base.querySelector(q)
 const $$ = (q,base=document)=>Array.from(base.querySelectorAll(q))
-const fields = {vision:['Vision','视觉'],robotics:['Robotics','机器人'],audio:['Audio','音频'],science:['Science','科学']}
+const fields = {vision:['Vision','视觉'],robotics:['Robotics','机器人'],language:['Language','语言'],audio:['Audio','音频'],science:['Science','科学']}
 const keys = Object.keys(fields)
 const find = id=>stories.find(f=>f.id===id)
 const t = (en,zh)=>lang==='zh'?zh:en
@@ -18,7 +18,7 @@ const readLanguage=()=>{
 let lang=readLanguage()
 let field='',large=null
 const updatedAssets=new Set()
-const assetVersions=new Map([['lingbot','25'],['lingbot-depth','1'],['infinisplat','11'],['sdxl','13'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
+const assetVersions=new Map([['qwen','lang1'],['deepseek','lang1'],['lingbot','25'],['lingbot-depth','1'],['infinisplat','11'],['sdxl','13'],['nerf','33'],['vggt-omega','34'],['pi05-prog','aspire3'],['pi05-adapt','v9'],['pinn','v9'],['sam3','aspire2'],['supermimic-g1','1'],['humanoid-control','2'],['tts','v9'],['jepa','1']])
 const assetQuery=id=>assetVersions.has(id)?'?v='+assetVersions.get(id):updatedAssets.has(id)?'?v=10':''
 const mediaSrc=id=>'media/'+id+'-'+lang+'.mp4'+assetQuery(id)
 const filmEl=id=>document.getElementById('demo-'+id)
@@ -81,6 +81,8 @@ function updateSelection(){
  $('#nextField').innerHTML='<span>'+t('Next field','下一个领域')+'</span><strong>'+group(next)+'</strong><img loading="lazy" alt="" src="'+cover(storiesFor(next)[0].id)+'">'
 }
 const moments={
+ qwen:[[8.5,"The system prompt","原模型如何使用系统提示词"],[25.6,"Writing the rule into weights","将外发规则写入权重"],[39.4,"Without the prompt","省去系统提示词"],[47.2,"Warehouse requests","仓库报表查询与外发"],[62.8,"Catalog and recruiting emails","商品目录与招聘邮件"],[78.4,"Cold-start latency","冷启动延迟"]],
+ deepseek:[[9.4,"The growth problem","豆苗生长题"],[22.6,"Editing the weights","编辑权重"],[36.4,"When to stop reasoning","何时结束推理"],[60.4,"Growth problem comparison","豆苗生长题对比"],[94.6,"Arithmetic problem","运算题"],[127,"Same answer, fewer tokens","相同答案，更少的 token"],[134.8,"60 GSM8K problems","60 道 GSM8K 数学题"]],
  jepa:[[6.7,"Encode the avoidance rule","写入避让规则"],[20,"How the planner chooses a route","规划器如何选路"],[30,"Start A · Compare routes","起点 A · 路线对比"],[38.3,"Start B · Move left","起点 B · 向左移动"],[50.2,"Start C · Move right","起点 C · 向右移动"],[62.2,"Start D · Near the center","起点 D · 靠近中心"],[74.3,"Results across 24 starts","24 个起点的结果"]],
  sam3:[[0,'Overview','概览'],[6.8,'Weight cartridge','腾空与写入原理'],[15.2,'Same-image privacy','同图隐私区分'],[20.6,'Word, box & click','换词、同框与点击'],[27.2,'Video & instant undo','视频隐身与还原'],[34.4,'New word & Chinese','零图新词与中文']],
  nerf:[[15,'Recolor the bucket','铲斗换色'],[105,'One edit, 128 chairs','一次编辑，128 款椅子'],[162,'Emboss a star','星形浮雕']],
@@ -95,7 +97,7 @@ const moments={
  'supermimic-g1':[[19.0, 'Dance & floor get-up', '舞蹈与地面起身'], [33.8, 'vs. Magnitude pruning', '对比直接剪枝'], [46.6, '1.18× CPU speedup', '1.18× CPU 提速'], [52.2, '328-run benchmark', '328 次仿真统计']],
  'humanoid-control':[[16.8, 'One-time setup (9.49 s)', '一次性准备 (9.49 s)'], [21.6, 'Edit 1 · 3 gaits (2.425 ms)', '首次编辑三档步态 (2.425 ms)'], [36.0, 'Edit 2 · Re-edit all 3 (1.275 ms)', '连续再次编辑 (1.275 ms)'], [50.4, 'Edit 3 · Third rewrite (1.274 ms)', '第三次连续编辑 (1.274 ms)']]
 }
-const alignedCovers=new Set(['pinn','supermimic-g1','jepa','nerf','vggt-omega','sam3','lingbot','sdxl','pi05-prog','pi05-adapt','humanoid-control','tts'])
+const alignedCovers=new Set(['qwen','deepseek','pinn','supermimic-g1','jepa','nerf','vggt-omega','sam3','lingbot','sdxl','pi05-prog','pi05-adapt','humanoid-control','tts'])
 const cover=id=>{
  const version=assetQuery(id)
  const layout=alignedCovers.has(id)?(version?'&':'?')+(id==='vggt-omega'?'layout=nerf3':'layout=nerf1'):''
