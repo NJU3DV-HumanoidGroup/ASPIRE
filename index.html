@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://nju3dv-humanoidgroup.github.io/ASPIRE/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 <script defer src="stories.js?v=66"></script>
 <script defer src="app.js?v=76"></script>
 </head>
@@ -50,6 +50,7 @@
  <div class="intro">
   <h1 id="heading"><span><b class="aspire">ASPIRE</b><span class="colon" data-en=": " data-zh="：">: </span><span data-en="A Weight-Space Programming System" data-zh="基于广义舒尔补吸收的">A Weight-Space Programming System</span></span><span data-en=" via Generalized" data-zh=""> via Generalized</span><span data-en=" Schur-Complement Absorption" data-zh="权重编辑系统"> Schur-Complement Absorption</span></h1>
   <p data-en="We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures." data-zh="我们基于舒尔补理论，建立了一套适用于不同模型架构的统一权重编辑框架。">We build on the Schur complement to develop a unified framework for directly editing neural network weights across architectures.</p>
+  <aside class="project-note"><span data-en="(This is an ongoing project." data-zh="（本项目仍在进行中，">(This is an ongoing project.</span><span data-en=" We welcome discussion and feedback." data-zh="欢迎交流讨论。"> We welcome discussion and feedback.</span><span data-en=" Please excuse any errors or omissions.)" data-zh="如有疏漏，敬请包涵。）"> Please excuse any errors or omissions.)</span></aside>
  </div>
 </section>
 <div class="research frame">
@@ -58,6 +59,32 @@
   <div class="research-copy">
     <p data-en="For decades, deep neural networks have been regarded as opaque black boxes. Because their capabilities are entangled across millions or billions of dense parameters, it has become a widespread consensus that pre-trained models lack interpretability and cannot be directly edited without costly retraining. In this work, we introduce ASPIRE, a weight-space programming framework, to challenge this consensus and show that neural networks are not uneditable black boxes, but structured systems that can be directly programmed in weight space." data-zh="几十年来，深度神经网络一直被视为不透明的黑箱。由于模型的各项能力交织在数百万乃至数十亿个稠密参数中，人们普遍认为，预训练模型缺乏可解释性，若不付出高昂的重新训练成本，就无法对其进行直接编辑。为挑战这一共识，我们提出了权重编辑框架 ASPIRE。研究表明，神经网络并非不可编辑的黑箱，而是可以直接在权重空间中编辑的结构化系统。">For decades, deep neural networks have been regarded as opaque black boxes. Because their capabilities are entangled across millions or billions of dense parameters, it has become a widespread consensus that pre-trained models lack interpretability and cannot be directly edited without costly retraining. In this work, we introduce ASPIRE, a weight-space programming framework, to challenge this consensus and show that neural networks are not uneditable black boxes, but structured systems that can be directly programmed in weight space.</p>
     <p data-en="Through the mathematical lens of the Schur complement, we find that even fully active, dense neural layers can be algebraically reorganized to create localized, controllable editing capacity—without modifying the network architecture, adding parameters, or introducing inference overhead. This establishes a foundation for direct weight-space programming: deployed models can acquire new rules from zero, one, or a few examples, host multiple conflicting experts inside a single native checkpoint, recover from sensor failures without retraining, and support exact rollback, all while preserving unrelated out-of-distribution behavior." data-zh="从舒尔补的数学视角出发，我们发现，即使稠密神经层中的所有神经元都处于活跃状态，也可以通过代数重组，在网络内部腾出局部、可控的编辑空间，无需修改网络架构、增加参数或引入额外的推理开销。这为直接编辑模型权重奠定了基础。已部署的模型可以在零样本、单样本或少样本条件下获得新规则，在同一份原生模型权重中容纳多个行为相互冲突的专家，无需重新训练即可从传感器故障中恢复，还能精确回滚，同时保持模型在与编辑无关的分布外输入上的原有行为。">Through the mathematical lens of the Schur complement, we find that even fully active, dense neural layers can be algebraically reorganized to create localized, controllable editing capacity—without modifying the network architecture, adding parameters, or introducing inference overhead. This establishes a foundation for direct weight-space programming: deployed models can acquire new rules from zero, one, or a few examples, host multiple conflicting experts inside a single native checkpoint, recover from sensor failures without retraining, and support exact rollback, all while preserving unrelated out-of-distribution behavior.</p>
+  </div>
+ </section>
+ <section id="applications" class="research-row" aria-labelledby="applications-heading">
+  <h2 id="applications-heading" data-en="Potential Applications and Impact" data-zh="潜在应用与影响">Potential Applications and Impact</h2>
+  <div class="research-copy">
+   <p data-en="Pretrained models are typically treated as finished products. Changing their behavior often requires collecting new data and retraining. ASPIRE frees up redundant capacity in trained networks. This capacity can be removed to improve efficiency or repurposed to introduce new capabilities. Both operations take place directly in weight space." data-zh="人们通常把预训练模型视为成品。要改变模型的行为，往往需要收集新数据并重新训练。ASPIRE 能释放预训练网络中的冗余容量。移除冗余部分可以提高运行效率，复用这部分容量则能让模型获得新能力。两种操作都直接在权重空间中完成。">Pretrained models are typically treated as finished products. Changing their behavior often requires collecting new data and retraining. ASPIRE frees up redundant capacity in trained networks. This capacity can be removed to improve efficiency or repurposed to introduce new capabilities. Both operations take place directly in weight space.</p>
+   <div class="application-columns">
+    <div class="application compression">
+     <h3><span data-en="Compression" data-zh="压缩">Compression</span><span data-en=" — Bringing large models to the edge" data-zh="——让大模型在端侧运行"> — Bringing large models to the edge</span></h3>
+     <ul>
+      <li><strong data-en="Real-time deployment." data-zh="端侧实时部署。">Real-time deployment.</strong><span data-en=" Accelerate robot policies, 3D reconstruction, and perception models on resource-constrained devices." data-zh="在算力和内存有限的设备上，加速机器人策略、三维重建模型和感知模型的推理。"> Accelerate robot policies, 3D reconstruction, and perception models on resource-constrained devices.</span></li>
+      <li><strong data-en="Training independence." data-zh="无需原始训练流程。">Training independence.</strong><span data-en=" Compress models using unlabeled or synthetic inputs, without access to original training data, simulators, or rewards." data-zh="即使无法获取原始训练数据、仿真器或奖励信号，也能用未标注的数据或合成输入压缩模型。"> Compress models using unlabeled or synthetic inputs, without access to original training data, simulators, or rewards.</span></li>
+      <li><strong data-en="Predictable error." data-zh="误差可预估。">Predictable error.</strong><span data-en=" Estimate compression error before pruning to meet accuracy requirements in scientific and industrial applications." data-zh="在剪枝前估算压缩误差，据此选择满足科研和工业应用精度要求的压缩比例。"> Estimate compression error before pruning to meet accuracy requirements in scientific and industrial applications.</span></li>
+     </ul>
+     <p class="impact"><strong data-en="Impact." data-zh="影响">Impact.</strong><span data-en=" Compression becomes a predictable, closed-form operation, reducing deployment costs and eliminating retraining." data-zh="通过闭式计算即可压缩模型，误差可预估，无需重新训练，从而降低部署成本。"> Compression becomes a predictable, closed-form operation, reducing deployment costs and eliminating retraining.</span></p>
+    </div>
+    <div class="application editing">
+     <h3><span data-en="Editing" data-zh="编辑">Editing</span><span data-en=" — Maintaining deployed models like software" data-zh="——像维护软件一样维护已部署的模型"> — Maintaining deployed models like software</span></h3>
+     <ul>
+      <li><strong data-en="Safety and privacy." data-zh="安全与隐私。">Safety and privacy.</strong><span data-en=" Suppress person segmentation, prevent voice cloning, or erase specific concepts." data-zh="让分割模型忽略人物，阻止特定声音被克隆，或从生成模型中移除指定概念。"> Suppress person segmentation, prevent voice cloning, or erase specific concepts.</span></li>
+      <li><strong data-en="Robotic interventions." data-zh="调整机器人行为。">Robotic interventions.</strong><span data-en=" Enforce no-go zones, handle camera failures, or rewrite gaits in milliseconds." data-zh="为机器人设置禁行区、应对相机故障，或在毫秒内改写步态。"> Enforce no-go zones, handle camera failures, or rewrite gaits in milliseconds.</span></li>
+      <li><strong data-en="Targeted repair." data-zh="定向修复。">Targeted repair.</strong><span data-en=" Correct depth errors, remove 3D artifacts, or customize models for specific environments." data-zh="修正深度估计误差，消除三维重建中的伪影，或针对特定环境定制模型。"> Correct depth errors, remove 3D artifacts, or customize models for specific environments.</span></li>
+     </ul>
+     <p class="impact"><strong data-en="Impact." data-zh="影响">Impact.</strong><span data-en=" Edits are reversible and require no additional parameters, runtime hooks, or inference overhead. Deployed models can be patched, versioned, audited, and rolled back like software." data-zh="编辑可撤销，无需增加参数或运行时钩子，也不会引入额外的推理开销。工程师可以像维护软件一样，给已部署的模型打补丁、管理版本、审计变更并回滚到先前版本。"> Edits are reversible and require no additional parameters, runtime hooks, or inference overhead. Deployed models can be patched, versioned, audited, and rolled back like software.</span></p>
+    </div>
+   </div>
   </div>
  </section>
  <section id="core-idea" aria-labelledby="idea-heading">
