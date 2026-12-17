@@ -364,6 +364,14 @@ body#top, main, footer {background: #fff; color: var(--ink)}
   text-wrap: balance;
 }
 .intro p:lang(zh) {max-width:37em; line-height:1.65; letter-spacing:.002em}
+.intro .intro-lead {max-width:46em; color:var(--ink); text-wrap:balance}
+.intro .intro-lead strong {font-weight:610}
+.intro .intro-detail {margin-top:.36em; max-width:37em; font-size:clamp(1rem,1.32vw,1.2rem); text-wrap:balance}
+.intro .intro-detail:lang(zh) {max-width:27em; text-wrap:balance}
+@media(max-width:470px) {
+  .intro .intro-lead:lang(zh) {max-width:14em; text-wrap:balance}
+  .intro .intro-detail:lang(en) {max-width:19em}
+}
 
 /* Keep the abstract, explanation and diagram on the same measure. */
 .research {max-width: var(--measure)}
